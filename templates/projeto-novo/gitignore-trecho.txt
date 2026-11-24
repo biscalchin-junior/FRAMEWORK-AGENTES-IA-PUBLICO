@@ -1,0 +1,11 @@
+# --- padrão de projeto do framework (templates/projeto-novo) ---
+/.local/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite
+*.dump
+.claude/settings.local.json
+scratch/

@@ -1,0 +1,32 @@
+# Fila de trabalho — {{NOME_DO_PROJETO}}
+
+> Esta é **a fila** do projeto: a ordem do que será feito. `docs/PENDENCIAS.md` continua guardando o detalhe e o
+> histórico; um assunto entra aqui quando for para ser feito. Para retomar numa sessão nova:
+> *"Continue o docs/fila.md: faça o item F-xx (do que se trata, em poucas palavras)."*
+
+## Regras da fila (valem para o usuário e para o Claude)
+
+1. **Um item `andando` por vez.** Antes de pegar outro, o atual vira `feito` ou `pausado` (com uma linha de onde parou).
+2. **Coisa nova vai para o FIM da fila.** Ideia, bug ou "e se a gente…" que aparecer no meio de um item entra como
+   linha nova no final da tabela, com a data de hoje e situação `aberto`, e a sessão volta ao item atual. Sem exceção
+   de "é rapidinho".
+3. **Só fura a fila** (entra no lugar do `andando`) se for: (a) perda ou corrupção de dinheiro ou dado; (b) vazamento
+   de dado entre pessoas; (c) produção fora do ar; (d) prazo de terceiro que não espera. Anote em "Furos de fila"
+   com o motivo. Em dúvida o Claude pergunta "fura a fila ou vai para o fim?" (padrão: fim).
+4. **Escopo antes de codar.** Situações, nesta ordem: `aberto` (sem escopo) → `escopado` (escopo aprovado e gravado,
+   pronto para implementar) → `andando` → `pausado` → `feito`. A sessão que pega um item `aberto` começa por
+   `/escopo`. **Só se implementa item `escopado`.** Bug óbvio, ajuste de texto e de estilo dispensam o escopo: marque
+   `escopado` e escreva "dispensa" na Observação.
+5. **Uma sessão por item.** Terminou, `/clear`. Ao abrir, ler só o item e o doc dele.
+6. **Fechou um item:** situação `feito`, data na Observação, e o ID no commit (`F-04`).
+7. **Ideia vaga** (sem dono nem prazo) não entra na fila: fica em `docs/PENDENCIAS.md`. Vira linha aqui quando o
+   usuário decidir fazer.
+
+## A fila
+
+| ID | Item | Detalhe (escopo/tema) | Modelo | Situação | Criado | Observação |
+|---|---|---|---|---|---|---|
+
+## Furos de fila
+
+(nenhum até agora)

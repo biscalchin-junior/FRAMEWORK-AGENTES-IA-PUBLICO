@@ -1,0 +1,97 @@
+# Changelog
+
+Todas as alterações relevantes do **FRAMEWORK-AGENTES-IA** serão documentadas neste arquivo.
+
+O formato baseia-se em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+---
+
+## [2.0.0-alpha.3] - 2026-11-11
+
+### 🏗️ Adicionado (Fase 3: Engenharia e Qualidade de Software)
+- **Área `engineering/` Completa (14 documentos especializados de padrões e qualidade):**
+  - `engineering/ARQUITETURA-SISTEMAS.md`: Padrões arquiteturais adaptáveis (Monólito Modular, Hexagonal/Ports & Adapters, Clean Architecture, Event-Driven) e governança de transições.
+  - `engineering/PRINCIPIOS-CODIGO.md`: SOLID aplicado pragmaticamente, Clean Code, KISS, YAGNI, Boy Scout Rule e prevenção de efeitos colaterais.
+  - `engineering/DESIGN-PATTERNS.md`: Padrões GoF criacionais, estruturais e comportamentais aplicados e catálogo de anti-patterns proibidos (God Object, Primitive Obsession, etc.).
+  - `engineering/ESTRATEGIA-TESTES.md`: Pirâmide de testes adaptada por risco (R0 a R4), padrão AAA, Testcontainers, eliminação de flaky tests e testes de mutação.
+  - `engineering/CODE-REVIEW.md`: Guia de revisão por pares humanos e IA com postura adversarial construtiva, anatomia de PRs de alta qualidade e checklists de inspeção.
+  - `engineering/PADROES-BANCO-DADOS.md`: Modelagem OLTP em 3NF, identificadores temporais UUIDv7/ULID, indexação B-Tree com prefixo à esquerda e migrations reversíveis expand-and-contract.
+  - `engineering/PADROES-APIS.md`: Design RESTful pragmático, especificação OpenAPI 3.1 como código, respostas de erro RFC 9457 e paginação baseada em cursor.
+  - `engineering/GESTAO-DEPENDENCIAS.md`: 6 critérios de admissão de dependências externas, trava de lockfiles, SemVer e poda de código morto/pacotes órfãos.
+  - `engineering/PERFORMANCE-OTIMIZACAO.md`: Otimização baseada em evidências/profiling, erradicação de consultas N+1, caching distribuído com jitter e Core Web Vitals.
+  - `engineering/ACESSIBILIDADE-UX.md`: Conformidade WCAG 2.2 AA, semântica web nativa, navegação 100% por teclado, alvos de toque e os 4 estados essenciais de UI (Loading, Empty, Error, Success).
+  - `engineering/OBSERVABILIDADE-METRICAS.md`: Os 3 pilares (Métricas, Logs, Traces) com OpenTelemetry, os 4 Golden Signals do Google SRE, gestão de SLI/SLO e health checks.
+  - `engineering/TRATAMENTO-ERROS.md`: Erros de domínio tipados (`Result/Either` ou exceções de domínio tipadas) vs exceções de infraestrutura, fail-fast, retentativas com jitter, circuit breakers e chaves de idempotência.
+  - `engineering/DOCUMENTACAO-TECNICA.md`: Docs-as-Code versionado no Git, visualização arquitetural com Modelo C4 (Níveis 1 a 4), diagramação Mermaid, governança proporcional de ADRs e prevenção de proliferação documental.
+  - `engineering/CHECKLIST-ENGENHARIA.md`: Checklist unificado de engenharia com Definição de Conclusão (DoD) categorizada por portões R0 a R4 e protocolo de bloqueio imediato de PRs.
+
+### 🔧 Corrigido e Refinado (Revisão Técnica e Normativa da Fase 3)
+- **Harmonização Normativa com `core/` e `security/` e Precisão de Especificações:**
+  - `engineering/DOCUMENTACAO-TECNICA.md`: Substituição de link absoluto de máquina local por referência relativa (`../core/GESTAO-DE-DECISOES.md`) e explicitação da proporcionalidade de ADRs (emitidas como `PROPOSTA` pelo agente e homologadas como `APROVADO` pelo proprietário).
+  - `engineering/ACESSIBILIDADE-UX.md`: Distinção normativa entre WCAG 2.2 AA (Critério 2.5.8: mínimo $24 \times 24\text{ CSS pixels}$ com exceções oficiais) e WCAG 2.2 AAA (Critério 2.5.5: $44 \times 44\text{ CSS pixels}$ como recomendação ergonômica para controles primários de toque).
+  - `engineering/PADROES-APIS.md`: Correção da semântica normativa de não-idempotência de `PATCH`, remoção de marcador órfão e detalhamento dos status de resposta para `POST` (`201`, `200`, `204`, `202`).
+  - `engineering/PADROES-BANCO-DADOS.md`: Esclarecimento sobre exposição temporal (timestamp de 48 bits) em `UUIDv7`/`ULID`, obrigatoriedade de autorização no servidor contra BOLA/IDOR (`security/APISEC.md`) e requisito de execução fora de bloco transacional para `CREATE INDEX CONCURRENTLY` no PostgreSQL.
+  - `engineering/TRATAMENTO-ERROS.md` e `engineering/CHECKLIST-ENGENHARIA.md`: Eliminação da colisão do identificador `R07` (reservado a Controle de Escopo em `core/PRINCIPIOS.md`), admissão de `Result/Either` e Exceções de Domínio Tipadas com mapeamento determinístico e uso proporcional de *Value Objects* vs schemas tipados.
+  - `engineering/GESTAO-DEPENDENCIAS.md`: Harmonização da janela de atenção de manutenção (12 a 24 meses), distinção entre pacotes estáveis/concluídos e pacotes abandonados, e governança de exceções via ADR alinhada a `security/SUPPLY-CHAIN.md`.
+  - `engineering/CHECKLIST-ENGENHARIA.md`: Separação explícita entre os portões `R0` (somente leitura) e `R1` (baixo impacto conforme artefato) e vinculação do procedimento de reversão (`R4`) às metas de RTO/RPO de `security/BACKUP-RECOVERY.md`.
+  - `engineering/ARQUITETURA-SISTEMAS.md`, `engineering/ESTRATEGIA-TESTES.md`, `engineering/PRINCIPIOS-CODIGO.md`, `engineering/PERFORMANCE-OTIMIZACAO.md`, `engineering/OBSERVABILIDADE-METRICAS.md` e `engineering/CODE-REVIEW.md`: Permissão governada para *Read Models*/*Views*, classificação de metas de cobertura/mutação/SLOs como *baselines* configuráveis, subordinação da *Boy Scout Rule* à regra `R07`/FIFO, contextualização de SSR/SSG vs CSR (Core Web Vitals no p75), correção do sinal de saturação e heurística de 400 linhas em PRs.
+
+---
+
+## [2.0.0-alpha.2] - 2026-11-11
+
+### 🛡️ Adicionado (Fase 2: Segurança Integral e Defesa em Profundidade)
+- **Área `security/` Completa (15 documentos especializados de alta densidade técnica):**
+  - `security/MODELAGEM-AMEACAS.md`: Metodologia híbrida STRIDE + MITRE ATLAS, decomposição de superfícies de ataque em 4 fronteiras e cálculo DREAD por severidade.
+  - `security/PROMPT-INJECTION.md`: Mitigação de ataques diretos e indiretos, sandwich defense, isolamento de delimitadores XML e estrita não-elevação de dados do Nível 7.
+  - `security/GESTAO-SEGREDOS.md`: Princípio de Zero Segredos em código, gestão por vaults, variáveis mascaradas, varredura com Gitleaks e playbook de rotação de emergência.
+  - `security/CONTROLE-ACESSO-IAM.md`: Princípios de Menor Privilégio e Segregação de Funções, identidades de agentes via service accounts, RBAC macro e ABAC contextual.
+  - `security/PRIVACIDADE-LGPD.md`: Conformidade com LGPD e GDPR, classificação quádrupla de dados, proibição de PII real em prompts externos e dados sintéticos por padrão.
+  - `security/APPSEC.md`: Mitigação completa do OWASP Top 10 (A01 a A10), sanitização de entrada com allowlists, codificação contextual de saída e headers de proteção HTTP.
+  - `security/DBSEC.md`: Prevenção contra SQL Injection via Prepared Statements/ORMs tipados, segregação de roles (`app_user`, `migration_user`), Row-Level Security (RLS) e migrações zero-downtime.
+  - `security/APISEC.md`: Mitigação do OWASP API Security Top 10 (API1 a API10), prevenção de BOLA/BOPLA, validação estrita de claims JWT com algorithm pinning e mTLS interno.
+  - `security/INFRASEC.md`: Segurança em IaC, endurecimento de contêineres Docker (usuário não-root, imagens mínimas/distroless, rootfs somente leitura) e securityContext Kubernetes.
+  - `security/SUPPLY-CHAIN.md`: Defesa contra typosquatting e dependency confusion, versionamento estrito de lockfiles, geração de SBOM (CycloneDX/SPDX) e varredura automatizada de CVEs.
+  - `security/CICD-SECURITY.md`: Regras de proteção de branches, runners efêmeros, menor privilégio de tokens de automação, fixação de ações por SHA e portões manuais para produção.
+  - `security/LOGS-AUDITORIA.md`: Eventos auditáveis obrigatórios, política de anti-logging para dados sensíveis/segredos, padrão JSON estruturado e retenção imutável centralizada.
+  - `security/BACKUP-RECOVERY.md`: A regra 3-2-1 de backups, métricas RTO e RPO por criticidade, proteção contra ransomware com Object Lock/WORM e simulações periódicas de restauração.
+  - `security/RESPOSTA-INCIDENTES.md`: Ciclo de vida NIST SP 800-61, classificação de severidade SEV-1 a SEV-4, playbooks de contenção para agentes comprometidos e post-mortem sem culpa.
+  - `security/CHECKLIST-SEGURANCA.md`: Checklist unificado de verificação organizado pelos portões de risco operacional R0 a R4 e protocolo de bloqueio imediato para PRs e releases.
+
+---
+
+## [2.0.0-alpha.1] - 2026-11-11
+
+### 🚀 Adicionado (Fase 1: Fundação e Governança Central)
+- **Estrutura Modular de 7 Áreas:** Planejamento e introdução das áreas `core/`, `security/`, `engineering/`, `workflows/`, `adapters/`, `profiles/` e `validation/`.
+- **Área `core/` Completa (7 documentos fundamentais):**
+  - `core/PRINCIPIOS.md`: Princípios universais de conduta de engenharia sênior e regras operacionais.
+  - `core/HIERARQUIA-INSTRUCOES.md`: Hierarquia formal decrescente de 8 níveis com fronteiras explícitas de autoridade e isolamento de *tainted inputs* contra prompt injection.
+  - `core/GOVERNANCA.md`: Papéis e responsabilidades, ciclo de vida de projetos e controle de proliferação documental.
+  - `core/AUTONOMIA-E-AUTORIZACOES.md`: Níveis de autonomia com vedação expressa de autorizações implícitas para ações destrutivas ou externas.
+  - `core/CLASSIFICACAO-DE-RISCO.md`: Matriz formal de classificação operacional de riscos de R0 a R4.
+  - `core/CONTINUIDADE.md`: Protocolo "Uma Etapa por Sessão", padrão estrito da Nota de Andamento e controle de reservas de sessão.
+  - `core/GESTAO-DE-DECISOES.md`: Governança do ciclo de vida de ADRs e padronização dos 5 estados normativos (`APROVADO`, `PROPOSTA`, `HIPÓTESE`, `PENDENTE`, `DEPRECIADO`).
+- **Arquivos de Metadados e Governança na Raiz:**
+  - `VERSION`: Fixação explícita da versão semântica `2.0.0-alpha.1`.
+  - `LICENSE`: Licença formal MIT com concessão consciente de direitos para reutilização, adaptação e distribuição.
+  - `SECURITY.md`: Política formal de segurança, reporte responsável de vulnerabilidades e escopo de integridade.
+  - `CONTRIBUTING.md`: Diretrizes e fluxo de governança para submissão de propostas de evolução nas regras universais.
+
+### 🔄 Modificado
+- `AGENTS.md` (Raiz): Reformulado como constituição central mínima e ultrarrápida (< 8 KB), eliminando duplicações de conteúdo e roteando diretamente para a pasta `core/`.
+- `README.md` (Raiz): Reformulado como vitrine institucional e técnica da v2.0, apresentando a visão das 7 áreas modulares sem quebrar a navegação dos arquivos legados mantidos intactos.
+
+### 🛡️ Segurança e Governança
+- **Inviolabilidade de Plataforma:** Estabelecido formalmente que nenhum arquivo do repositório pode substituir ou enfraquecer instruções do sistema da ferramenta (System Prompts) ou políticas corporativas do host (Nível 0 e Nível 1).
+- **Proteção contra Injeção Indireta:** Dados externos (APIs, webhooks, scraping, issues) são categorizados estritamente como dados passivos não confiáveis (*tainted inputs* - Nível 7).
+- **Anti-Autorização Implícita:** A nova governança estabelece que capacidade de análise e teste local não confere autorização automática para publicar, fazer deploy ou alterar recursos externos.
+
+---
+
+## [1.0.0] - 2026-11-11
+
+### 🚀 Lançamento Inicial
+- Criação da primeira versão do framework com 41 arquivos de orientação baseados na consolidação de boas práticas de projetos reais (projetos reais do mantenedor).
+- Estabelecimento inicial das regras operacionais comuns (R01 a R12).
+- Criação dos primeiros procedimentos de trabalho e adaptadores para Claude Code, Antigravity, Gemini CLI e OpenAI Codex.

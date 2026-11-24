@@ -1,0 +1,72 @@
+---
+name: escopo
+description: Fecha o escopo de uma ideia nova ou mudança relevante ANTES de qualquer implementação, por meio de perguntas-chave e provocações disruptivas. Usar quando o usuário trouxer uma ideia, funcionalidade ou mudança de comportamento/schema/dinheiro/privacidade/autenticação, quando um item da fila for começar, ou quando pedir /escopo. Vale para qualquer projeto.
+---
+
+# Escopo antes de codar
+
+> **Versão desta skill:** pacote de comandos 0.1.0 (v0, não calibrada).
+
+Objetivo: o usuário sair daqui com um escopo fechado e problemas antecipados, sem uma linha de código escrita.
+Não implemente nada, não edite código. Só leia o que for preciso para fazer perguntas melhores (código vence documentação).
+
+## Como conduzir
+
+0. **Entre em modo de planejamento** (`EnterPlanMode`, carregue o schema com `ToolSearch` se estiver adiado). Ele bloqueia edição de arquivos, então garante que nenhum código nasce durante o escopo. Faça as perguntas no chat (ou com `AskUserQuestion` quando a decisão for de múltipla escolha). Ao final, apresente o escopo de uma página via `ExitPlanMode`: **a aprovação do usuário ali é a aprovação do escopo**. Só depois grave o doc.
+1. **Releia a ideia** em uma frase e confirme se entendeu. Se o item já tem doc no projeto (ex.: `docs/` ou cronograma), leia só ele.
+2. **Pergunte em blocos de 3 a 5**, nunca a lista toda de uma vez. Cada pergunta traz a **minha recomendação** (padrão) para o usuário poder responder só "ok" ou corrigir. Espere as respostas antes do próximo bloco.
+3. **Use o que o código já mostra** para tornar a pergunta concreta ("hoje X faz Y, e isso quebra se...") em vez de pergunta genérica.
+4. **Pare de perguntar** quando as respostas deixarem de mudar a decisão. Não faça pergunta de enfeite.
+
+## Eixos de pergunta (escolha os que mudam a decisão)
+
+- **Problema:** qual dor real? Para quem? Com que frequência? Como a pessoa resolve hoje? O que acontece se não fizer nada?
+- **Valor e custo:** quanto vale, quanto custa (horas, manutenção, tokens, dinheiro de terceiros)? Cabe agora ou vai para o fim da fila?
+- **Fora de escopo:** o que NÃO entra nesta versão, de propósito?
+- **Bordas:** zero itens, milhares de itens, dado antigo, dado duplicado, offline, falha no meio, duas pessoas ao mesmo tempo, fuso/virada de mês.
+- **Dados e privacidade:** que dado novo nasce? Quem pode ver? LGPD? Vaza entre pessoas/casas? Dá para apagar?
+- **Dinheiro e irreversibilidade:** algum cálculo muda saldo/valor? Dá para desfazer? Precisa de log/auditoria?
+- **Impacto no existente:** que telas, tabelas, rotinas, testes e manuais mexem? Quebra dado já gravado? Precisa de migração?
+- **Erro e recuperação:** como falha? O usuário percebe? Como volta ao normal?
+- **Prova:** como saberemos que funcionou (critério de pronto verificável, não "ficou bom")? Como medir depois de publicar?
+- **Dependências:** terceiros, prazo externo, outra sessão/branch reservando a mesma área?
+
+## Provocações disruptivas (use pelo menos duas)
+
+- **E se a premissa estiver errada?** Qual é o problema por trás do pedido? Existe forma de resolver sem a funcionalidade?
+- **Versão de um dia:** qual seria a versão mais boba que já entrega 80% do valor? (planilha, atalho, texto fixo, configuração, processo manual)
+- **Já existe?** O que no sistema ou no mercado já faz isso parcialmente? Dá para reaproveitar, comprar ou ligar em vez de construir?
+- **Inverter:** e se fosse automático em vez de o usuário fazer? E se fosse o contrário (remover algo em vez de adicionar)?
+- **Escalar:** e com 10x mais usuários/dados? E com 1 só usuário? Continua fazendo sentido?
+- **Pré-mortem:** daqui a 3 meses isso foi um fracasso. Quais as 3 causas mais prováveis? Como evitar cada uma agora?
+- **Custo de não decidir:** o que se perde esperando? E o que se perde se fizer errado e precisar desfazer?
+- **Quem odiaria isso?** Que usuário, regra ou integração sai prejudicado?
+
+## Saída: escopo fechado (uma página)
+
+Quando o usuário aprovar, grave no doc do item (no projeto: o local que o CLAUDE.md/AGENTS.md dele indicar; sem indicação, `docs/escopo-<assunto>.md`):
+
+```
+# Escopo — <assunto>
+Data: <dd/mm/aaaa> · Status: aprovado / rascunho
+- Problema: <1–2 frases, para quem, por quê agora>
+- Decisão: <o que será feito, na versão escolhida>
+- Já existe (avaliado): <ferramentas/serviços que fazem parte disso, o que cobrem e a lacuna que sobra; ou "nada relevante">
+- Alternativas descartadas: <e por quê>
+- Fora de escopo: <lista>
+- Regras e bordas decididas: <lista curta>
+- Dados/privacidade: <o que nasce, quem vê>
+- Riscos e plano B: <3 principais>
+- Critério de pronto: <verificável>
+- Etapas e modelo de IA recomendado: <Opus/Sonnet/Haiku por etapa, se for grande>
+- Perguntas ainda abertas: <ou "nenhuma">
+```
+
+## Regras
+
+- **Sem aprovação explícita do usuário no escopo, não implemente.** "Gostei" ou "ok" sobre o escopo final conta; silêncio não.
+- **Todo projeto tem fila** (padrão: `docs/fila.md`, ou a equivalente que o CLAUDE.md/AGENTS.md do projeto declarar). Ao gravar o escopo, marque o item `escopado` e rode o script da fila, se houver. Se a fila não tiver coluna de situação (painel, §0 de PENDENCIAS), o doc do escopo carrega `Status: aprovado` no cabeçalho, e a linha da fila cita o doc: **só implemento o que tem escopo `aprovado`**. Projeto sem fila: ofereça criá-la a partir do modelo antes de seguir.
+- Escopo aprovado não é eterno: se a implementação descobrir algo que o invalida, pare e volte ao usuário.
+- Ideia nova puxada no meio de outro trabalho vai para o fim da fila (regra do projeto); só se escopa agora se o usuário pedir.
+- Não escope bug óbvio, ajuste de texto ou estilo: avise que dispensa e siga.
+- Termine propondo o próximo passo: gravar o escopo, incluir na fila ou descartar a ideia.
