@@ -8,7 +8,11 @@
 
 ## 1. O Princípio "Uma Etapa por Sessão"
 
-A maior causa de alucinações e perda de controle em desenvolvimento com IA é a saturação da janela de contexto decorrente de conversas longas e monótonas com dezenas de turnos.
+A continuidade em desenvolvimento com IA falha por dois motivos opostos:
+1. **Perda de memória:** a nova sessão começa do zero, o usuário precisa explicar tudo de novo e o novo agente pode desfazer decisões passadas.
+2. **Contexto saturado:** a sessão fica aberta indefinidamente e o agente perde a atenção em meio a dezenas de mensagens antigas — a maior causa de alucinações e perda de controle.
+
+Para tarefas maiores que um ajuste simples (refatoração de módulo, funcionalidade completa, migração de banco), cria-se antes um roteiro em `docs/roteiro-<assunto>.md` com etapas atômicas numeradas, cada uma com objetivo, modelo recomendado e critério de pronto ([`procedimentos/PLANEJAMENTO-DE-IMPLEMENTACAO.md`](../procedimentos/PLANEJAMENTO-DE-IMPLEMENTACAO.md)). A etapa seguinte nunca começa na mesma sessão saturada.
 
 > [!IMPORTANT]
 > **A Continuidade Reside no Disco e no Git, Não no Chat.**  
@@ -35,6 +39,8 @@ Ao finalizar um bloco funcional ou interromper uma tarefa antes da conclusão, o
 - **Como verificar:** [Comando exato de teste ou instrução de tela que prova o sucesso do que foi feito]
 ```
 
+O encerramento é proporcional: **Nota Curta** (resumo, verificação e estado do Git) para consultas e ajustes pequenos; **Protocolo de Encerramento e Transferência** completo para entregas de código, etapas de roteiro ou troca de agente. Os dois formatos estão em [`procedimentos/ENCERRAMENTO-DE-SESSAO.md`](../procedimentos/ENCERRAMENTO-DE-SESSAO.md).
+
 ---
 
 ## 3. Frases-Padrão de Retomada Ágil
@@ -46,6 +52,8 @@ O agente que encerra a sessão deve fornecer ao usuário a frase pronta para col
   > *"Continue o roteiro docs/roteiros/faturamento.md na branch desenvolvimento: execute a Etapa 3 (Criação de Webhooks). Leia a Nota de Andamento e a seção da Etapa 3 antes de iniciar."*
 - **Para Retomada de Correção de Bug:**  
   > *"Retome a resolução do item OP-14 na branch fix/auth. Leia a Nota de Andamento no commit anterior e implemente o tratamento de senha nula."*
+- **Para Retomada após Análise ou Auditoria:**  
+  > *"Com base no relatório de diagnóstico aprovado em docs/auditorias/relatorio-auth.md, implemente a recomendação ACH-01 na branch feature/fix-auth. Rode a suíte de testes ao final."*
 
 ---
 
@@ -54,5 +62,5 @@ O agente que encerra a sessão deve fornecer ao usuário a frase pronta para col
 Em projetos em que múltiplos agentes ou desenvolvedores operam simultaneamente em branches ou pastas distintas (`git worktree`):
 1. **Registro Central de Sessões:** Projetos com concorrência devem manter um arquivo local de tracking (ex: `.agents/sessoes-ativas.md` ou pasta externa).
 2. **Reserva Preventiva:** Antes de iniciar a edição de arquivos compartilhados, o agente verifica se a área está reservada por outra sessão ativa. Se estiver, pausa e alerta o usuário.
-3. **Check-out de Liberação:** Ao encerrar seu turno, o agente remove sua reserva da lista compartilhada.
+3. **Check-in e Check-out:** Ao iniciar uma sessão paralela, o agente anota data, agente e pasta em que atua; ao encerrar o turno, remove sua reserva da lista compartilhada.
 4. **Isolamento de Stash:** Proibido rodar `git stash` genérico sem nomeação de sessão (`git stash push -m "sessao-agente-x"`).

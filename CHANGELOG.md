@@ -6,6 +6,20 @@ O formato baseia-se em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0
 
 ---
 
+## [Não lançado]
+
+### 🗑️ Removido
+- Documentos v1.0 da raiz já substituídos pela v2.0: `REGRAS-DE-TRABALHO.md` (→ `core/PRINCIPIOS.md`), `GOVERNANCA-E-AUTONOMIA.md` (→ `core/AUTONOMIA-E-AUTORIZACOES.md`), `CONTINUIDADE-ENTRE-SESSOES.md` (→ `core/CONTINUIDADE.md`), `MODELO-DE-DECISOES-TECNICAS.md` (→ `core/GESTAO-DE-DECISOES.md`), `SEGURANCA-E-PROTECAO-DE-DADOS.md` (→ `security/`) e `CRITERIOS-DE-QUALIDADE.md` (→ `engineering/`). O conteúdo que só existia na v1.0 foi fundido nos documentos v2.0 antes da remoção.
+- PDFs do manual (`manual/*.pdf`): carregavam caminhos locais da máquina de quem os gerou e exigiam reimpressão a cada mudança. Os `.md` são a fonte.
+
+### 🔧 Corrigido
+- `core/PRINCIPIOS.md`: cada regra R01–R12 ganhou os exemplos "Não fazer / Fazer" da v1.0.
+- `core/AUTONOMIA-E-AUTORIZACOES.md`, `core/CONTINUIDADE.md`, `core/GESTAO-DE-DECISOES.md`, `security/GESTAO-SEGREDOS.md`, `security/LOGS-AUDITORIA.md`, `engineering/ESTRATEGIA-TESTES.md` e `engineering/PRINCIPIOS-CODIGO.md`: recebem os trechos que só existiam na v1.0 (exemplos das cláusulas, formatos de encerramento, local das ADRs, arquivos de segredo, sessões assistidas, casos de borda, loop fechado, dinheiro sem ponto flutuante, preservação de comentários).
+- Referências à pasta inexistente `adapters/` apontam agora para `agentes/` (`AGENTS.md`, `core/HIERARQUIA-INSTRUCOES.md`, `CONTRIBUTING.md`, modelo de PR).
+- Versões citadas de `profiles/PERFIS.md` (0.8.0) e `profiles/CONFORMIDADE.md` (0.6.0) alinhadas no README e entre os dois documentos; histórico de `PERFIS.md` em ordem.
+
+---
+
 ## [2.0.0-alpha.3] - 2026-11-11
 
 ### 🏗️ Adicionado (Fase 3: Engenharia e Qualidade de Software)

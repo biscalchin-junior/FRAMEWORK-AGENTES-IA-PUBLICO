@@ -25,6 +25,7 @@ Os seguintes eventos devem ser compulsoriamente registrados com nível de severi
 | **Autorização** | Acesso negado (HTTP 401/403), tentativa de acesso a recurso de outro usuário (BOLA). | `actor_id`, `requested_resource`, `action`, `required_permission`, `result`. |
 | **Ações de Agentes de IA** | Invocação de ferramentas (*tool calls*), comandos shell executados, migrações disparadas. | `session_id`, `agent_role`, `tool_name`, `sanitized_parameters`, `human_authorized`. |
 | **Gestão de Identidade** | Criação/remoção de contas, alteração de permissões e concessão de papéis de admin. | `performed_by`, `target_account`, `role_changed`, `timestamp`, `justification`. |
+| **Sessões Assistidas** | Qualquer ação de administrador global ou suporte técnico sobre dados de um cliente ou tenant (inclusive atuar "em nome de" um usuário). | `operator_id`, `target_tenant`, `ip_address`, `timestamp`, `justification`. |
 | **Operações Críticas** | Modificação de configurações de segurança, transações financeiras, exportação em massa de dados. | `transaction_id`, `actor_id`, `amount/volume`, `entity_id`, `signature`. |
 
 ---

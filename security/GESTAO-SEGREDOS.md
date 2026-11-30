@@ -19,9 +19,12 @@ Toda credencial exposta no repositório — mesmo que privado ou em branch tempo
 
 1. **Tokens de Provedores de IA:** Chaves de API (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`).
 2. **Credenciais de Bancos de Dados:** Strings de conexão contendo usuário e senha (`DATABASE_URL=postgres://user:pass@host/db`).
-3. **Chaves Criptográficas Privadas:** Arquivos `.pem`, `.key`, chaves SSH (`id_rsa`, `id_ed25519`), chaves PGP.
-4. **Tokens de Nuvem e CI/CD:** `AWS_SECRET_ACCESS_KEY`, `GOOGLE_APPLICATION_CREDENTIALS`, `GITHUB_TOKEN`.
+3. **Chaves Criptográficas Privadas:** Arquivos `.pem`, `.key`, `.pfx`, `.pkcs12`, chaves SSH (`id_rsa`, `id_ed25519`), chaves PGP.
+4. **Tokens de Nuvem e CI/CD:** `AWS_SECRET_ACCESS_KEY`, `GOOGLE_APPLICATION_CREDENTIALS`, `GITHUB_TOKEN`, e arquivos como `credentials.json`, `service-account.json`, `secret.txt`.
 5. **Segredos de Aplicação:** `JWT_SECRET`, cookies de sessão, chaves de webhook do Stripe/MercadoPago.
+6. **Bancos Locais e Backups:** `*.sqlite`, `*.db`, `*.dump`, `*.sql.gz`, `*.bak` (podem conter dados reais de pessoas).
+
+Todos os tipos acima devem constar no `.gitignore` do repositório.
 
 ---
 
@@ -49,6 +52,7 @@ Toda credencial exposta no repositório — mesmo que privado ou em branch tempo
 2. **Proibição de Leitura de `.env`:** O agente não deve abrir nem concatenar o conteúdo de arquivos `.env` locais no contexto de prompts, salvo verificação estrita de nomes de chaves sem expor os valores.
 3. **Mascaramento em Logs de Ferramentas:** Caso um comando gere saída contendo credenciais conhecidas, os valores devem ser substituídos por `***REDACTED***` ou `[RESTRITO]`.
 4. **Verificação Pré-Commit:** Antes de sugerir ou executar qualquer commit, o agente deve verificar se arquivos sensíveis ou padrões de chaves foram acidentalmente incluídos no `git status`.
+5. **Bloqueio na Ferramenta (*Deny List*):** Onde a ferramenta suportar permissões explícitas (ex.: `.claude/settings.json`, sandbox do Antigravity), os caminhos da Seção 2 devem ser bloqueados por negação de acesso. Se a ferramenta pedir permissão para ler um desses arquivos, o agente **recusa a leitura** e orienta o usuário a manter o segredo protegido.
 
 ---
 

@@ -243,7 +243,7 @@ O desenvolvimento do **FRAMEWORK-AGENTES-IA** é conduzido de forma incremental 
    - **Segurança e Defesa em Profundidade ([`security/`](./security/) — Fase 2 concluída):** 15 documentos cobrindo modelagem de ameaças (STRIDE/MITRE ATLAS), *prompt injection*, segredos, IAM, LGPD/GDPR, AppSec, DBSec, APISec, InfraSec, Supply Chain, CI/CD, logs de auditoria, backup/recovery, resposta a incidentes e checklist de segurança.
    - **Engenharia e Qualidade de Software ([`engineering/`](./engineering/) — Fase 3 concluída):** 14 documentos cobrindo arquitetura de sistemas, princípios de código, design patterns, estratégia de testes, code review, banco de dados, APIs, gestão de dependências, performance, acessibilidade/UX, observabilidade, tratamento de erros/idempotência, documentação técnica e checklist de engenharia.
 2. **Base Fundacional v1.0 em Convivência (Implementada e Ativa):**
-   - Guias rápidos, regras gerais v1.0, procedimentos operacionais em [`procedimentos/`](./procedimentos/), orientações por agente em [`agentes/`](./agentes/), templates em [`modelos/`](./modelos/), prompts utilitários em [`prompts/`](./prompts/) e catálogos iniciais em [`catalogo/`](./catalogo/).
+   - Guias rápidos, documentos v1.0 ainda sem equivalente na v2.0 (economia de tokens, Git, auditoria e documentação), procedimentos operacionais em [`procedimentos/`](./procedimentos/), orientações por agente em [`agentes/`](./agentes/), templates em [`modelos/`](./modelos/), prompts utilitários em [`prompts/`](./prompts/) e catálogos iniciais em [`catalogo/`](./catalogo/).
 3. **Perfis de Adoção e Manual do Usuário (Em construção, v0 não calibrada):**
    - Três perfis de adoção ([`profiles/PERFIS.md`](./profiles/PERFIS.md)), os comandos `/triagem`, `/conformidade` e `/adotar` (pilotados em projetos reais) e o manual do usuário em [`manual/`](./manual/). A v1 fecha quando 2 ou 3 projetos adotarem o perfil por algumas semanas sem exigir documento novo.
 4. **Padronização Operacional e Organizacional v2.0 (Planejada):**
@@ -327,12 +327,12 @@ O objetivo final é permitir que o responsável humano defina objetivos estraté
 - [`profiles/CONFORMIDADE.md`](./profiles/CONFORMIDADE.md): checklist de conformidade por perfil e agrupamento das lacunas em itens de fila.
 
 ### Documentos e Guias da Base v1.0 em Convivência
-Enquanto os módulos restantes da v2.0 são implementados de forma incremental, os artefatos da v1.0 permanecem disponíveis para consulta e operação:
+Enquanto os módulos restantes da v2.0 são implementados de forma incremental, os artefatos da v1.0 abaixo, ainda sem equivalente na v2.0, permanecem vigentes para consulta e operação:
 - Guia de Início Rápido: [`INICIO-RAPIDO.md`](./INICIO-RAPIDO.md)
-- Regras Gerais v1.0: [`REGRAS-DE-TRABALHO.md`](./REGRAS-DE-TRABALHO.md)
 - Política de Economia de Tokens v1.0: [`ECONOMIA-DE-TOKENS.md`](./ECONOMIA-DE-TOKENS.md)
-- Segurança e Proteção de Dados v1.0: [`SEGURANCA-E-PROTECAO-DE-DADOS.md`](./SEGURANCA-E-PROTECAO-DE-DADOS.md)
-- Critérios de Qualidade v1.0: [`CRITERIOS-DE-QUALIDADE.md`](./CRITERIOS-DE-QUALIDADE.md)
+- Git e Controle de Versão v1.0: [`GIT-E-CONTROLE-DE-VERSAO.md`](./GIT-E-CONTROLE-DE-VERSAO.md)
+- Modelo de Auditoria v1.0: [`MODELO-DE-AUDITORIA.md`](./MODELO-DE-AUDITORIA.md)
+- Modelo de Documentação v1.0: [`MODELO-DE-DOCUMENTACAO.md`](./MODELO-DE-DOCUMENTACAO.md)
 - Adaptadores v1.0: Pasta [`agentes/`](./agentes/) ([`CLAUDE.md`](./agentes/CLAUDE.md), [`ANTIGRAVITY.md`](./agentes/ANTIGRAVITY.md), [`GEMINI.md`](./agentes/GEMINI.md), [`CODEX.md`](./agentes/CODEX.md), [`OUTROS-AGENTES.md`](./agentes/OUTROS-AGENTES.md))
 - Procedimentos Operacionais v1.0: Pasta [`procedimentos/`](./procedimentos/)
 - Modelos e Templates v1.0: Pasta [`modelos/`](./modelos/)

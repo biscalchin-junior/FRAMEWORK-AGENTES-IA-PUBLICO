@@ -37,8 +37,11 @@ Toda afirmação técnica, regra de arquitetura ou especificação deve pertence
 3. **Estrutura Mínima Obrigatória de uma ADR:**
    Toda ADR deve conter obrigatoriamente:
    - **Título e Data:** Identificador único e data de deliberação.
+   - **Decisor e Módulos Afetados:** Quem decidiu e quais módulos ou camadas a decisão atinge.
    - **Status:** Um dos 5 estados formais da tabela acima.
    - **Contexto e Problema:** A limitação técnica ou requisito de negócio que motivou a análise.
    - **Alternativas Avaliadas:** Pelo menos duas opções analisadas com prós, contras e impacto.
    - **Decisão e Justificativa:** A opção escolhida e a fundamentação técnica objetiva.
    - **Consequências:** Pontos positivos, custos de manutenção e trade-offs aceitos.
+   - **Histórico:** Data da proposta (e quem propôs) e data da aprovação pelo proprietário.
+4. **Onde Registrar:** Em `docs/decisoes-tecnicas.md` (catálogo único) ou em `docs/adrs/ADR-xxx-<titulo>.md` (um arquivo por decisão). Modelo pronto em [`modelos/MODELO-DECISOES.md`](../modelos/MODELO-DECISOES.md).

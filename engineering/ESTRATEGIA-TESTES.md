@@ -74,6 +74,20 @@ it('deve calcular o total do pedido com desconto progressivo aplicado', () => {
 - **Sem Esperas Artificiais (*Sleeps*):** É expressamente proibido usar `sleep(5000)` para aguardar operações assíncronas. Utilizar mecanismos determinísticos de polling com timeout (ex.: `waitFor()`).
 - **Eliminação de Testes Intermitentes (*Flaky Tests*):** Testes que falham aleatoriamente sem alteração de código devem ser imediatamente colocados em quarentena, diagnosticados e corrigidos como prioridade alta.
 
+### 3.3 Casos de Borda Obrigatórios
+Além do caminho feliz, os testes de regra de negócio devem cobrir:
+- Valores nulos, indefinidos, vazios ou strings em branco.
+- Limites numéricos (zero, valores negativos, números muito grandes).
+- Tentativas de acesso não autorizado ou com tenant incorreto.
+- Falhas de serviços externos, simuladas por mocks.
+
+### 3.4 Testes que Provam Algo
+- **Proibição de Falsos Positivos:** Teste sem asserção real (`expect(...)`) ou que só executa a função sem verificar o estado resultante é proibido.
+- **Mocks Conscientes:** Nunca mockar a própria regra sob teste. Mockar apenas fronteiras externas de I/O (APIs de terceiros, envio de e-mails, gateways de pagamento).
+
+### 3.5 Loop Fechado Antes do Commit
+Antes de qualquer commit ou pedido de homologação, o agente roda a sequência de verificação do projeto: **typecheck → lint → testes → build**. Se qualquer etapa falhar, **não há commit**: o agente lê o log real, corrige a causa-raiz e reinicia o loop até tudo passar. Supressões artificiais (`@ts-ignore`, `any` generalizado, `eslint-disable` sem justificativa, `--no-verify`) não contam como aprovação. Se a alteração envolve interface ou endpoint, o agente informa as rotas e os passos exatos para o usuário fazer a conferência visual ou funcional.
+
 ---
 
 ## 4. Testes de Mutação (*Mutation Testing*)

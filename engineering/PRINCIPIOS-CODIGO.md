@@ -58,3 +58,9 @@ O código ideal deve ser tão legível que suas intenções e tratamentos de err
 3. **Imutabilidade por Padrão:**
    - Em JavaScript/TypeScript: preferir `const` a `let`; evitar `var`. Utilizar métodos imutáveis de array (`map`, `filter`, `reduce`) em vez de mutações diretas em loops imperativos.
    - Em Python/outras linguagens: priorizar dataclasses congeladas (`frozen=True`) para objetos de valor (*Value Objects*).
+4. **Valores Monetários sem Ponto Flutuante:**
+   - Nunca usar `float`/`double` binário para dinheiro. Usar inteiros em centavos ou tipos decimais de precisão fixa (`numeric`/`decimal`).
+   - Ações financeiras críticas (pagamentos, transferências, estornos, emissão de notas) exigem chave de idempotência ([`TRATAMENTO-ERROS.md`](./TRATAMENTO-ERROS.md)).
+5. **Preservação de Comentários:**
+   - Ao editar arquivos existentes, preserve comentários de cabeçalho, explicações de contexto e docstrings já presentes.
+   - Só adicione comentário quando houver decisão de negócio ou arquitetural não óbvia; evite comentários que apenas repetem o que a linha faz.
