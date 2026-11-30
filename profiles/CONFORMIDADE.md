@@ -5,7 +5,7 @@
 **Status:** `APROVADO` — a **lista de itens (Seções 4 a 6) foi aprovada pelo Proprietário em 14/11/2026**, os **ajustes do piloto (v0.3.0) em 19/11/2026** e o **agrupamento para o F-06 (Seção 7.1, v0.4.0, com o ajuste da regra 4 na v0.5.0) em 23/11/2026** ([`core/GESTAO-DE-DECISOES.md`](../core/GESTAO-DE-DECISOES.md)). Marca **v0, não calibrada** até 3 usos reais (Seção 9).\
 **Classificação de Risco:** R1 (documental; orienta uma auditoria somente leitura, não executa nada)\
 **Origem:** item F-03 da fila, etapa 1\
-**Relaciona-se com:** [`PERFIS.md`](./PERFIS.md) v0.6.0 (o que cada perfil adota), [`MODELO-DE-AUDITORIA.md`](../MODELO-DE-AUDITORIA.md) (severidades e formato do relatório)
+**Relaciona-se com:** [`PERFIS.md`](./PERFIS.md) v0.8.0 (o que cada perfil adota), [`MODELO-DE-AUDITORIA.md`](../MODELO-DE-AUDITORIA.md) (severidades e formato do relatório)
 
 > [!IMPORTANT]
 > **A conformidade mede e relata; não corrige.** Quem executa este checklist é um auditor somente leitura (Cláusula Pétrea 3 de [`AGENTS.md`](../AGENTS.md)): não edita o projeto, só grava o próprio relatório, com aceite do usuário. Transformar as lacunas em itens da fila do projeto é o item F-06 (skill `/adotar`, Seção 7.1); corrigir fica com o projeto. **Não há nota nem score:** o resultado é o status de cada item, com evidência.

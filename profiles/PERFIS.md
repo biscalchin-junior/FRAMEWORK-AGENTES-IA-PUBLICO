@@ -98,7 +98,7 @@ Nome repetido recebe sufixo `-2`, `-3`. O número da revisão é a quantidade de
 
 ```markdown
 # Triagem de adoção do framework — revisão N
-Versão da tabela: PERFIS v0.6.0 (não calibrada) · Data: AAAA-MM-DD HH:MM · Modo: existente | novo (declarado)
+Versão da tabela: PERFIS v0.8.0 (não calibrada) · Data: AAAA-MM-DD HH:MM · Modo: existente | novo (declarado)
 Mudou desde a revisão anterior: (perfil e fatos que mudaram de resposta; "primeira revisão" se não houver)
 
 ## Legenda dos códigos
@@ -145,9 +145,9 @@ O Proprietário aprovou as quatro recomendações do executor:
 |---|---|---|
 | 0.1.0 | 2026-11-14 | Primeira redação (F-01, etapa 1), em `PROPOSTA`. |
 | 0.2.0 | 2026-11-14 | Lista de fatos e 4 decisões da Seção 8 aprovadas pelo Proprietário; status `APROVADO` (continua v0, não calibrada). |
-| 0.6.0 | 2026-11-14 | Ajustes F e G do piloto, aprovados pelo Proprietário: fato 8 só conta worktree com branch própria e mais de 1 commit em 90 dias; fato 2 não conta preço de produto catalogado ou monitorado. Nenhum perfil dos 6 projetos do piloto muda. |
-| 0.5.0 | 2026-11-14 | Fato 6: cashback, vale-crédito ou saldo de loja utilizável pelo cliente conta como "sim" (decisão do Proprietário, caso Projeto Alfa). |
-| 0.4.0 | 2026-11-14 | Ajustes do piloto (A, B, C, E): fatos 6, 7 e 8 redefinidos e pergunta ao usuário antes de fechar "não sei" (regra 3). |
 | 0.3.0 | 2026-11-14 | A pedido do Proprietário: cada triagem gera revisão nova com histórico no projeto avaliado e no framework (Seção 6). Tabela de fatos inalterada. |
+| 0.4.0 | 2026-11-14 | Ajustes do piloto (A, B, C, E): fatos 6, 7 e 8 redefinidos e pergunta ao usuário antes de fechar "não sei" (regra 3). |
+| 0.5.0 | 2026-11-14 | Fato 6: cashback, vale-crédito ou saldo de loja utilizável pelo cliente conta como "sim" (decisão do Proprietário, caso Projeto Alfa). |
+| 0.6.0 | 2026-11-14 | Ajustes F e G do piloto, aprovados pelo Proprietário: fato 8 só conta worktree com branch própria e mais de 1 commit em 90 dias; fato 2 não conta preço de produto catalogado ou monitorado. Nenhum perfil dos 6 projetos do piloto muda. |
 | 0.7.0 | 2026-11-23 | Decisão da condição 2 da v1 (por delegação do Proprietário): `MAQUINA-DE-ESTADOS` e `HANDOFF` estacionadas fora do perfil Completo (Seção 8, item 6). Tabela de fatos inalterada; nenhum perfil dos projetos triados muda de nível. |
 | 0.8.0 | 2026-11-28 | F-13 (escopo `docs/escopo-codigos-explicados.md`, aprovado pelo Proprietário): o registro abre com "Legenda dos códigos" (Seção 6). Tabela de fatos e regras inalteradas; registros anteriores continuam válidos. |
