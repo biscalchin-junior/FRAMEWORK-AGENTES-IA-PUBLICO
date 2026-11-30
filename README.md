@@ -11,9 +11,9 @@
 Você não precisa ler este repositório inteiro para usar o framework. Os **comandos** guiam o caminho, e o manual explica cada um em linguagem simples:
 
 - **[`INSTALAR.md`](./INSTALAR.md):** como instalar os 5 comandos no seu computador (Windows, Mac ou Linux), em uns 5 minutos. **Comece por aqui.**
-- **[`manual/COMO-USAR.md`](./manual/COMO-USAR.md)** ([PDF](./manual/COMO-USAR.pdf)): o que o framework é, em que ordem rodar os comandos e o que fazer quando algo dá errado. Leva uns 10 minutos.
-- **[`manual/COMANDOS.md`](./manual/COMANDOS.md)** ([PDF](./manual/COMANDOS.pdf)): uma ficha por comando (para que serve, quando usar, o que faz, o que nunca faz, se escreve arquivos).
-- **[`manual/COMO-FUNCIONA.md`](./manual/COMO-FUNCIONA.md)** ([PDF](./manual/COMO-FUNCIONA.pdf)): a ideia por trás do framework e os processos (perfis, fila, escopo, risco, conformidade, quem decide o quê).
+- **[`manual/COMO-USAR.md`](./manual/COMO-USAR.md)**: o que o framework é, em que ordem rodar os comandos e o que fazer quando algo dá errado. Leva uns 10 minutos.
+- **[`manual/COMANDOS.md`](./manual/COMANDOS.md)**: uma ficha por comando (para que serve, quando usar, o que faz, o que nunca faz, se escreve arquivos).
+- **[`manual/COMO-FUNCIONA.md`](./manual/COMO-FUNCIONA.md)**: a ideia por trás do framework e os processos (perfis, fila, escopo, risco, conformidade, quem decide o quê).
 - **[`CONTRIBUTING.md`](./CONTRIBUTING.md):** quer adaptar ou propor uma melhoria? Faça um fork e envie um Pull Request.
 
 **Os 5 comandos, na ordem em que costumam ser usados:**
@@ -316,9 +316,9 @@ O objetivo final é permitir que o responsável humano defina objetivos estraté
 - [`CONTRIBUTING.md`](./CONTRIBUTING.md): Guia formal para submissão de melhorias.
 
 ### Manual do Usuário (em português simples)
-- [`manual/COMO-USAR.md`](./manual/COMO-USAR.md) (e [PDF](./manual/COMO-USAR.pdf)): em que ordem usar os comandos, para projeto novo e para projeto existente.
-- [`manual/COMANDOS.md`](./manual/COMANDOS.md) (e [PDF](./manual/COMANDOS.pdf)): uma ficha por comando (`/iniciar-projeto`, `/triagem`, `/conformidade`, `/adotar`, `/escopo`).
-- [`manual/COMO-FUNCIONA.md`](./manual/COMO-FUNCIONA.md) (e [PDF](./manual/COMO-FUNCIONA.pdf)): a ideia e os processos do framework.
+- [`manual/COMO-USAR.md`](./manual/COMO-USAR.md): em que ordem usar os comandos, para projeto novo e para projeto existente.
+- [`manual/COMANDOS.md`](./manual/COMANDOS.md): uma ficha por comando (`/iniciar-projeto`, `/triagem`, `/conformidade`, `/adotar`, `/escopo`).
+- [`manual/COMO-FUNCIONA.md`](./manual/COMO-FUNCIONA.md): a ideia e os processos do framework.
 - [`INSTALAR.md`](./INSTALAR.md): instalação dos comandos; scripts [`instalar.ps1`](./instalar.ps1) (Windows) e [`instalar.sh`](./instalar.sh) (Mac/Linux).
 - [`skills/`](./skills/): o código-fonte dos 5 comandos. [`templates/projeto-novo/`](./templates/projeto-novo/): o modelo usado pelo `/iniciar-projeto`.
 
