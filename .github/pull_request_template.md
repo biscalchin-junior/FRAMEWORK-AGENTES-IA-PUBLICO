@@ -6,7 +6,7 @@
 ## Ela serve para qualquer projeto (global) ou só para o seu (pessoal)?
 <!-- Se for só do seu projeto, mantenha no seu fork e não envie. -->
 - [ ] Global: qualquer pessoa, em qualquer projeto, se beneficia.
-- [ ] Específica de um tipo de projeto ou de uma ferramenta (explique abaixo onde deve ficar: `profiles/`, `adapters/`...).
+- [ ] Específica de um tipo de projeto ou de uma ferramenta (explique abaixo onde deve ficar: `profiles/`, `agentes/`...).
 
 ## Como você testou?
 <!-- Ex.: instalei os comandos a partir do meu fork e rodei /triagem numa pasta de teste. -->

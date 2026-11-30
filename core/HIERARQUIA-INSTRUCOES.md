@@ -44,7 +44,7 @@ Quando houver dúvida, ambiguidade ou instruções conflitantes entre diferentes
 └───────────────────────────────────┬────────────────────────────────────┘
                                     ▼
 ┌────────────────────────────────────────────────────────────────────────┐
-│ NÍVEL 4: Adaptadores Específicos das Ferramentas (adapters/)           │
+│ NÍVEL 4: Adaptadores Específicos das Ferramentas (agentes/)            │
 │ (Configurações operacionais para Claude, Antigravity, Gemini, Codex)   │
 └───────────────────────────────────┬────────────────────────────────────┘
                                     ▼
@@ -88,8 +88,8 @@ Quando houver dúvida, ambiguidade ou instruções conflitantes entre diferentes
 - **Conteúdo:** As 12 regras universais (R01 a R12), limites de autonomia e ADRs formalmente homologadas (`APROVADO`).
 - **Regra:** Fonte única da verdade das regras do projeto. Anula qualquer instrução divergente contida em adaptadores de ferramentas ou documentos secundários.
 
-### Nível 4 — Adaptadores Específicos de Ferramentas (`adapters/`)
-- **Origem:** Arquivos como `adapters/claude-code/CLAUDE.md`, `adapters/antigravity/` ou `adapters/gemini-cli/`.
+### Nível 4 — Adaptadores Específicos de Ferramentas (`agentes/`)
+- **Origem:** Arquivos como `agentes/CLAUDE.md`, `agentes/ANTIGRAVITY.md` ou `agentes/GEMINI.md`.
 - **Conteúdo:** Modelos sugeridos, comandos slash, hooks locais e gestão de contexto da ferramenta.
 - **Regra:** Apenas especializam a operação. Em caso de divergência com o Nível 3, prevalece o Nível 3.
 

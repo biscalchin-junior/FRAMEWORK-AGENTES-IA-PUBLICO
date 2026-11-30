@@ -46,7 +46,7 @@ Por isso, este repositório adota uma política rigorosa de **estabilidade, neut
 Uma melhoria identificada em um projeto específico **NÃO deve ser importada automaticamente para o framework universal**. Primeiro, deve-se avaliar se ela é:
 - *Universal:* Aplicável à maioria absoluta dos projetos de software.
 - *Específica de Domínio:* Deve ser alocada na pasta `profiles/` (ex: `profiles/FINANCEIRO.md`).
-- *Específica de Ferramenta:* Deve ser alocada na pasta `adapters/` correspondente.
+- *Específica de Ferramenta:* Deve ser alocada no adaptador correspondente da pasta `agentes/` (ex.: `agentes/CLAUDE.md`).
 
 ### Etapa 2: Elaboração da Proposta (RFC / Pull Request)
 A alteração deve ser submetida em uma branch específica (ex: `feature/melhoria-core-riscos`):
