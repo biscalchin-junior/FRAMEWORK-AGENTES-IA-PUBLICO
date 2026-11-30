@@ -8,22 +8,22 @@ Para saber **como usar** os comandos depois de instalados, leia o [COMO-USAR](./
 
 1. **Claude Code** instalado e funcionando (a ferramenta de IA que roda os comandos). Instruções do fabricante: <https://claude.com/claude-code>.
 2. **Git** instalado (para baixar o framework). Para conferir, abra um terminal e digite `git --version`.
-3. **Acesso ao repositório do framework** no GitHub. Se o repositório for privado, peça ao dono do framework para convidar você como colaborador e aceite o convite que chega por e-mail.
+3. **Internet.** O repositório do framework é público no GitHub: não precisa de conta, convite nem senha para baixar.
 
 ## Passo a passo
 
-**Passo 1. Baixe o framework** (isto cria uma pasta nova com todo o framework dentro). Abra um terminal numa pasta de sua escolha e digite, trocando o endereço pelo que o dono do framework passou:
+**Passo 1. Baixe o framework** (isto cria uma pasta nova com todo o framework dentro). Abra um terminal numa pasta de sua escolha e digite:
 
 ```
-git clone <ENDEREÇO-DO-REPOSITÓRIO>
+git clone https://github.com/biscalchin-junior/FRAMEWORK-AGENTES-IA-PUBLICO.git
 ```
 
-Se você fez um *fork* (uma cópia sua do framework no GitHub), use o endereço do **seu** fork.
+Se você fez um *fork* (uma cópia sua do framework no GitHub), use o endereço do **seu** fork; a pasta criada terá o nome do seu fork.
 
 **Passo 2. Entre na pasta que foi criada:**
 
 ```
-cd FRAMEWORK-AGENTES-IA
+cd FRAMEWORK-AGENTES-IA-PUBLICO
 ```
 
 **Passo 3. Rode o instalador.** Escolha o seu sistema:
@@ -78,9 +78,9 @@ Só são removidos os comandos que o instalador criou. Os seus continuam no luga
 | O que aconteceu | O que fazer |
 |---|---|
 | O comando `git` não existe | Instale o Git (<https://git-scm.com>) e abra um terminal novo. |
-| O `git clone` pede senha ou diz que não achou o repositório | Você ainda não tem acesso. Peça o convite ao dono do framework e aceite o e-mail do GitHub. |
+| O `git clone` pede senha ou diz que não achou o repositório | O endereço foi digitado errado. Copie o comando do Passo 1 de novo, exatamente como está. |
 | O Windows diz que "a execução de scripts está desabilitada" | Use exatamente o comando do Passo 3 (com `-ExecutionPolicy Bypass`). Ele libera só esta execução. |
-| O instalador diz que não achou a pasta `skills` | Você não está dentro da pasta do framework. Digite `cd FRAMEWORK-AGENTES-IA` e tente de novo. |
+| O instalador diz que não achou a pasta `skills` | Você não está dentro da pasta do framework. Digite `cd FRAMEWORK-AGENTES-IA-PUBLICO` e tente de novo. |
 | O instalador mostra "Pulados" | Você já tinha comandos com esses nomes. Se quiser trocar pelos do framework, rode de novo com `-Forcar` ou `--forcar`. |
 | Os comandos não aparecem no Claude Code | Feche e abra o Claude Code. Se continuar, digite `/help` e veja se há aviso sobre a pasta de comandos. |
 | O comando abre e diz que a "instalação não foi feita" | O texto do comando ainda tem um marcador sem caminho. Rode o instalador de novo, de dentro da pasta do framework. |
