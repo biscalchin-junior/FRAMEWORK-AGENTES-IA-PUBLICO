@@ -5,16 +5,16 @@ description: Fecha o escopo de uma ideia nova ou mudança relevante ANTES de qua
 
 # Escopo antes de codar
 
-> **Versão desta skill:** pacote de comandos 0.2.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.4.0 (v0, não calibrada).
 
 Objetivo: o usuário sair daqui com um escopo fechado e problemas antecipados, sem uma linha de código escrita.
 Não implemente nada, não edite código. Só leia o que for preciso para fazer perguntas melhores (código vence documentação).
 
 ## Como conduzir
 
-0. **Entre em modo de planejamento** (`EnterPlanMode`, carregue o schema com `ToolSearch` se estiver adiado). Ele bloqueia edição de arquivos, então garante que nenhum código nasce durante o escopo. Faça as perguntas no chat (ou com `AskUserQuestion` quando a decisão for de múltipla escolha). Ao final, apresente o escopo de uma página via `ExitPlanMode`: **a aprovação do usuário ali é a aprovação do escopo**. Só depois grave o doc.
+0. **Entre em modo de planejamento** (`EnterPlanMode`, carregue o schema com `ToolSearch` se estiver adiado). Ele bloqueia edição de arquivos, então garante que nenhum código nasce durante o escopo. Faça as perguntas no chat (ou com `AskUserQuestion` quando a decisão for de múltipla escolha). Ao final, mostre o escopo de uma página **no chat, em português**, e peça a aprovação escrita (regra "Aprovação do escopo", abaixo). Use o `ExitPlanMode` só para sair do modo de planejamento e liberar a gravação: **o clique na janela dele (em inglês) não aprova o escopo** (F-11). Só depois da aprovação escrita grave o doc.
 1. **Releia a ideia** em uma frase e confirme se entendeu. Se o item já tem doc no projeto (ex.: `docs/` ou cronograma), leia só ele.
-2. **Pergunte em blocos de 3 a 5**, nunca a lista toda de uma vez. Cada pergunta diz do que se trata, por que importa e o que acontece se não decidir (item 4 de "Como falar de códigos", pode ser numa frase só) e traz a **minha recomendação** (padrão) para o usuário poder responder só "ok" ou corrigir. Espere as respostas antes do próximo bloco.
+2. **Pergunte em blocos de 3 a 5**, nunca a lista toda de uma vez. Cada pergunta diz do que se trata, por que importa e o que acontece se não decidir (item 4 de "Como falar de códigos", pode ser numa frase só) e traz a **minha recomendação** (padrão) para o usuário poder responder só "ok" ou corrigir. Espere as respostas antes do próximo bloco. **Resposta que não decide não vira decisão** (F-11): "Other", "não sei", "preciso que você oriente" ou pedido de explicação levam a orientar, recomendar e **perguntar de novo**. O que ficar sem resposta vai para "Perguntas ainda abertas", nunca como decidido (nem com "decisão do usuário").
 3. **Use o que o código já mostra** para tornar a pergunta concreta ("hoje X faz Y, e isso quebra se...") em vez de pergunta genérica.
 4. **Pare de perguntar** quando as respostas deixarem de mudar a decisão. Não faça pergunta de enfeite.
 
@@ -74,7 +74,10 @@ Data: <dd/mm/aaaa> · Status: aprovado / rascunho
 
 ## Regras
 
-- **Sem aprovação explícita do usuário no escopo, não implemente.** "Gostei" ou "ok" sobre o escopo final conta; silêncio não.
+- **Sem aprovação explícita do usuário no escopo, não implemente.**
+- **Aprovação do escopo (F-11).** Só vale aprovação **escrita pelo usuário no chat**, depois do resumo de uma página em português: "aprovo" ou outra frase inequívoca sobre o escopo inteiro ("aceito", "concordo com o escopo"). **Não aprovam:** o clique na janela do modo de planejamento ou em qualquer janela em inglês; "ok" dado a uma pergunta isolada; silêncio; resposta "Other" ou pedido de orientação. Aprovação parcial ("aprovo, menos X") aprova o resto, e X volta como pergunta.
+- **`Status: aprovado` só com essa aprovação.** Nunca grave `Status: aprovado` nem marque `escopado` por conta própria; sem a aprovação escrita, o doc fica `Status: rascunho`.
+- **Trava automática se respeita.** Se uma trava (permissão negada, gancho, classificador de segurança) barrar a gravação do escopo ou do status, **pare e avise o usuário em português**. Não grave o mesmo conteúdo por outro caminho (outra ferramenta ou outro comando).
 - **Todo projeto tem fila** (padrão: `docs/fila.md`, ou a equivalente que o CLAUDE.md/AGENTS.md do projeto declarar). Ao gravar o escopo, marque o item `escopado` e rode o script da fila, se houver. Se a fila não tiver coluna de situação (painel, §0 de PENDENCIAS), o doc do escopo carrega `Status: aprovado` no cabeçalho, e a linha da fila cita o doc: **só implemento o que tem escopo `aprovado`**. Projeto sem fila: ofereça criá-la a partir do modelo antes de seguir.
 - Escopo aprovado não é eterno: se a implementação descobrir algo que o invalida, pare e volte ao usuário.
 - Ideia nova puxada no meio de outro trabalho vai para o fim da fila (regra do projeto); só se escopa agora se o usuário pedir.

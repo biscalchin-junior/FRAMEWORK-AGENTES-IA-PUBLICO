@@ -8,6 +8,12 @@ O formato baseia-se em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0
 
 ## [Não lançado]
 
+### ✨ Alterado (uso real no Projeto Eta: F-10, F-11 e F-12)
+- `/escopo`: só vale aprovação escrita no chat depois do resumo em português. O clique na janela em inglês, um "ok" a uma pergunta isolada, o silêncio e o pedido de orientação não aprovam. `Status: aprovado` só com essa aprovação, e trava automática barrando a gravação faz o agente parar e avisar.
+- `profiles/CONFORMIDADE.md` v0.7.0: novo status "pendente de objeto" (a triagem diz que o projeto vai ter aquilo, mas o código ainda não existe). A `/adotar` junta esses itens num único "reavaliar quando o código existir".
+- `profiles/PERFIS.md` v0.9.0: o fato que sozinho decide o perfil exige "qual dado e onde fica"; a evidência da sessão que contradiz uma resposta vai para a coluna de evidência, com pergunta ao usuário.
+- Pacote de comandos 0.4.0; manual e README com as versões novas.
+
 ### 🗑️ Removido
 - Documentos v1.0 da raiz já substituídos pela v2.0: `REGRAS-DE-TRABALHO.md` (→ `core/PRINCIPIOS.md`), `GOVERNANCA-E-AUTONOMIA.md` (→ `core/AUTONOMIA-E-AUTORIZACOES.md`), `CONTINUIDADE-ENTRE-SESSOES.md` (→ `core/CONTINUIDADE.md`), `MODELO-DE-DECISOES-TECNICAS.md` (→ `core/GESTAO-DE-DECISOES.md`), `SEGURANCA-E-PROTECAO-DE-DADOS.md` (→ `security/`) e `CRITERIOS-DE-QUALIDADE.md` (→ `engineering/`). O conteúdo que só existia na v1.0 foi fundido nos documentos v2.0 antes da remoção.
 - PDFs do manual (`manual/*.pdf`): carregavam caminhos locais da máquina de quem os gerou e exigiam reimpressão a cada mudança. Os `.md` são a fonte.

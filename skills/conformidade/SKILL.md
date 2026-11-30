@@ -7,7 +7,7 @@ description: Auditoria de conformidade com o perfil de adoção do framework de 
 
 > **Pasta do framework (preenchida na instalação):** `{{PASTA_DO_FRAMEWORK}}`
 > Se a linha acima ainda mostrar chaves duplas em vez de um caminho, a instalação não foi feita: **pare** e peça ao usuário para rodar o instalador do framework (`instalar.ps1` no Windows ou `instalar.sh` no Mac/Linux, ver `INSTALAR.md`). Todos os arquivos do framework citados abaixo ficam dentro dessa pasta.
-> **Versão desta skill:** pacote de comandos 0.2.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.4.0 (v0, não calibrada).
 
 Objetivo: dizer **se o projeto cumpre o que o perfil escolhido exige**, item a item, com evidência.
 **Mede e relata; não corrige.** Auditoria é 100% somente leitura (Cláusula Pétrea 3 do `AGENTS.md` do framework).
@@ -49,7 +49,7 @@ Proibido: executar, instalar ou compilar o projeto; qualquer `git` que altere es
 
 Rode os itens da Seção 4 de `CONFORMIDADE.md` **cumulativos pelo perfil**: Enxuto = 4.1; Padrão = 4.1 + 4.2; Completo = 4.1 + 4.2 + 4.3.
 - Só leitura de documentos e `git log -10` (e `-5`/`-3` onde o item pedir). **Não gasta o orçamento da Parte B.**
-- Para cada item, registre o status da Seção 2 (conforme, parcial, equivalente, **não conforme**, não comprovado, não se aplica) com a **evidência** (caminho e linha, trecho mínimo ou saída de comando). Sem evidência = **não comprovado** (conta como lacuna). Evidência que **contradiz** o item = **não conforme** (violação). "Equivalente" só com mecanismo **declarado** pelo projeto. Siga os ajustes da v0.3.0 do `CONFORMIDADE.md`: A-05 e A-07 são "não se aplica" se A-04 não tem fila; A-01 e A-15 aceitam mecanismo equivalente; A-10 aceita skill própria por tema.
+- Para cada item, registre o status da Seção 2 (conforme, parcial, equivalente, **não conforme**, não comprovado, não se aplica, **pendente de objeto**) com a **evidência** (caminho e linha, trecho mínimo ou saída de comando). Sem evidência = **não comprovado** (conta como lacuna). Evidência que **contradiz** o item = **não conforme** (violação). "Equivalente" só com mecanismo **declarado** pelo projeto. Gatilho presente pela triagem mas **nenhum código do objeto** ainda (ex.: fato 1 = sim e nenhuma rota de login) = **pendente de objeto**, nunca "não se aplica" nem "conforme"; vale também para B-05 (sem `catch` vazio) em projeto sem código e para A-16 (dependências com justificativa) sem dependência ainda (Seção 2 do `CONFORMIDADE.md`, v0.7.0). Siga os ajustes da v0.3.0 do `CONFORMIDADE.md`: A-05 e A-07 são "não se aplica" se A-04 não tem fila; A-01 e A-15 aceitam mecanismo equivalente; A-10 aceita skill própria por tema.
 - Completo: A-25 a A-28 saem "não se aplica" se o projeto não delega a outro agente (evidência: não há DAA nem delegação). Itens I-01 e I-02 vão como **INFORMATIVO**, nunca como lacuna.
 
 ## Parte B: amostra de código (orçamento fixo)
@@ -77,13 +77,14 @@ Orçamento: **Enxuto 1** (só B-01), **Padrão 12**, **Completo 20**. Cada item 
 
 ## Gravar o relatório (só com aceite)
 
-Formato da Seção 8 de `CONFORMIDADE.md` (abre com a "Legenda dos códigos"; escopo e limitações, status por item, resumo, achados com plano de ação, decisão do usuário). Cada rodada é **revisão nova**; nada é sobrescrito. Grave em **1 lugar**:
+Formato da Seção 8 de `CONFORMIDADE.md` (abre com a "Legenda dos códigos"; escopo e limitações, status por item, resumo, achados com plano de ação, decisão do usuário). Cada rodada é **revisão nova**; nada é sobrescrito. Grave em **1 lugar** (ou 2, com a cópia de calibragem):
 
-**Projeto avaliado:** `docs/conformidade/AAAA-MM-DD_HHMM.md`.
+1. **Projeto avaliado:** `docs/conformidade/AAAA-MM-DD_HHMM.md`.
+2. **Cópia de calibragem no framework (só se a pasta do framework tiver `{{PASTA_DO_FRAMEWORK}}/docs/triagens/` ou `{{PASTA_DO_FRAMEWORK}}/docs/conformidade/`):** `{{PASTA_DO_FRAMEWORK}}/docs/conformidade/<nome-da-pasta-do-projeto>/AAAA-MM-DD_HHMM.md`, mesmo conteúdo do item 1. Serve para calibrar o checklist com projetos reais; essa pasta é ignorada pelo Git (só local). Se nenhuma das duas pastas existir (caso de quem instalou a versão pública), **não grave e não crie** nada no framework; não mencione a cópia.
 
-Regras: nome repetido recebe sufixo `-2`, `-3`; número da revisão = arquivos existentes + 1; havendo anterior, diga o que mudou. O relatório guarda caminhos e trechos mínimos, **nunca segredo**. É o **único arquivo** que a skill escreve. Se o projeto não tiver `docs/`, avise antes de criar.
+Regras: nome repetido recebe sufixo `-2`, `-3`; número da revisão = arquivos existentes + 1; havendo anterior, diga o que mudou. O relatório guarda caminhos e trechos mínimos, **nunca segredo**. São os **únicos arquivos** que a skill escreve (a subpasta do projeto dentro de `docs/conformidade/` do framework pode ser criada sem aviso extra). Se o projeto não tiver `docs/`, avise antes de criar.
 
-Antes de gravar, escreva, em português simples, o aviso de autorização com cinco linhas: **AÇÃO** (o que pretende fazer), **MOTIVO** (por que), **RISCO** (o que pode dar errado), **CONSEQUÊNCIA** (o que muda se aceitar e se dá para desfazer) e **RECOMENDAÇÃO** (se é seguro aceitar). Se recusar, só mostre o relatório no chat.
+Antes de gravar, escreva, em português simples, o aviso de autorização com cinco linhas: **AÇÃO** (o que pretende fazer), **MOTIVO** (por que), **RISCO** (o que pode dar errado), **CONSEQUÊNCIA** (o que muda se aceitar e se dá para desfazer) e **RECOMENDAÇÃO** (se é seguro aceitar), **um único aviso** para os arquivos (1 ou 2). Se recusar, só mostre o relatório no chat.
 
 ## Fechamento
 

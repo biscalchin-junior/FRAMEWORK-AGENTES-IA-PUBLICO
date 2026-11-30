@@ -1,11 +1,11 @@
 # Checklist de Conformidade por Perfil de Adoção
 
-**Versão:** 0.6.0 (v0, não calibrada)\
+**Versão:** 0.7.0 (v0, não calibrada)\
 **Área:** Perfis (`profiles/`)\
-**Status:** `APROVADO` — a **lista de itens (Seções 4 a 6) foi aprovada pelo Proprietário em 14/11/2026**, os **ajustes do piloto (v0.3.0) em 19/11/2026** e o **agrupamento para o F-06 (Seção 7.1, v0.4.0, com o ajuste da regra 4 na v0.5.0) em 23/11/2026** ([`core/GESTAO-DE-DECISOES.md`](../core/GESTAO-DE-DECISOES.md)). Marca **v0, não calibrada** até 3 usos reais (Seção 9).\
+**Status:** `APROVADO` — a **lista de itens (Seções 4 a 6) foi aprovada pelo Proprietário em 14/11/2026**, os **ajustes do piloto (v0.3.0) em 19/11/2026** e o **agrupamento para o F-06 (Seção 7.1, v0.4.0, com o ajuste da regra 4 na v0.5.0) em 23/11/2026** e o **status "pendente de objeto" (v0.7.0) em 30/11/2026** ([`core/GESTAO-DE-DECISOES.md`](../core/GESTAO-DE-DECISOES.md)). Marca **v0, não calibrada** até 3 usos reais (Seção 9).\
 **Classificação de Risco:** R1 (documental; orienta uma auditoria somente leitura, não executa nada)\
 **Origem:** item F-03 da fila, etapa 1\
-**Relaciona-se com:** [`PERFIS.md`](./PERFIS.md) v0.8.0 (o que cada perfil adota), [`MODELO-DE-AUDITORIA.md`](../MODELO-DE-AUDITORIA.md) (severidades e formato do relatório)
+**Relaciona-se com:** [`PERFIS.md`](./PERFIS.md) v0.9.0 (o que cada perfil adota), [`MODELO-DE-AUDITORIA.md`](../MODELO-DE-AUDITORIA.md) (severidades e formato do relatório)
 
 > [!IMPORTANT]
 > **A conformidade mede e relata; não corrige.** Quem executa este checklist é um auditor somente leitura (Cláusula Pétrea 3 de [`AGENTS.md`](../AGENTS.md)): não edita o projeto, só grava o próprio relatório, com aceite do usuário. Transformar as lacunas em itens da fila do projeto é o item F-06 (skill `/adotar`, Seção 7.1); corrigir fica com o projeto. **Não há nota nem score:** o resultado é o status de cada item, com evidência.
@@ -31,6 +31,7 @@ A triagem ([`PERFIS.md`](./PERFIS.md)) diz **qual perfil** um projeto deve usar.
 | **Não conforme** | O código ou o documento **contradiz** o item, com prova (arquivo e linha ou saída de comando). É a **violação**; diferente de "não comprovado", aqui a evidência existe e mostra o problema. *(Novo na v0.3.0.)* | **Sim** |
 | **Não comprovado** | Nenhuma evidência foi encontrada. Conformidade exige prova; ausência de prova não é "ok". | **Sim** |
 | **Não se aplica** | O gatilho do item não existe no projeto (ex.: item de pagamento em projeto sem pagamento), com a evidência do gatilho ausente (fato da triagem). **Também** vale para A-05 e A-07 quando o projeto não tem fila (A-04 sem fila nem equivalente): a evidência é o próprio A-04, e a lacuna fica registrada lá. *(Ajuste da v0.3.0.)* | Não |
+| **Pendente de objeto** | O gatilho **existe** pela triagem (ex.: fato 1 = sim, o projeto vai ter login), mas o **código que o item examina ainda não existe**: a busca dirigida não achou nenhum objeto (rota de login, rota por id, cobrança) ou o projeto ainda não tem código. Evidência: o fato da triagem, a busca vazia e, se houver, a etapa da fila ou do plano em que o código vai nascer. Não é "não se aplica" (o gatilho existe) nem "conforme" (não há o que conferir). **Também** vale para B-05 em projeto sem arquivo de código e para A-16 quando a regra `R09` está declarada mas ainda não há manifesto nem dependência adicionada (sem a regra declarada, A-16 segue "não comprovado"). *(Novo na v0.7.0, F-10.)* | Não hoje; gera um item "reavaliar" à parte (Seção 7.1, regra 5) |
 | **Não verificado por limite** | O orçamento da Parte B (Seção 5) acabou antes de chegar ao item. Nunca vira "conforme". | Registrada à parte |
 | **Informativo** | Só no Completo, para documento em `PROPOSTA` (Seção 6). Nunca é lacuna. | Não |
 
@@ -104,7 +105,7 @@ Se o projeto não delega a outro agente, A-25 a A-28 saem como **não se aplica*
 
 - **Orçamento fixo por perfil:** Enxuto **1** (só B-01, credencial versionada); Padrão **12**; Completo **20** (pontos de partida, ajustáveis no piloto; Seção 9).
 - **Uma busca** = um item da Parte B = **uma busca dirigida** (Grep ou Glob) e a leitura de **até 2 trechos de 60 linhas**. Sem varredura integral, sem executar o projeto, sem instalar nada (`R12`).
-- Percorrer os itens **por severidade (CRÍTICO primeiro) e, dentro dela, na ordem da tabela** (Seção 5.3, final). Item cujo gatilho não existe vira "não se aplica" **sem gastar orçamento**. Item que depende de fato da triagem usa a resposta da triagem como gatilho (ex.: fato 1 = sim).
+- Percorrer os itens **por severidade (CRÍTICO primeiro) e, dentro dela, na ordem da tabela** (Seção 5.3, final). Item cujo gatilho não existe vira "não se aplica" **sem gastar orçamento**. Item que depende de fato da triagem usa a resposta da triagem como gatilho (ex.: fato 1 = sim). **Gatilho presente, mas a busca não acha nenhum código do objeto** (ex.: fato 1 = sim e nenhuma rota de login): status **pendente de objeto** (Seção 2), nunca "não se aplica" nem "conforme"; a busca conta no orçamento.
 - Acabou o orçamento: os itens restantes ficam **"não verificado por limite"** e vão listados no relatório. Nunca "conforme".
 - Achado sem prova (arquivo e linha ou saída) é **hipótese** (`R03`) e entra assim no relatório.
 - **Bloqueios imediatos** (B-01, B-05, B-06 e B-08 vêm dos "protocolos de bloqueio" dos dois checklists) são avisados ao usuário assim que comprovados, sem esperar o fim do relatório. Severidade: a da coluna "Se lacuna" (B-01 e B-08 CRÍTICO; B-05 e B-06 ALTO).
@@ -166,7 +167,7 @@ Registrados como **INFORMATIVO** no relatório e **nunca** como lacuna ([`PERFIS
 
 Usado pela skill `/adotar` para converter o relatório da `/conformidade` em itens da fila do projeto. Esta seção **não muda nenhum item, status ou orçamento**: um relatório gerado com a v0.3.0 ou mais nova vale como "versão atual" para a `/adotar`. A skill lê este mapa e **não copia** a lista de itens.
 
-**Quais status geram item.** Só **Parcial**, **Não conforme** e **Não comprovado** (as lacunas da Seção 2). **Conforme, Equivalente, Não se aplica e Informativo nunca geram item.** **Não verificado por limite** gera um único item "verificar" à parte (regra 5).
+**Quais status geram item.** Só **Parcial**, **Não conforme** e **Não comprovado** (as lacunas da Seção 2). **Conforme, Equivalente, Não se aplica e Informativo nunca geram item.** **Pendente de objeto** gera um único item "reavaliar" e **Não verificado por limite** um único item "verificar", ambos à parte (regra 5).
 
 **Mapa ID → tema** (um item de adoção por tema, se o tema tiver lacuna):
 
@@ -191,10 +192,10 @@ Todo ID das Seções 4 e 5 aparece em exatamente um tema. Os informativos (I-01,
 3. **Ordem:** pela maior severidade de lacuna dentro do item (a da coluna "Se lacuna", com a herança `R3`/`R4` da Seção 3, regra 8); empate, pela ordem T1 a T9.
 4. **Teto de cerca de 6 itens** (violações e temas, sem contar o "verificar"). Passando de 6, **só se fundem temas de severidade MÉDIO ou BAIXO**, num último item "demais temas" que mantém no corpo os IDs de cada um. **Tema de severidade ALTO ou CRÍTICO nunca entra no "demais temas".** Se mesmo com essa fusão os itens passarem de 6, a skill **não funde mais nada**: avisa quantos itens seriam e pergunta ao usuário se quer (a) todos, ou (b) só os de maior severidade até o teto, deixando o resto para a próxima rodada. Plano B do escopo: se o teto de 6 virar ruído, baixar para 3. *(Ajuste da v0.5.0, decisão do Proprietário em 23/11/2026, após o piloto do Projeto Alfa: o item "demais temas" fundiu 7 temas e cerca de 20 IDs, misturando ALTO com MÉDIO.)*
    - **Mesma causa de uma violação:** um ID de tema cuja evidência aponte o **mesmo arquivo ou o mesmo ajuste** de uma violação é **absorvido pelo item da violação** e não gera item próprio (ex.: A-08, `.gitignore` incompleto, e B-01, `.env.*` versionados). Em dúvida, a skill mantém separado e avisa.
-5. **"Verificar" à parte:** itens "não verificado por limite" viram um único item "verificar: <IDs>", cuja tarefa é rodar a `/conformidade` de novo com mais orçamento ou checar à mão. Não conta no teto e vem por último.
-6. **Título e idempotência:** todo item começa com o prefixo **"Adoção do perfil <perfil>:"** (perfil da triagem), seguido do tema, de "violação <ID>" ou de "verificar". A skill nunca altera linha existente e pula item aberto com o mesmo prefixo e o mesmo tema ou ID.
+5. **"Reavaliar" e "verificar" à parte:** itens "pendente de objeto" viram um único item "reavaliar quando o código existir: <IDs>", cuja tarefa é **incluir esses controles no escopo da etapa que cria o código** (login, rota por id, pagamento; se a fila do projeto já tiver essa etapa, o item cita qual é) e, quando ela terminar, rodar a `/conformidade` de novo *(v0.7.0, F-10)*. Itens "não verificado por limite" viram um único item "verificar: <IDs>", cuja tarefa é rodar a `/conformidade` de novo com mais orçamento ou checar à mão. Nenhum dos dois conta no teto; vêm por último, o "reavaliar" antes do "verificar".
+6. **Título e idempotência:** todo item começa com o prefixo **"Adoção do perfil <perfil>:"** (perfil da triagem), seguido do tema, de "violação <ID>", de "reavaliar" ou de "verificar". A skill nunca altera linha existente e pula item aberto com o mesmo prefixo e o mesmo tema ou ID.
 7. **Situação e modelo:** todo item nasce `aberto` (nunca `escopado`); cada um passa pelo `/escopo` no próprio projeto. Modelo sugerido: Sonnet; Haiku só para T1 a T4 no Enxuto.
-8. **Fechamento do item:** só com nova `/conformidade` em que os IDs do item saiam de Parcial, Não conforme ou Não comprovado. Autodeclaração não fecha.
+8. **Fechamento do item:** só com nova `/conformidade` em que os IDs do item saiam de Parcial, Não conforme, Não comprovado ou Pendente de objeto. Autodeclaração não fecha.
 
 ---
 
@@ -213,7 +214,7 @@ Nome repetido recebe sufixo `-2`, `-3`. O número da revisão é a quantidade de
 
 ```markdown
 # Conformidade com o perfil — revisão N
-Versões: CONFORMIDADE v0.6.0 (não calibrada) · PERFIS v0.8.0 · CHECKLIST-SEGURANCA v2.0.0 · CHECKLIST-ENGENHARIA v2.0.0
+Versões: CONFORMIDADE v0.7.0 (não calibrada) · PERFIS v0.9.0 · CHECKLIST-SEGURANCA v2.0.0 · CHECKLIST-ENGENHARIA v2.0.0
 Data: AAAA-MM-DD HH:MM · Projeto: <nome> · Perfil auditado: enxuto | padrão | completo (da triagem de AAAA-MM-DD, revisão N)
 Modo: linha de base | conformidade · Auditor: <modelo>, sessão independente da implementação
 Mudou desde a revisão anterior: (itens que mudaram de status; "primeira revisão" se não houver)
@@ -231,7 +232,7 @@ Orçamento da Parte B: usado X de Y. Itens "não verificado por limite": (lista)
 |---|---|---|---|---|
 
 ## 3. Resumo por status
-(contagem por status, incluindo "não conforme"; sem nota)
+(contagem por status, incluindo "não conforme" e "pendente de objeto"; sem nota)
 
 ## 4. Quadro de achados, detalhamento e plano de ação
 (formato de MODELO-DE-AUDITORIA §4; "lacuna de adoção" separada de "violação")
@@ -272,6 +273,10 @@ A lista das Seções 4 a 6 foi aprovada, com a decisão 2 resolvida pela alterna
 11. **B-05 separado por comentário de motivo** (Seção 5.2): sem motivo é violação; com motivo é conforme. **Aprovada.**
 12. **Enxuto mantido em 9 itens de processo e 1 de código**; reavaliar após mais usos (só 1 projeto Enxuto no piloto). **Aprovada.**
 
+## 10.2. Decisão do Proprietário sobre o uso real no Projeto Eta (aprovada em 30/11/2026)
+
+13. **Status "pendente de objeto"** (Seções 2, 5.1 e 7.1; F-10, escopo `docs/escopo-ajustes-uso-real.md`): gatilho presente pela triagem e código ainda inexistente deixam de sair "não se aplica" (B-09, B-12, B-16 no Projeto Eta) ou "conforme" (B-05, A-16); a `/adotar` gera um único item "reavaliar". **Aprovada.**
+
 ---
 
 ## 11. Histórico
@@ -283,4 +288,5 @@ A lista das Seções 4 a 6 foi aprovada, com a decisão 2 resolvida pela alterna
 | 0.3.0 | 2026-11-19 | Ajustes do piloto (F-03, etapa 4), decisões 7 a 12 (Seção 10.1): novo status "Não conforme"; A-05/A-07 "não se aplica" sem fila; A-01 e A-15 sem termo literal; A-10 aceita skill própria por tema; B-05 separa catch vazio com e sem motivo. Lista de itens e orçamentos inalterados. |
 | 0.4.0 | 2026-11-23 | F-06, etapa 1: nova Seção 7.1 (agrupamento das lacunas em itens de adoção para a `/adotar`: mapa ID→tema T1 a T9 e 8 regras), aprovada pelo Proprietário em 23/11/2026 (`APROVADO`; as 3 decisões: violações até 3 itens próprios, papéis e delegação juntos em T9, relatório da v0.3.0 válido). Itens, status e orçamentos inalterados; relatório da v0.3.0 continua válido para a `/adotar`. |
 | 0.5.0 | 2026-11-23 | F-06, piloto (decisão do Proprietário): regra 4 da Seção 7.1 ajustada. Só temas MÉDIO e BAIXO se fundem em "demais temas"; ALTO e CRÍTICO nunca; passando do teto mesmo assim, a skill avisa e o usuário escolhe; ID com a mesma causa de uma violação é absorvido por ela (ex.: A-08 e B-01). Itens, status e orçamentos inalterados. |
+| 0.7.0 | 2026-11-30 | F-10 (decisão 13, Seção 10.2): novo status "pendente de objeto" (Seção 2), regra da busca vazia com gatilho presente (Seção 5.1) e item "reavaliar" na `/adotar` (Seção 7.1, regras 5, 6 e 8). Itens e orçamentos inalterados; relatórios da v0.3.0 em diante continuam válidos para a `/adotar`. |
 | 0.6.0 | 2026-11-28 | F-13 (escopo `docs/escopo-codigos-explicados.md`, aprovado pelo Proprietário): o relatório abre com "Legenda dos códigos" (Seção 8). Itens, status, orçamentos e agrupamento inalterados; relatórios da v0.3.0 em diante continuam válidos para a `/adotar`. |

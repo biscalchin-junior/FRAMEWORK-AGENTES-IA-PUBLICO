@@ -1,6 +1,6 @@
 # Perfis de Adoção do Framework e Tabela de Fatos da Triagem
 
-**Versão:** 0.8.0 (v0, não calibrada)\
+**Versão:** 0.9.0 (v0, não calibrada)\
 **Área:** Perfis (`profiles/`)\
 **Status:** `APROVADO` pelo Proprietário em 2026-11-14 (lista de fatos e decisões da Seção 8), com a marca **v0, não calibrada** até 3 usos reais ([`core/GESTAO-DE-DECISOES.md`](../core/GESTAO-DE-DECISOES.md))\
 **Classificação de Risco:** R1 (documental; orienta decisão humana, não executa nada)\
@@ -61,6 +61,8 @@ Cada fato é **observável** (existe? há?), nunca opinião ("é crítico?", "é
 4. **Fato 8 é condicional:** sozinho vale Padrão; com qualquer outro fato "sim" ou "não sei", sobe a Completo. É uma **hipótese** a testar no piloto.
 5. **Não adotar é decisão do usuário**, não perfil. A triagem nunca recomenda menos que o Enxuto, mas o usuário pode decidir não adotar nada; registra-se a decisão e o motivo.
 6. **Recomendação com justificativa:** cada resposta cita a evidência; o perfil recomendado lista os fatos que o determinaram.
+7. **Fato decisivo exige a prova nomeada.** Fato decisivo é o que, sozinho, determina o perfil recomendado (se ele fosse "não", o perfil cairia). Ele traz uma linha **"qual dado ou recurso e onde fica"** (ex.: "fato 7: extrato de cada cliente, tabela `extratos` em `db/schema.sql`"). Se a resposta não tiver essa linha (caso comum quando é "declarada"), a skill **pergunta qual é antes de recomendar**; se o usuário não souber, o fato fica "não sei" (regra 3) e a ressalva diz isso. *(F-12, v0.9.0.)*
+8. **Evidência contrária não some.** Se algo observado na própria sessão contradiz uma resposta (ex.: fato 8 declarado "não" enquanto outra sessão altera a mesma pasta), a contradição vai **na coluna de evidência do fato**, não só nas ressalvas, e a skill mostra as duas coisas ao usuário e pergunta antes de fechar a resposta. Sem resposta, vale a regra 3 (sobe). *(F-12, v0.9.0.)*
 
 **Exemplos abstratos (não são os projetos do piloto):**
 
@@ -98,7 +100,7 @@ Nome repetido recebe sufixo `-2`, `-3`. O número da revisão é a quantidade de
 
 ```markdown
 # Triagem de adoção do framework — revisão N
-Versão da tabela: PERFIS v0.8.0 (não calibrada) · Data: AAAA-MM-DD HH:MM · Modo: existente | novo (declarado)
+Versão da tabela: PERFIS v0.9.0 (não calibrada) · Data: AAAA-MM-DD HH:MM · Modo: existente | novo (declarado)
 Mudou desde a revisão anterior: (perfil e fatos que mudaram de resposta; "primeira revisão" se não houver)
 
 ## Legenda dos códigos
@@ -110,6 +112,7 @@ ex.: `fato 7` — dado pessoal sensível (saúde, menores, financeiro individual
 
 **Perfil recomendado:** enxuto | padrão | completo
 **Fatos que determinaram:** (números e motivo)
+**Fato decisivo:** (número e nome; qual dado ou recurso e onde fica; regra 7 da Seção 4)
 **Ressalvas:** (ex.: fato respondido por estimativa)
 **Decisão final do usuário:** (perfil escolhido, ou "não adotar", e o motivo; data)
 ```
@@ -136,6 +139,7 @@ O Proprietário aprovou as quatro recomendações do executor:
 4. **"Escopo antes de codar" no Enxuto:** basta citar a regra (`R01`/`R07`) e a skill `/escopo` do ambiente do usuário; sem modelo próprio de escopo por ora.
 5. **Ajustes do piloto (2026-11-14), autorizados pelo Proprietário:** fato 7 definido (financeiro individual; CPF/CNPJ de cadastro fora), fato 8 exige atividade recente (worktree parado não conta), fato 6 exige saldo em nome de outra pessoa que ela possa usar ou sacar, e a skill pergunta antes de fechar um fato em "não sei". **Decidido pelo Proprietário no mesmo dia:** cashback ou vale-crédito que o cliente acumula e pode usar (ex.: `store_credits` no Projeto Alfa, onde cada compra gera cashback) **conta como dinheiro de terceiros** (fato 6 = sim).
 6. **Minutas `MAQUINA-DE-ESTADOS` e `HANDOFF` estacionadas fora do Completo (23/11/2026, por delegação do Proprietário, que pediu ao executor que decidisse a condição 2 da v1).** Substitui em parte os itens 1 e 3: o protocolo formal H1/H2 deixa de pertencer ao Completo e a ressalva de `PROPOSTA` deixa de ser obrigatória. Motivos: (a) são 87% do peso adicional do Completo (≈ 91,6 mil de ≈ 105,5 mil tokens, medição do mantenedor); (b) não há evidência de uso: o Projeto Alfa (Completo) não usa estados nem handoff (I-01 e I-02 sem lacuna), as rodadas B do F-07 não abriram arquivo do framework e a `MAQUINA-DE-ESTADOS` só foi relida nas sessões de revisão da própria Etapa 4.2; (c) homologar tornaria vinculante um conjunto R3 sem falha real que o justifique, contra a regra de parada da v1; (d) apagar perderia a revisão já feita (4 rodadas G2 e 11 deliberações `PEND`). Os arquivos ficam em `organization/` como `PROPOSTA`, não vigentes, com condição de volta registrada pelo mantenedor. Reversível pelo Proprietário a qualquer momento.
+7. **Fato decisivo e evidência contrária (30/11/2026, F-12, escopo `docs/escopo-ajustes-uso-real.md`):** regras 7 e 8 da Seção 4, depois da triagem do Projeto Eta, em que o fato 7 levou sozinho ao Completo sem dizer qual dado e o fato 8 foi declarado "não" com outra sessão alterando a mesma pasta. **Aprovada.**
 
 ---
 
@@ -150,4 +154,5 @@ O Proprietário aprovou as quatro recomendações do executor:
 | 0.5.0 | 2026-11-14 | Fato 6: cashback, vale-crédito ou saldo de loja utilizável pelo cliente conta como "sim" (decisão do Proprietário, caso Projeto Alfa). |
 | 0.6.0 | 2026-11-14 | Ajustes F e G do piloto, aprovados pelo Proprietário: fato 8 só conta worktree com branch própria e mais de 1 commit em 90 dias; fato 2 não conta preço de produto catalogado ou monitorado. Nenhum perfil dos 6 projetos do piloto muda. |
 | 0.7.0 | 2026-11-23 | Decisão da condição 2 da v1 (por delegação do Proprietário): `MAQUINA-DE-ESTADOS` e `HANDOFF` estacionadas fora do perfil Completo (Seção 8, item 6). Tabela de fatos inalterada; nenhum perfil dos projetos triados muda de nível. |
+| 0.9.0 | 2026-11-30 | F-12 (Seção 8, item 7): regras 7 (fato decisivo com "qual dado e onde fica") e 8 (evidência contrária na coluna de evidência, com pergunta) da Seção 4; linha "Fato decisivo" no registro (Seção 6). Tabela de fatos e pisos inalterados; registros anteriores continuam válidos. |
 | 0.8.0 | 2026-11-28 | F-13 (escopo `docs/escopo-codigos-explicados.md`, aprovado pelo Proprietário): o registro abre com "Legenda dos códigos" (Seção 6). Tabela de fatos e regras inalteradas; registros anteriores continuam válidos. |

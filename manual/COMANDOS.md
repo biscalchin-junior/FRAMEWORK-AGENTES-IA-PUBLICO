@@ -106,7 +106,7 @@ Os comandos usam códigos curtos para achar cada item nos documentos. **Na conve
 - Pergunta se o projeto **ainda não adotou** o framework (modo "linha de base": faltar coisa é normal e a lista vira a tarefa a fazer) ou se **diz que já adotou** (modo "conformidade": faltar pesa mais).
 - Pergunta se esta conversa é diferente da que fez o projeto. Se for a mesma, ele avisa que o resultado perde independência, mas segue.
 - Confere documentos e processo do projeto e, em seguida, uma amostra do código, com um limite fixo de verificações por perfil (Enxuto 1, Padrão 12, Completo 20). O que ficar fora do limite aparece como "não verificado por limite", nunca como "tudo certo".
-- Para cada item mostra o resultado: conforme, parcial, equivalente, não conforme, não comprovado ou não se aplica, sempre com a prova.
+- Para cada item mostra o resultado: conforme, parcial, equivalente, não conforme, não comprovado, não se aplica ou pendente de objeto (o projeto vai ter aquilo, por exemplo login, mas o código ainda não foi feito), sempre com a prova.
 - Se achar um problema grave (como senha versionada), avisa na hora, sem esperar o fim.
 
 **O que ele nunca faz:**
@@ -168,7 +168,7 @@ Os comandos usam códigos curtos para achar cada item nos documentos. **Na conve
 
 **O que ele nunca faz:**
 - Não escreve código nem implementa nada.
-- Não considera o escopo aprovado sem você dizer que sim. Silêncio não vale.
+- Não considera o escopo aprovado sem você **escrever** que aprova (por exemplo "aprovo"), depois do resumo em português. Clicar na janela em inglês, silêncio ou pedir orientação não valem como aprovação.
 
 **Ele escreve arquivos?** **Só depois de você aprovar o escopo:** grava o documento do escopo (em geral em `docs/escopo-<assunto>.md`) e marca o item da fila como "escopado".
 
@@ -190,4 +190,4 @@ Os comandos usam códigos curtos para achar cada item nos documentos. **Na conve
 
 ---
 
-*Conferido em 28/11/2026 com o pacote de comandos 0.2.0 (os 5 comandos, v0, não calibrada), tabela de perfis 0.8.0 e checklist de conformidade 0.6.0. Se algum desses comandos mudar, esta página fica desatualizada até ser revisada.*
+*Conferido em 30/11/2026 com o pacote de comandos 0.4.0 (os 5 comandos, v0, não calibrada), tabela de perfis 0.9.0 e checklist de conformidade 0.7.0. Se algum desses comandos mudar, esta página fica desatualizada até ser revisada.*

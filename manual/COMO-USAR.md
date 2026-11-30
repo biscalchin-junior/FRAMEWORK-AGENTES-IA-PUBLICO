@@ -91,4 +91,4 @@ Projeto existente ... /triagem  ->  /conformidade  ->  /adotar  ->  /escopo (a c
 
 ---
 
-*Conferido em 28/11/2026 com o pacote de comandos 0.2.0, tabela de perfis 0.8.0 e checklist de conformidade 0.6.0. Se os comandos mudarem, este guia fica desatualizado até ser revisado.*
+*Conferido em 30/11/2026 com o pacote de comandos 0.4.0, tabela de perfis 0.9.0 e checklist de conformidade 0.7.0. Se os comandos mudarem, este guia fica desatualizado até ser revisado.*
