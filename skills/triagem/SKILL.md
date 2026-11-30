@@ -7,7 +7,7 @@ description: Triagem de adoção do framework de agentes de IA. Recomenda, com e
 
 > **Pasta do framework (preenchida na instalação):** `{{PASTA_DO_FRAMEWORK}}`
 > Se a linha acima ainda mostrar chaves duplas em vez de um caminho, a instalação não foi feita: **pare** e peça ao usuário para rodar o instalador do framework (`instalar.ps1` no Windows ou `instalar.sh` no Mac/Linux, ver `INSTALAR.md`). Todos os arquivos do framework citados abaixo ficam dentro dessa pasta.
-> **Versão desta skill:** pacote de comandos 0.1.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.2.0 (v0, não calibrada).
 
 Objetivo: dizer **se vale adotar** o framework neste projeto e **em qual perfil**, com evidência por fato.
 **A decisão é do usuário.** A triagem só recomenda. Não aplica perfil, não instala, não cria arquivos de orientação.
@@ -15,6 +15,16 @@ Objetivo: dizer **se vale adotar** o framework neste projeto e **em qual perfil*
 ## Fonte única das regras
 
 Leia **`{{PASTA_DO_FRAMEWORK}}/profiles/PERFIS.md`** (Seções 2 a 6) antes de tudo. A tabela de fatos, os pisos, a trava de risco e o formato do registro vivem lá; **não os copie nem os lembre de memória**, porque a tabela muda na calibragem. Se o arquivo não existir ou a Seção 3 não listar os fatos, pare e avise o usuário. Anote a **versão** do cabeçalho (vai no registro).
+
+## Como falar de códigos (F-13; vale no chat e nos arquivos gravados)
+
+O usuário decide pelo que entende. Código solto (A-26, B-15, fato 7, R3) não ajuda ninguém a decidir.
+
+1. **Nenhum código sozinho no chat.** Todo código vem com o nome curto entre parênteses: "A-08 (arquivos de senha e chave fora do git)", "fato 7 (dado pessoal sensível)", "T3 (tema segredos)". Vale para itens A-xx, B-xx e I-xx, fatos, temas, achados, IDs da fila, riscos e regras. O nome sai do documento-fonte do framework (`profiles/CONFORMIDADE.md`, `profiles/PERFIS.md`, `core/CLASSIFICACAO-DE-RISCO.md`, `core/PRINCIPIOS.md`, a fila), **nunca de memória**. Se a fonte não tiver nome para o código, descreva em palavras e avise que falta o nome.
+2. **Risco e regra não se confundem:** escreva sempre a palavra antes, "risco R3 (mexe em login, dado sensível ou dinheiro)" e "regra R03 (evidência obrigatória)".
+3. **No resumo, o problema vem primeiro:** cada linha começa pelo que está errado e pelo efeito, e o código com nome vem depois, como referência para achar no relatório. Ex.: "Dá para tentar senhas sem limite no login, B-12 (limite de tentativas no login): parcial."
+4. **Toda pergunta de decisão** traz, antes da pergunta, três linhas: **Do que se trata** (em palavras simples), **Por que importa** e **Se não fizer nada** (o que acontece). Depois vem a pergunta, com a recomendação.
+5. **Arquivo gravado** (relatório, registro, linha de fila) mantém os códigos e abre com **"Legenda dos códigos"**: só os códigos usados nele, mas **todos**: inclusive os citados dentro da evidência e os do próprio projeto (regras, etapas, IDs da fila dele, com o nome tirado do documento do projeto), um por linha, com o nome curto da fonte. Código que não existe mais na fonte leva "(item retirado)".
 
 ## Escolha o modo
 
@@ -45,18 +55,18 @@ Se o resultado for **Completo**, inclua a **ressalva obrigatória** da Seção 2
 
 ## Devolver ao usuário (curto)
 
-- Tabela dos fatos: número, fato, resposta, evidência (ou "declarada").
-- **Perfil recomendado** e os **fatos que o determinaram**, em uma ou duas frases.
+- Tabela dos fatos: número, nome curto do fato, resposta, evidência (ou "declarada").
+- **Perfil recomendado** e os **fatos que o determinaram** (cada um com o nome, ex.: "fato 7 (dado pessoal sensível)"), em uma ou duas frases, dizendo o que no projeto fez o fato valer.
 - Ressalvas (Completo com documentos em minuta; fatos "não sei").
 - Marca: **"Tabela PERFIS v<versão>, v0 não calibrada"**.
-- Pergunta: qual é a **decisão final**: perfil recomendado, outro perfil, ou não adotar (com motivo)?
+- Pergunta de decisão (com as três linhas de "Como falar de códigos", item 4): qual é a **decisão final**: perfil recomendado, outro perfil, ou não adotar (com motivo)?
 
 
 ## Gravar o registro e o histórico (só com aceite)
 
 Cada rodada da `/triagem` gera **uma revisão nova**; nada é sobrescrito. O usuário pode triar o mesmo projeto quantas vezes quiser.
 
-Depois da decisão do usuário (ou "decisão pendente", se ele ainda não decidiu), e só se ele aceitar, grave o registro no formato da Seção 6 de PERFIS.md, com a data, a hora e o número da revisão, em **2 lugares**:
+Depois da decisão do usuário (ou "decisão pendente", se ele ainda não decidiu), e só se ele aceitar, grave o registro no formato da Seção 6 de PERFIS.md (abrindo com a "Legenda dos códigos"), com a data, a hora e o número da revisão, em **2 lugares**:
 
 1. **Histórico no projeto avaliado:** `docs/triagens/AAAA-MM-DD_HHMM.md`.
 2. **Versão atual no projeto avaliado:** `docs/triagem-framework.md` (cópia da revisão mais recente, para leitura barata).

@@ -1,6 +1,6 @@
 # Checklist de Conformidade por Perfil de Adoção
 
-**Versão:** 0.5.0 (v0, não calibrada)\
+**Versão:** 0.6.0 (v0, não calibrada)\
 **Área:** Perfis (`profiles/`)\
 **Status:** `APROVADO` — a **lista de itens (Seções 4 a 6) foi aprovada pelo Proprietário em 14/11/2026**, os **ajustes do piloto (v0.3.0) em 19/11/2026** e o **agrupamento para o F-06 (Seção 7.1, v0.4.0, com o ajuste da regra 4 na v0.5.0) em 23/11/2026** ([`core/GESTAO-DE-DECISOES.md`](../core/GESTAO-DE-DECISOES.md)). Marca **v0, não calibrada** até 3 usos reais (Seção 9).\
 **Classificação de Risco:** R1 (documental; orienta uma auditoria somente leitura, não executa nada)\
@@ -209,12 +209,19 @@ Segue o formato de [`MODELO-DE-AUDITORIA.md`](../MODELO-DE-AUDITORIA.md) §4 (es
 
 Nome repetido recebe sufixo `-2`, `-3`. O número da revisão é a quantidade de arquivos existentes + 1, e, havendo revisão anterior, o registro diz o que mudou.
 
+**Legenda dos códigos (F-13):** o relatório mantém os códigos (A-xx, B-xx, I-xx, temas T1 a T9, achados, riscos e regras), mas abre com a legenda só dos códigos que usa, com o nome curto tirado da fonte (Seções 4 a 7.1 deste documento, `core/CLASSIFICACAO-DE-RISCO.md`, `core/PRINCIPIOS.md`). Código que não existe mais na fonte leva "(item retirado)". No chat, a skill nunca cita código sem o nome.
+
 ```markdown
 # Conformidade com o perfil — revisão N
-Versões: CONFORMIDADE v0.5.0 (não calibrada) · PERFIS v0.6.0 · CHECKLIST-SEGURANCA v2.0.0 · CHECKLIST-ENGENHARIA v2.0.0
+Versões: CONFORMIDADE v0.6.0 (não calibrada) · PERFIS v0.8.0 · CHECKLIST-SEGURANCA v2.0.0 · CHECKLIST-ENGENHARIA v2.0.0
 Data: AAAA-MM-DD HH:MM · Projeto: <nome> · Perfil auditado: enxuto | padrão | completo (da triagem de AAAA-MM-DD, revisão N)
 Modo: linha de base | conformidade · Auditor: <modelo>, sessão independente da implementação
 Mudou desde a revisão anterior: (itens que mudaram de status; "primeira revisão" se não houver)
+
+## Legenda dos códigos
+(só os códigos que aparecem neste relatório, um por linha, com o nome curto tirado da fonte;
+ex.: `A-08` — arquivos de senha e chave fora do git; `B-12` — limite de tentativas no login; `T3` — tema segredos;
+`risco R3` — mexe em login, dado sensível ou dinheiro; `regra R03` — evidência obrigatória)
 
 ## 1. Escopo e limitações
 Orçamento da Parte B: usado X de Y. Itens "não verificado por limite": (lista). Itens que dependem de ambiente remoto: (lista).
@@ -276,3 +283,4 @@ A lista das Seções 4 a 6 foi aprovada, com a decisão 2 resolvida pela alterna
 | 0.3.0 | 2026-11-19 | Ajustes do piloto (F-03, etapa 4), decisões 7 a 12 (Seção 10.1): novo status "Não conforme"; A-05/A-07 "não se aplica" sem fila; A-01 e A-15 sem termo literal; A-10 aceita skill própria por tema; B-05 separa catch vazio com e sem motivo. Lista de itens e orçamentos inalterados. |
 | 0.4.0 | 2026-11-23 | F-06, etapa 1: nova Seção 7.1 (agrupamento das lacunas em itens de adoção para a `/adotar`: mapa ID→tema T1 a T9 e 8 regras), aprovada pelo Proprietário em 23/11/2026 (`APROVADO`; as 3 decisões: violações até 3 itens próprios, papéis e delegação juntos em T9, relatório da v0.3.0 válido). Itens, status e orçamentos inalterados; relatório da v0.3.0 continua válido para a `/adotar`. |
 | 0.5.0 | 2026-11-23 | F-06, piloto (decisão do Proprietário): regra 4 da Seção 7.1 ajustada. Só temas MÉDIO e BAIXO se fundem em "demais temas"; ALTO e CRÍTICO nunca; passando do teto mesmo assim, a skill avisa e o usuário escolhe; ID com a mesma causa de uma violação é absorvido por ela (ex.: A-08 e B-01). Itens, status e orçamentos inalterados. |
+| 0.6.0 | 2026-11-28 | F-13 (escopo `docs/escopo-codigos-explicados.md`, aprovado pelo Proprietário): o relatório abre com "Legenda dos códigos" (Seção 8). Itens, status, orçamentos e agrupamento inalterados; relatórios da v0.3.0 em diante continuam válidos para a `/adotar`. |

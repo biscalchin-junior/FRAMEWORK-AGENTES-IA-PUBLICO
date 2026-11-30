@@ -23,6 +23,15 @@ Algumas palavras que aparecem aqui:
 
 Quando o comando for gravar algo, o Claude Code também pode abrir uma janela de confirmação em **inglês**. Antes dela, o Claude escreve em português o que vai fazer, o motivo, o risco e a recomendação. Leia esse texto antes de aceitar.
 
+### Os códigos (A-08, B-12, fato 7, R3...)
+
+Os comandos usam códigos curtos para achar cada item nos documentos. **Na conversa, nenhum código aparece sozinho:** ele vem sempre com o nome entre parênteses, por exemplo "A-08 (arquivos de senha e chave fora do git)" ou "fato 7 (dado pessoal sensível)".
+
+- **Risco e regra são coisas diferentes.** "Risco R3" é o tamanho do perigo de uma mudança (R0 é só ler, R4 é mexer em produção ou apagar dados). "Regra R03" é uma das 12 regras de trabalho (a R03 é "evidência obrigatória"). O comando sempre escreve a palavra "risco" ou "regra" antes.
+- **Quando pedir uma decisão sua**, o comando escreve antes três linhas: **do que se trata**, **por que importa** e **o que acontece se não fizer nada**. Se faltar alguma, peça.
+- **Nos relatórios gravados** os códigos continuam (servem para comparar uma rodada com a outra), mas o arquivo abre com uma **"Legenda dos códigos"**, só com os códigos usados nele.
+- Se aparecer um código sem explicação, pergunte "o que é X?": é falha do comando, avise quem cuida do framework.
+
 ---
 
 ## 1. `/iniciar-projeto`
@@ -181,4 +190,4 @@ Quando o comando for gravar algo, o Claude Code também pode abrir uma janela de
 
 ---
 
-*Conferido em 24/11/2026 com o pacote de comandos 0.1.0 (os 5 comandos, v0, não calibrada), tabela de perfis 0.7.0 e checklist de conformidade 0.5.0. Se algum desses comandos mudar, esta página fica desatualizada até ser revisada.*
+*Conferido em 28/11/2026 com o pacote de comandos 0.2.0 (os 5 comandos, v0, não calibrada), tabela de perfis 0.8.0 e checklist de conformidade 0.6.0. Se algum desses comandos mudar, esta página fica desatualizada até ser revisada.*

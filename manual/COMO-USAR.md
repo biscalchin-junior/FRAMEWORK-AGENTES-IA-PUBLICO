@@ -67,6 +67,7 @@ Projeto existente ... /triagem  ->  /conformidade  ->  /adotar  ->  /escopo (a c
 - **Perguntas:** o comando pode perguntar. Responda "não sei" quando for verdade: isso é aceito e deixa o resultado mais cuidadoso, nunca mais relaxado.
 - **Provas:** os resultados vêm com a **prova** (de qual arquivo saiu a resposta). Se uma resposta não tiver prova, ela deve ser tratada como "não sei".
 - **Recomendação, não ordem:** `/triagem` recomenda; quem decide é você.
+- **Códigos sempre explicados:** todo código (A-08, fato 7, risco R3) vem com o nome ao lado, e toda decisão pedida diz do que se trata, por que importa e o que acontece se você não fizer nada. Os relatórios gravados abrem com a legenda dos códigos. Detalhes no [COMANDOS.md](./COMANDOS.md).
 - **Mensagem "v0, não calibrada":** significa que a ferramenta ainda está sendo afinada. Não é erro.
 - **Custo:** se quiser ver quanto a conversa gastou, digite `/cost`.
 
@@ -90,4 +91,4 @@ Projeto existente ... /triagem  ->  /conformidade  ->  /adotar  ->  /escopo (a c
 
 ---
 
-*Conferido em 24/11/2026 com o pacote de comandos 0.1.0, tabela de perfis 0.7.0 e checklist de conformidade 0.5.0. Se os comandos mudarem, este guia fica desatualizado até ser revisado.*
+*Conferido em 28/11/2026 com o pacote de comandos 0.2.0, tabela de perfis 0.8.0 e checklist de conformidade 0.6.0. Se os comandos mudarem, este guia fica desatualizado até ser revisado.*

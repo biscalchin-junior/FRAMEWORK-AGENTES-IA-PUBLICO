@@ -1,6 +1,6 @@
 # Perfis de Adoção do Framework e Tabela de Fatos da Triagem
 
-**Versão:** 0.7.0 (v0, não calibrada)\
+**Versão:** 0.8.0 (v0, não calibrada)\
 **Área:** Perfis (`profiles/`)\
 **Status:** `APROVADO` pelo Proprietário em 2026-11-14 (lista de fatos e decisões da Seção 8), com a marca **v0, não calibrada** até 3 usos reais ([`core/GESTAO-DE-DECISOES.md`](../core/GESTAO-DE-DECISOES.md))\
 **Classificação de Risco:** R1 (documental; orienta decisão humana, não executa nada)\
@@ -94,10 +94,16 @@ Cada fato é **observável** (existe? há?), nunca opinião ("é crítico?", "é
 
 Nome repetido recebe sufixo `-2`, `-3`. O número da revisão é a quantidade de arquivos já existentes + 1, e, havendo revisão anterior, o registro diz o que mudou.
 
+**Legenda dos códigos (F-13):** o registro mantém os códigos (fatos, perfis, riscos), mas abre com a legenda só dos códigos que usa, com o nome curto tirado da fonte (Seção 3 deste documento, `core/CLASSIFICACAO-DE-RISCO.md`, `core/PRINCIPIOS.md`). No chat, a skill nunca cita código sem o nome.
+
 ```markdown
 # Triagem de adoção do framework — revisão N
 Versão da tabela: PERFIS v0.6.0 (não calibrada) · Data: AAAA-MM-DD HH:MM · Modo: existente | novo (declarado)
 Mudou desde a revisão anterior: (perfil e fatos que mudaram de resposta; "primeira revisão" se não houver)
+
+## Legenda dos códigos
+(só os códigos que aparecem neste registro, um por linha, com o nome curto tirado da fonte;
+ex.: `fato 7` — dado pessoal sensível (saúde, menores, financeiro individual); `risco R3` — mexe em login, dado sensível ou dinheiro)
 
 | # | Fato | Resposta (sim/não/não sei) | Evidência (arquivo, comando ou "declarada") |
 |---|---|---|---|
@@ -144,3 +150,4 @@ O Proprietário aprovou as quatro recomendações do executor:
 | 0.4.0 | 2026-11-14 | Ajustes do piloto (A, B, C, E): fatos 6, 7 e 8 redefinidos e pergunta ao usuário antes de fechar "não sei" (regra 3). |
 | 0.3.0 | 2026-11-14 | A pedido do Proprietário: cada triagem gera revisão nova com histórico no projeto avaliado e no framework (Seção 6). Tabela de fatos inalterada. |
 | 0.7.0 | 2026-11-23 | Decisão da condição 2 da v1 (por delegação do Proprietário): `MAQUINA-DE-ESTADOS` e `HANDOFF` estacionadas fora do perfil Completo (Seção 8, item 6). Tabela de fatos inalterada; nenhum perfil dos projetos triados muda de nível. |
+| 0.8.0 | 2026-11-28 | F-13 (escopo `docs/escopo-codigos-explicados.md`, aprovado pelo Proprietário): o registro abre com "Legenda dos códigos" (Seção 6). Tabela de fatos e regras inalteradas; registros anteriores continuam válidos. |

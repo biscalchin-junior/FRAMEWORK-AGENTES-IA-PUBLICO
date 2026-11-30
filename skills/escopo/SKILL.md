@@ -5,7 +5,7 @@ description: Fecha o escopo de uma ideia nova ou mudança relevante ANTES de qua
 
 # Escopo antes de codar
 
-> **Versão desta skill:** pacote de comandos 0.1.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.2.0 (v0, não calibrada).
 
 Objetivo: o usuário sair daqui com um escopo fechado e problemas antecipados, sem uma linha de código escrita.
 Não implemente nada, não edite código. Só leia o que for preciso para fazer perguntas melhores (código vence documentação).
@@ -14,9 +14,19 @@ Não implemente nada, não edite código. Só leia o que for preciso para fazer 
 
 0. **Entre em modo de planejamento** (`EnterPlanMode`, carregue o schema com `ToolSearch` se estiver adiado). Ele bloqueia edição de arquivos, então garante que nenhum código nasce durante o escopo. Faça as perguntas no chat (ou com `AskUserQuestion` quando a decisão for de múltipla escolha). Ao final, apresente o escopo de uma página via `ExitPlanMode`: **a aprovação do usuário ali é a aprovação do escopo**. Só depois grave o doc.
 1. **Releia a ideia** em uma frase e confirme se entendeu. Se o item já tem doc no projeto (ex.: `docs/` ou cronograma), leia só ele.
-2. **Pergunte em blocos de 3 a 5**, nunca a lista toda de uma vez. Cada pergunta traz a **minha recomendação** (padrão) para o usuário poder responder só "ok" ou corrigir. Espere as respostas antes do próximo bloco.
+2. **Pergunte em blocos de 3 a 5**, nunca a lista toda de uma vez. Cada pergunta diz do que se trata, por que importa e o que acontece se não decidir (item 4 de "Como falar de códigos", pode ser numa frase só) e traz a **minha recomendação** (padrão) para o usuário poder responder só "ok" ou corrigir. Espere as respostas antes do próximo bloco.
 3. **Use o que o código já mostra** para tornar a pergunta concreta ("hoje X faz Y, e isso quebra se...") em vez de pergunta genérica.
 4. **Pare de perguntar** quando as respostas deixarem de mudar a decisão. Não faça pergunta de enfeite.
+
+## Como falar de códigos (F-13; vale no chat e nos arquivos gravados)
+
+O usuário decide pelo que entende. Código solto (A-26, B-15, fato 7, R3) não ajuda ninguém a decidir.
+
+1. **Nenhum código sozinho no chat.** Todo código vem com o nome curto entre parênteses: "A-08 (arquivos de senha e chave fora do git)", "fato 7 (dado pessoal sensível)", "T3 (tema segredos)". Vale para itens A-xx, B-xx e I-xx, fatos, temas, achados, IDs da fila, riscos e regras. O nome sai do documento-fonte do framework (`profiles/CONFORMIDADE.md`, `profiles/PERFIS.md`, `core/CLASSIFICACAO-DE-RISCO.md`, `core/PRINCIPIOS.md`, a fila), **nunca de memória**. Se a fonte não tiver nome para o código, descreva em palavras e avise que falta o nome.
+2. **Risco e regra não se confundem:** escreva sempre a palavra antes, "risco R3 (mexe em login, dado sensível ou dinheiro)" e "regra R03 (evidência obrigatória)".
+3. **No resumo, o problema vem primeiro:** cada linha começa pelo que está errado e pelo efeito, e o código com nome vem depois, como referência para achar no relatório. Ex.: "Dá para tentar senhas sem limite no login, B-12 (limite de tentativas no login): parcial."
+4. **Toda pergunta de decisão** traz, antes da pergunta, três linhas: **Do que se trata** (em palavras simples), **Por que importa** e **Se não fizer nada** (o que acontece). Depois vem a pergunta, com a recomendação.
+5. **Arquivo gravado** (relatório, registro, linha de fila) mantém os códigos e abre com **"Legenda dos códigos"**: só os códigos usados nele, mas **todos**: inclusive os citados dentro da evidência e os do próprio projeto (regras, etapas, IDs da fila dele, com o nome tirado do documento do projeto), um por linha, com o nome curto da fonte. Código que não existe mais na fonte leva "(item retirado)".
 
 ## Eixos de pergunta (escolha os que mudam a decisão)
 

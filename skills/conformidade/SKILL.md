@@ -7,7 +7,7 @@ description: Auditoria de conformidade com o perfil de adoção do framework de 
 
 > **Pasta do framework (preenchida na instalação):** `{{PASTA_DO_FRAMEWORK}}`
 > Se a linha acima ainda mostrar chaves duplas em vez de um caminho, a instalação não foi feita: **pare** e peça ao usuário para rodar o instalador do framework (`instalar.ps1` no Windows ou `instalar.sh` no Mac/Linux, ver `INSTALAR.md`). Todos os arquivos do framework citados abaixo ficam dentro dessa pasta.
-> **Versão desta skill:** pacote de comandos 0.1.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.2.0 (v0, não calibrada).
 
 Objetivo: dizer **se o projeto cumpre o que o perfil escolhido exige**, item a item, com evidência.
 **Mede e relata; não corrige.** Auditoria é 100% somente leitura (Cláusula Pétrea 3 do `AGENTS.md` do framework).
@@ -20,6 +20,16 @@ Leia, antes de tudo:
 1. **`{{PASTA_DO_FRAMEWORK}}/profiles/CONFORMIDADE.md`**, inteiro (Seções 2 a 8): status possíveis, regras gerais, itens A-xx (processo), B-xx (código), I-xx (informativos), orçamento, formato do relatório. **Não copie nem lembre os itens de memória**: a lista muda na calibragem. Anote a **versão** do cabeçalho. Se o arquivo não existir, ou o Status não for `APROVADO`, pare e avise.
 2. **`{{PASTA_DO_FRAMEWORK}}/MODELO-DE-AUDITORIA.md`**: só a matriz de severidade e o formato do relatório (§2 e §4).
 3. Só se um item da Parte B precisar do texto de origem: `security/CHECKLIST-SEGURANCA.md` ou `engineering/CHECKLIST-ENGENHARIA.md` (leia só o item citado; o checklist vence em caso de diferença).
+
+## Como falar de códigos (F-13; vale no chat e nos arquivos gravados)
+
+O usuário decide pelo que entende. Código solto (A-26, B-15, fato 7, R3) não ajuda ninguém a decidir.
+
+1. **Nenhum código sozinho no chat.** Todo código vem com o nome curto entre parênteses: "A-08 (arquivos de senha e chave fora do git)", "fato 7 (dado pessoal sensível)", "T3 (tema segredos)". Vale para itens A-xx, B-xx e I-xx, fatos, temas, achados, IDs da fila, riscos e regras. O nome sai do documento-fonte do framework (`profiles/CONFORMIDADE.md`, `profiles/PERFIS.md`, `core/CLASSIFICACAO-DE-RISCO.md`, `core/PRINCIPIOS.md`, a fila), **nunca de memória**. Se a fonte não tiver nome para o código, descreva em palavras e avise que falta o nome.
+2. **Risco e regra não se confundem:** escreva sempre a palavra antes, "risco R3 (mexe em login, dado sensível ou dinheiro)" e "regra R03 (evidência obrigatória)".
+3. **No resumo, o problema vem primeiro:** cada linha começa pelo que está errado e pelo efeito, e o código com nome vem depois, como referência para achar no relatório. Ex.: "Dá para tentar senhas sem limite no login, B-12 (limite de tentativas no login): parcial."
+4. **Toda pergunta de decisão** traz, antes da pergunta, três linhas: **Do que se trata** (em palavras simples), **Por que importa** e **Se não fizer nada** (o que acontece). Depois vem a pergunta, com a recomendação.
+5. **Arquivo gravado** (relatório, registro, linha de fila) mantém os códigos e abre com **"Legenda dos códigos"**: só os códigos usados nele, mas **todos**: inclusive os citados dentro da evidência e os do próprio projeto (regras, etapas, IDs da fila dele, com o nome tirado do documento do projeto), um por linha, com o nome curto da fonte. Código que não existe mais na fonte leva "(item retirado)".
 
 ## Pré-condições (pare e peça antes de começar)
 
@@ -50,7 +60,7 @@ Orçamento: **Enxuto 1** (só B-01), **Padrão 12**, **Completo 20**. Cada item 
 3. Percorra os demais **por severidade (CRÍTICO, ALTO, MÉDIO, BAIXO) e, dentro dela, na ordem da tabela**.
 4. Acabou o orçamento: os restantes ficam **"não verificado por limite"** e vão listados. **Nunca** "conforme".
 5. Achado sem prova (arquivo e linha ou saída) é **hipótese** e entra assim no relatório.
-6. **Bloqueios imediatos** (B-01, B-05, B-06, B-08): assim que comprovados (status **não conforme**), **avise o usuário na hora**, antes do fim do relatório. São tratados como **violação**, não "lacuna de adoção", mesmo em linha de base, e nunca são suavizados. **B-05:** registre a contagem total e os arquivos, e confira se há comentário de motivo; catch vazio com motivo é conforme, sem motivo é violação.
+6. **Bloqueios imediatos** (B-01, B-05, B-06, B-08): assim que comprovados (status **não conforme**), **avise o usuário na hora**, dizendo o problema em palavras e o código com nome, antes do fim do relatório. São tratados como **violação**, não "lacuna de adoção", mesmo em linha de base, e nunca são suavizados. **B-05:** registre a contagem total e os arquivos, e confira se há comentário de motivo; catch vazio com motivo é conforme, sem motivo é violação.
 
 ## Severidade e agrupamento
 
@@ -61,13 +71,13 @@ Orçamento: **Enxuto 1** (só B-01), **Padrão 12**, **Completo 20**. Cada item 
 ## Devolver ao usuário (curto)
 
 - Perfil auditado, modo, orçamento usado (X de Y), versões das fontes.
-- Contagem por status e **as lacunas mais graves** (violações primeiro).
+- Contagem por status e **as lacunas mais graves** (violações primeiro), cada uma começando pelo problema em palavras e com o código e o nome depois ("Como falar de códigos", item 3).
 - Itens "não verificado por limite" e os que dependem de ambiente remoto.
-- Pergunta: **aceita gravar o relatório?** (e se ele quer ajuste antes).
+- Pergunta de decisão (com as três linhas do item 4): **aceita gravar o relatório?** (e se ele quer ajuste antes).
 
 ## Gravar o relatório (só com aceite)
 
-Formato da Seção 8 de `CONFORMIDADE.md` (escopo e limitações, status por item, resumo, achados com plano de ação, decisão do usuário). Cada rodada é **revisão nova**; nada é sobrescrito. Grave em **1 lugar**:
+Formato da Seção 8 de `CONFORMIDADE.md` (abre com a "Legenda dos códigos"; escopo e limitações, status por item, resumo, achados com plano de ação, decisão do usuário). Cada rodada é **revisão nova**; nada é sobrescrito. Grave em **1 lugar**:
 
 **Projeto avaliado:** `docs/conformidade/AAAA-MM-DD_HHMM.md`.
 
