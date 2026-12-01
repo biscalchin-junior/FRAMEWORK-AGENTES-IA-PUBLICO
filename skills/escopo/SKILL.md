@@ -5,14 +5,15 @@ description: Fecha o escopo de uma ideia nova ou mudança relevante ANTES de qua
 
 # Escopo antes de codar
 
-> **Versão desta skill:** pacote de comandos 0.4.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.5.0 (v0, não calibrada).
+> **Conforme a ferramenta (F-16):** este comando roda no Claude Code, no Google Antigravity e no OpenAI Codex. Para chamar: `/escopo` no Claude Code e no Antigravity; `$escopo` (ou pela lista `/skills`) no Codex. Onde o texto citar um recurso que a sua ferramenta não tem (modo de planejamento, janela de múltipla escolha, ferramenta com nome próprio), use o equivalente dela; se não houver, cumpra a regra com o que tiver (perguntas no chat, nenhuma edição antes da aprovação). O aviso de autorização em português vale em qualquer ferramenta: as janelas de confirmação de todas elas podem vir em inglês.
 
 Objetivo: o usuário sair daqui com um escopo fechado e problemas antecipados, sem uma linha de código escrita.
 Não implemente nada, não edite código. Só leia o que for preciso para fazer perguntas melhores (código vence documentação).
 
 ## Como conduzir
 
-0. **Entre em modo de planejamento** (`EnterPlanMode`, carregue o schema com `ToolSearch` se estiver adiado). Ele bloqueia edição de arquivos, então garante que nenhum código nasce durante o escopo. Faça as perguntas no chat (ou com `AskUserQuestion` quando a decisão for de múltipla escolha). Ao final, mostre o escopo de uma página **no chat, em português**, e peça a aprovação escrita (regra "Aprovação do escopo", abaixo). Use o `ExitPlanMode` só para sair do modo de planejamento e liberar a gravação: **o clique na janela dele (em inglês) não aprova o escopo** (F-11). Só depois da aprovação escrita grave o doc.
+0. **Nenhuma edição durante o escopo.** Use o modo de planejamento, se a ferramenta tiver um que o agente ative sozinho (no Claude Code: `EnterPlanMode`, carregue o schema com `ToolSearch` se estiver adiado); ele bloqueia edição de arquivos e garante que nenhum código nasce durante o escopo. Se a ferramenta não tiver (Antigravity, Codex), **não edite nenhum arquivo** até a aprovação escrita: só leia e pergunte. Faça as perguntas no chat (ou na janela de múltipla escolha da ferramenta, como o `AskUserQuestion` do Claude Code, quando a decisão for de múltipla escolha). Ao final, mostre o escopo de uma página **no chat, em português**, e peça a aprovação escrita (regra "Aprovação do escopo", abaixo). A saída do modo de planejamento (no Claude Code, `ExitPlanMode`) só libera a gravação: **o clique na janela dela (em inglês) não aprova o escopo** (F-11). Só depois da aprovação escrita grave o doc.
 1. **Releia a ideia** em uma frase e confirme se entendeu. Se o item já tem doc no projeto (ex.: `docs/` ou cronograma), leia só ele.
 2. **Pergunte em blocos de 3 a 5**, nunca a lista toda de uma vez. Cada pergunta diz do que se trata, por que importa e o que acontece se não decidir (item 4 de "Como falar de códigos", pode ser numa frase só) e traz a **minha recomendação** (padrão) para o usuário poder responder só "ok" ou corrigir. Espere as respostas antes do próximo bloco. **Resposta que não decide não vira decisão** (F-11): "Other", "não sei", "preciso que você oriente" ou pedido de explicação levam a orientar, recomendar e **perguntar de novo**. O que ficar sem resposta vai para "Perguntas ainda abertas", nunca como decidido (nem com "decisão do usuário").
 3. **Use o que o código já mostra** para tornar a pergunta concreta ("hoje X faz Y, e isso quebra se...") em vez de pergunta genérica.

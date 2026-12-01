@@ -8,7 +8,7 @@ Este texto explica, em linguagem simples, o que cada comando faz. Para saber **e
 
 ## Antes de tudo: como chamar um comando
 
-1. Abra o Claude Code **dentro da pasta do projeto** que você quer analisar.
+1. Abra a ferramenta de IA (Claude Code, Antigravity ou Codex) **dentro da pasta do projeto** que você quer analisar. No Codex, os comandos começam com `$` em vez de `/` (ex.: `$triagem`).
 2. Digite uma barra e o nome do comando, por exemplo `/triagem`, e aperte Enter.
 3. Responda às perguntas que ele fizer. Pode responder "não sei": isso é aceito e conta como resposta.
 
@@ -21,7 +21,7 @@ Algumas palavras que aparecem aqui:
 - **Escopo:** a decisão por escrito do que será feito (e do que não será) antes de qualquer trabalho começar.
 - **Aceite:** quando o comando vai gravar um arquivo, ele mostra o que pretende gravar e espera você dizer que sim. Se você disser que não, ele só mostra o resultado na tela.
 
-Quando o comando for gravar algo, o Claude Code também pode abrir uma janela de confirmação em **inglês**. Antes dela, o Claude escreve em português o que vai fazer, o motivo, o risco e a recomendação. Leia esse texto antes de aceitar.
+Quando o comando for gravar algo, a ferramenta também pode abrir uma janela de confirmação em **inglês**. Antes dela, o assistente escreve em português o que vai fazer, o motivo, o risco e a recomendação. Leia esse texto antes de aceitar.
 
 ### Os códigos (A-08, B-12, fato 7, R3...)
 
@@ -190,4 +190,4 @@ Os comandos usam códigos curtos para achar cada item nos documentos. **Na conve
 
 ---
 
-*Conferido em 30/11/2026 com o pacote de comandos 0.4.0 (os 5 comandos, v0, não calibrada), tabela de perfis 0.9.0 e checklist de conformidade 0.7.0. Se algum desses comandos mudar, esta página fica desatualizada até ser revisada.*
+*Conferido em 30/11/2026 com o pacote de comandos 0.5.0 (os 5 comandos, v0, não calibrada), tabela de perfis 0.9.0 e checklist de conformidade 0.7.0. Se algum desses comandos mudar, esta página fica desatualizada até ser revisada.*

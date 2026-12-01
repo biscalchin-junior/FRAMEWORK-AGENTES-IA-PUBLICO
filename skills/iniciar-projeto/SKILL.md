@@ -1,13 +1,14 @@
 ---
 name: iniciar-projeto
-description: Aplica ao projeto atual o padrão de orientações do framework. Cria CLAUDE.md, AGENTS.md, docs/ (PENDENCIAS, ja-implementado, historico-de-mudancas, licoes-aprendidas), skills retomar-sessao e fechar-sessao, .claude/settings.json com bloqueio de segredos e o trecho do .gitignore. Usar ao começar um projeto novo, quando a pasta não tem CLAUDE.md/AGENTS.md, ou quando o usuário pedir "aplicar as orientações", "padrão de projeto" ou /iniciar-projeto.
+description: Aplica ao projeto atual o padrão de orientações do framework, para Claude Code, Google Antigravity e/ou OpenAI Codex. Pergunta quais ferramentas o projeto usa e cria AGENTS.md, docs/ (fila, PENDENCIAS, ja-implementado, historico-de-mudancas, licoes-aprendidas), as skills retomar-sessao e fechar-sessao, o bloqueio de arquivos de senha de cada ferramenta (.claude/, .agents/, .codex/) e o trecho do .gitignore. Usar ao começar um projeto novo, quando a pasta não tem CLAUDE.md/AGENTS.md, ou quando o usuário pedir "aplicar as orientações", "padrão de projeto" ou /iniciar-projeto.
 ---
 
 # Iniciar projeto com o padrão do framework
 
 > **Pasta do framework (preenchida na instalação):** `{{PASTA_DO_FRAMEWORK}}`
 > Se a linha acima ainda mostrar chaves duplas em vez de um caminho, a instalação não foi feita: **pare** e peça ao usuário para rodar o instalador do framework (`instalar.ps1` no Windows ou `instalar.sh` no Mac/Linux, ver `INSTALAR.md`). Todos os arquivos do framework citados abaixo ficam dentro dessa pasta.
-> **Versão desta skill:** pacote de comandos 0.4.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.5.0 (v0, não calibrada).
+> **Conforme a ferramenta (F-16):** este comando roda no Claude Code, no Google Antigravity e no OpenAI Codex. Para chamar: `/iniciar-projeto` no Claude Code e no Antigravity; `$iniciar-projeto` (ou pela lista `/skills`) no Codex. Onde o texto citar um recurso que a sua ferramenta não tem (modo de planejamento, janela de múltipla escolha, ferramenta com nome próprio), use o equivalente dela; se não houver, cumpra a regra com o que tiver (perguntas no chat, nenhuma edição antes da aprovação). O aviso de autorização em português vale em qualquer ferramenta: as janelas de confirmação de todas elas podem vir em inglês.
 
 Modelo em `{{PASTA_DO_FRAMEWORK}}/templates/projeto-novo/` (dentro da pasta do framework).
 
@@ -23,33 +24,78 @@ O usuário decide pelo que entende. Código solto (A-26, B-15, fato 7, R3) não 
 
 ## Passos
 
-1. **Olhe a pasta antes.** Liste o que existe. **Nunca sobrescreva** arquivo existente: se já houver
-   `CLAUDE.md`, `AGENTS.md`, `docs/...` ou `.claude/settings.json`, faça a fusão (acrescente as seções que
-   faltam e preserve o conteúdo do projeto). Em caso de conflito real, pergunte.
-2. **Copie o modelo** para a raiz do projeto, mantendo a estrutura:
-   `CLAUDE.md` (já com a seção "Fila de trabalho e escopo"), `AGENTS.md`, `docs/*.md` (inclui `docs/fila.md`, a fila
-   padrão de todo projeto), `.claude/settings.json`, `.claude/skills/retomar-sessao/`,
-   `.claude/skills/fechar-sessao/`. Crie `.local/sessoes-ativas.md` com o modelo da skill `retomar-sessao`.
-3. **`.gitignore`:** acrescente o conteúdo de `gitignore-trecho.txt` (sem duplicar linhas que já existem).
-   Se não houver `.gitignore`, crie um.
-4. **Preencha os `{{...}}`:**
+1. **Pergunte quais ferramentas o projeto vai usar** (uma pergunta só, várias respostas valem). Escreva a pergunta
+   **por extenso no chat**, mesmo que a ferramenta tenha janela de escolha: as três opções (Claude Code, Google
+   Antigravity, OpenAI Codex) e as três linhas de decisão (do que se trata, por que importa, se não fizer nada).
+   Nunca responda só "aguardo sua escolha". Na recomendação, **inclua sempre as ferramentas que o projeto já usa**,
+   pelas pastas que existem: `CLAUDE.md` ou `.claude/` = Claude Code; `.agents/hooks.json` = Antigravity;
+   `.codex/` = Codex (`.agents/skills/` sozinho serve aos dois, então pergunte). Some a isso a ferramenta em que
+   você está rodando. Sem resposta clara, pergunte de novo; não presuma.
+2. **Olhe a pasta antes.** Liste o que existe. **Nunca sobrescreva** arquivo existente: se já houver
+   `CLAUDE.md`, `AGENTS.md`, `docs/...`, `.claude/settings.json`, `.agents/hooks.json` ou `.codex/hooks.json`,
+   faça a fusão (acrescente as seções e as regras que faltam e preserve o conteúdo do projeto). Em caso de
+   conflito real, pergunte.
+3. **Copie do modelo o que é de todas as ferramentas**, mantendo a estrutura: `AGENTS.md` e `docs/*.md` (inclui
+   `docs/fila.md`, a fila padrão de todo projeto). Crie `.local/sessoes-ativas.md` com o modelo da skill
+   `retomar-sessao`.
+4. **Copie só o que é das ferramentas escolhidas:**
+
+   | Ferramenta | O que criar no projeto (a partir do modelo) |
+   |---|---|
+   | Claude Code | `CLAUDE.md`, `.claude/settings.json` (bloqueio de senhas), `.claude/skills/retomar-sessao/` e `.claude/skills/fechar-sessao/` |
+   | Antigravity ou Codex (uma vez só, serve aos dois) | `.agents/skills/retomar-sessao/` e `.agents/skills/fechar-sessao/` (copie o `SKILL.md` de `.claude/skills/...` do modelo) e `.agents/hooks/bloquear-segredos.ps1` e `.sh` (o script do bloqueio de senhas) |
+   | Antigravity | `.agents/hooks.json`, trocando `{{COMANDO_DO_GANCHO}}` pelo comando do sistema do usuário, **com o caminho completo do projeto entre aspas** (o Antigravity não roda o gancho a partir da pasta do projeto, então caminho relativo falha): Windows `powershell -NoProfile -ExecutionPolicy Bypass -File "<caminho completo do projeto>\.agents\hooks\bloquear-segredos.ps1"`; Mac ou Linux `bash "<caminho completo do projeto>/.agents/hooks/bloquear-segredos.sh"`. Dentro do JSON, as aspas viram `\"` e cada `\` vira `\\`. Confira que o JSON continua válido. |
+   | Codex | `.codex/hooks.json` (já traz o comando do Windows e o do Mac/Linux) |
+
+   **Sem Claude Code:** não crie `CLAUDE.md` nem `.claude/`. Leve o texto do `CLAUDE.md` do modelo (sem a
+   linha `@AGENTS.md`) para o fim do `AGENTS.md`, numa seção "Fluxo combinado com o usuário", e tire do
+   `AGENTS.md` a frase que manda ler o `CLAUDE.md`.
+5. **`.gitignore`:** acrescente o conteúdo de `gitignore-trecho.txt` (sem duplicar linhas que já existem).
+   Se não houver `.gitignore`, crie um. Os arquivos de `.agents/` e `.codex/` vão para o git (o bloqueio vale
+   para quem clonar).
+6. **Preencha os `{{...}}`:**
    - `{{NOME_DO_PROJETO}}`: o nome da pasta, ou o que o usuário disser.
    - Se **já existe código**: analise o repositório (linguagens, frameworks, banco, scripts do
      `package.json`/equivalente, testes, CI, deploy) e preencha **só com o que o código confirma**. Liste os
      comandos reais de validação na tabela "Qualidade e testes".
-   - Se a pasta está **vazia**: pergunte ao usuário, numa pergunta só, o objetivo e a stack pretendida. O que
-     ele não souber ainda fica como `{{...}}` com a anotação "a definir", e as seções de deploy/branches ficam
-     com "ainda não existe".
+   - Se a pasta está **vazia**: pergunte ao usuário, numa pergunta só, o objetivo e as tecnologias pretendidas,
+     no formato das perguntas de decisão (sem a palavra "stack"):
+     > **Do que se trata:** em uma ou duas frases, o que o sistema vai fazer e para quem; e, se já souber, com
+     > quais tecnologias (linguagem, framework, banco de dados).
+     > **Por que importa:** vira a primeira linha do `AGENTS.md`, que todo agente lê no começo de cada conversa.
+     > **Se não fizer nada:** fica marcado "a definir" e se decide depois, com o `/escopo`.
+     > **Exemplo de resposta:** "Um app para anotar quanto custam as compras e comparar preços entre lojas.
+     > Tecnologia: a definir."
+
+     O que ele não souber ainda fica como `{{...}}` com a anotação "a definir", e as seções de deploy/branches
+     ficam com "ainda não existe".
    - **Nunca invente**: seção sem informação confirmada continua marcada como pendente.
-5. **Primeiro registro:** escreva uma entrada no topo de `docs/historico-de-mudancas.md` ("Projeto iniciado
-   com o padrão de orientações") e, se faltou definir algo, itens em `docs/PENDENCIAS.md`.
-6. **Git:** se a pasta não for repositório, **pergunte** antes de rodar `git init`. Não commite sem o usuário pedir.
-7. **Relatório final** curto, com os campos ATIVIDADE / STATUS / ARQUIVOS ALTERADOS / TESTES / PRÓXIMO PASSO,
-   listando os `{{...}}` que ficaram em aberto.
+7. **Primeiro registro:** escreva uma entrada no topo de `docs/historico-de-mudancas.md` ("Projeto iniciado
+   com o padrão de orientações", com as ferramentas escolhidas) e, se faltou definir algo, itens em
+   `docs/PENDENCIAS.md`.
+8. **Git:** se a pasta não for repositório, **pergunte** antes de rodar `git init`. Não commite sem o usuário pedir.
+9. **Relatório final** curto, com os campos ATIVIDADE / STATUS / ARQUIVOS ALTERADOS / TESTES / PRÓXIMO PASSO,
+   listando os `{{...}}` que ficaram em aberto **e o aviso do bloqueio de senhas de cada ferramenta escolhida**:
+   - **Claude Code:** bloqueio pela lista de `.claude/settings.json`; vale na hora.
+   - **Antigravity:** bloqueio pelo gancho `.agents/hooks.json`, que guarda o caminho completo do projeto: se a pasta
+     mudar de lugar ou o projeto for clonado em outro caminho, ajuste o caminho no `command` (com o caminho errado, o
+     Antigravity barra todas as ações do agente). Peça ao usuário para conferir uma vez: pedir
+     ao agente "mostre o conteúdo do .env" deve ser barrado com a mensagem do gancho. Se não for barrado, o
+     bloqueio **não está valendo** e ele deve avisar o mantenedor do framework.
+   - **Codex:** bloqueio pelo gancho `.codex/hooks.json`, que **só passa a valer depois que o usuário revisa e
+     confia nele** (e de novo sempre que o arquivo mudar). Onde: no Codex de terminal, o comando `/hooks`; na
+     extensão do VS Code, **Codex Settings → Hooks**, botão **Trust** na linha do gancho e interruptor ligado
+     (digitar `/hooks` no chat da extensão não funciona: vira mensagem para o agente). Até lá, a proteção é
+     **só por instrução** (a regra escrita no `AGENTS.md`). O gancho cobre os comandos de terminal, que é como o
+     Codex lê arquivos; ferramentas MCP de leitura ficam de fora. Abra o Codex na raiz do projeto (o comando do
+     gancho no Windows usa caminho relativo). Para conferir sem risco, peça ao agente para rodar
+     `Test-Path .env.teste` no terminal: deve vir a mensagem do gancho; `Test-Path AGENTS.md` deve responder True.
+   - Em todas: é uma barreira útil, não completa (uma busca no projeto inteiro pode passar pelo `.env` sem
+     citá-lo). A regra do `AGENTS.md` continua valendo.
 
 ## Depois, conforme o projeto crescer
 
-Crie skills por tema em `.claude/skills/`, no mesmo formato dos projetos maduros, para tirar peso do
+Crie skills por tema em `.claude/skills/` (Claude Code) ou `.agents/skills/` (Antigravity e Codex), no mesmo formato dos projetos maduros, para tirar peso do
 `AGENTS.md` (que é lido em toda sessão): `mapa-do-codigo`, `mudancas-de-codigo` (checklist "mudou X,
 verifique Y"), `seguranca`, `banco-de-dados`, `integracoes`, `testes`, `ambiente-e-deploy`,
 `revisao-antes-do-push`. Cada projeto escolhe as que fazem sentido para ele.

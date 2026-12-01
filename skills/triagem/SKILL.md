@@ -7,7 +7,8 @@ description: Triagem de adoção do framework de agentes de IA. Recomenda, com e
 
 > **Pasta do framework (preenchida na instalação):** `{{PASTA_DO_FRAMEWORK}}`
 > Se a linha acima ainda mostrar chaves duplas em vez de um caminho, a instalação não foi feita: **pare** e peça ao usuário para rodar o instalador do framework (`instalar.ps1` no Windows ou `instalar.sh` no Mac/Linux, ver `INSTALAR.md`). Todos os arquivos do framework citados abaixo ficam dentro dessa pasta.
-> **Versão desta skill:** pacote de comandos 0.4.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.5.0 (v0, não calibrada).
+> **Conforme a ferramenta (F-16):** este comando roda no Claude Code, no Google Antigravity e no OpenAI Codex. Para chamar: `/triagem` no Claude Code e no Antigravity; `$triagem` (ou pela lista `/skills`) no Codex. Onde o texto citar um recurso que a sua ferramenta não tem (modo de planejamento, janela de múltipla escolha, ferramenta com nome próprio), use o equivalente dela; se não houver, cumpra a regra com o que tiver (perguntas no chat, nenhuma edição antes da aprovação). O aviso de autorização em português vale em qualquer ferramenta: as janelas de confirmação de todas elas podem vir em inglês.
 
 Objetivo: dizer **se vale adotar** o framework neste projeto e **em qual perfil**, com evidência por fato.
 **A decisão é do usuário.** A triagem só recomenda. Não aplica perfil, não instala, não cria arquivos de orientação.

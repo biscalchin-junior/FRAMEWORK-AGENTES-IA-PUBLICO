@@ -8,6 +8,17 @@ O formato baseia-se em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0
 
 ## [Não lançado]
 
+### ✨ Adicionado (F-16: comandos do framework no Antigravity e no Codex)
+- Os 5 comandos rodam também no **Google Antigravity** e no **OpenAI Codex**, com o mesmo `SKILL.md` (parágrafo "Conforme a ferramenta"; no Codex o comando se chama com `$`, ex.: `$triagem`). O `/escopo` deixa de depender do modo de planejamento do Claude: sem ele, nenhuma edição antes da aprovação escrita. Pacote de comandos 0.5.0.
+- Instalador (`instalar.ps1` / `instalar.sh`) instala nas 3 ferramentas (`.claude/skills`, `.gemini/config/skills`, `.agents/skills`, conferidos na documentação oficial em 30/11/2026), detecta quais existem no computador e aceita `-Ferramentas` / `--ferramentas`. `-Destino` passa a ser a pasta que faz o papel da pasta do usuário.
+- `/iniciar-projeto` pergunta as ferramentas do projeto: sempre `AGENTS.md` e `docs/`; `CLAUDE.md` e `.claude/` só com Claude Code; `.agents/` (skills de sessão e gancho) com Antigravity ou Codex.
+- Bloqueio de arquivos de senha fora do Claude Code: gancho `templates/projeto-novo/.agents/hooks/bloquear-segredos.ps1` / `.sh`, ligado por `.agents/hooks.json` (Antigravity; vigia todas as ferramentas e usa o caminho completo do script, porque o Antigravity não roda o gancho a partir da pasta do projeto) e `.codex/hooks.json` (Codex; só vale depois de confiado com `/hooks`). Mesma lista do `.claude/settings.json`.
+
+### 🔧 Corrigido (F-16)
+- `agentes/CODEX.md` dizia que o Codex não aceita skills nem ganchos; os dois existem (seções novas de comandos e de bloqueio de senhas). `agentes/ANTIGRAVITY.md` ganhou a pasta global de skills, os ganchos e as mesmas seções.
+- Modelo de projeto (`templates/projeto-novo/`): textos que só falavam do Claude agora valem para qualquer agente.
+- Conferido no uso real (Antigravity IDE e Codex na extensão do VS Code, 01/12/2026): no Antigravity o gancho precisa do caminho completo e vigia todas as ferramentas; no Codex o caminho relativo funciona e o gancho é confiado em Codex Settings → Hooks. O `/iniciar-projeto` pergunta as ferramentas por extenso no chat e recomenda as que o projeto já usa.
+
 ### ✨ Alterado (uso real no Projeto Eta: F-10, F-11 e F-12)
 - `/escopo`: só vale aprovação escrita no chat depois do resumo em português. O clique na janela em inglês, um "ok" a uma pergunta isolada, o silêncio e o pedido de orientação não aprovam. `Status: aprovado` só com essa aprovação, e trava automática barrando a gravação faz o agente parar e avisar.
 - `profiles/CONFORMIDADE.md` v0.7.0: novo status "pendente de objeto" (a triagem diz que o projeto vai ter aquilo, mas o código ainda não existe). A `/adotar` junta esses itens num único "reavaliar quando o código existir".

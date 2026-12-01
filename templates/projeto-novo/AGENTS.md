@@ -111,7 +111,9 @@ Código gerado por IA só é aceito depois de verificação automatizada ("loop 
   envia escolhas.
 - Rota pública nova: justifique por escrito. Webhook: valida a assinatura, é idempotente e responde rápido.
 - Segredo **nunca** em variável pública do front, em log, em resposta de API ou em texto puro no banco.
-  Nunca leia nem imprima `.env*`, chaves ou tokens (`.claude/settings.json` bloqueia; não tente contornar).
+  Nunca leia nem imprima `.env*`, chaves ou tokens. O bloqueio da ferramenta barra a leitura
+  (`.claude/settings.json` no Claude Code, `.agents/hooks.json` no Antigravity, `.codex/hooks.json` no Codex);
+  não tente contornar. Barrado? Pare e peça ao usuário.
 - Operação destrutiva (`DROP`, `TRUNCATE`, apagar volume, reset de dados) **nunca** por iniciativa própria.
 
 ## Publicação (push e deploy)
@@ -154,5 +156,5 @@ vencimentos), a mais próxima vem primeiro. Entrada nova de histórico vai para 
 - `docs/historico-de-mudancas.md`: cada alteração pedida, **antes → depois**.
 - `docs/licoes-aprendidas.md`: erros já cometidos, a lição de cada um e o que foi removido e por quê. Leia antes
   de mexer em área sensível.
-- Skills do projeto em `.claude/skills/`: `retomar-sessao`, `fechar-sessao`. Agentes sem suporte a skills: leiam
-  o `SKILL.md` do tema.
+- Skills do projeto em `.claude/skills/` (Claude Code) ou `.agents/skills/` (Antigravity e Codex): `retomar-sessao`,
+  `fechar-sessao`. Agentes sem suporte a skills: leiam o `SKILL.md` do tema.

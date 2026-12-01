@@ -32,7 +32,7 @@ Você não precisa ler este repositório inteiro para usar o framework. Os **com
 - **Projeto que já existe e já tem `CLAUDE.md` e `AGENTS.md`:** `/triagem` → `/conformidade` (em conversa nova) → `/adotar` (em outra conversa nova) → `/escopo` a cada tarefa → nova `/conformidade` para confirmar que a lacuna fechou.
 
 > [!NOTE]
-> Os comandos são recentes, "v0, não calibrados", e testados em poucos projetos. Eles ficam na pasta [`skills/`](./skills/) e o instalador os coloca no seu Claude Code (veja o [INSTALAR](./INSTALAR.md)). O manual ainda aguarda o teste com uma pessoa de fora.
+> Os comandos são recentes, "v0, não calibrados", e testados em poucos projetos. Eles ficam na pasta [`skills/`](./skills/) e o instalador os coloca no seu Claude Code, Google Antigravity e/ou OpenAI Codex (veja o [INSTALAR](./INSTALAR.md)). O manual ainda aguarda o teste com uma pessoa de fora.
 
 Quem prefere o caminho manual, por prompts copiados, pode usar o [`INICIO-RAPIDO.md`](./INICIO-RAPIDO.md) (base v1.0).
 

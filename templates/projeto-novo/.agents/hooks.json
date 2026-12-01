@@ -1,0 +1,17 @@
+{
+  "bloquear-segredos": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{COMANDO_DO_GANCHO}}",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

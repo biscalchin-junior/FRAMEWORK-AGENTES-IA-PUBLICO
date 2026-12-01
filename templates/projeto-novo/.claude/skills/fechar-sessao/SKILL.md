@@ -29,7 +29,7 @@ description: Encerrar uma sessão de trabalho deixando tudo pronto para outra se
    push** sem o usuário pedir.
 8. **Relatório final** no formato do usuário (ATIVIDADE / STATUS / ARQUIVOS ALTERADOS / TESTES / PRÓXIMO PASSO),
    dizendo o que continua quebrado, com **até 3 evoluções** (o quê, por quê, custo; ordenadas por valor/esforço).
-9. Lembre o usuário: **`/clear`** se o bloco fechou, ou `/compact` se for uma pausa no meio da mesma tarefa.
+9. Lembre o usuário: **`/clear`** (ou conversa nova, conforme a ferramenta) se o bloco fechou, ou `/compact` se for uma pausa no meio da mesma tarefa.
 
 ## Se precisar parar no meio, sem tempo para tudo
 

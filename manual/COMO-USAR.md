@@ -6,7 +6,7 @@ Este guia leva uns 10 minutos de leitura. Ele diz **o que o framework é**, **qu
 
 ## O que é o framework, em 5 linhas
 
-1. É um conjunto de regras de trabalho para o assistente de IA (o Claude Code) seguir no seu projeto.
+1. É um conjunto de regras de trabalho para o assistente de IA (Claude Code, Google Antigravity ou OpenAI Codex) seguir no seu projeto.
 2. As regras evitam que o assistente invente, mexa no que não foi pedido ou comece a trabalhar sem combinar o que será feito.
 3. O framework tem **três tamanhos** ("perfis"): Enxuto (o mínimo), Padrão e Completo (o mais rigoroso). Projeto pequeno e sem risco pede o mínimo. Projeto com login, dinheiro ou dados de pessoas pede mais.
 4. Você não precisa decorar nada: os **comandos** guiam o caminho.
@@ -14,8 +14,8 @@ Este guia leva uns 10 minutos de leitura. Ele diz **o que o framework é**, **qu
 
 ## O que você precisa saber antes
 
-- Os comandos se digitam na conversa do Claude Code, começando por uma barra. Exemplo: `/triagem`.
-- **Abra o Claude Code dentro da pasta do projeto.** Os comandos olham a pasta onde você está.
+- Os comandos se digitam na conversa da ferramenta, começando por uma barra. Exemplo: `/triagem`. **No Codex, troque a barra por `$`:** `$triagem`.
+- **Abra a ferramenta dentro da pasta do projeto.** Os comandos olham a pasta onde você está.
 - Os comandos precisam estar **instalados no seu computador** (5 minutos, uma vez só). Veja o passo 0, logo abaixo.
 - Muitos comandos só **olham** o projeto e nunca mudam nada. Quando um comando vai **gravar** algum arquivo, ele mostra o que pretende gravar e espera o seu "sim".
 - Pode haver uma janela de confirmação em inglês. O Claude explica em português, antes, o que vai fazer. Leia o texto antes de aceitar.
@@ -23,9 +23,9 @@ Este guia leva uns 10 minutos de leitura. Ele diz **o que o framework é**, **qu
 
 ## Passo 0: instalar os comandos (uma vez só)
 
-Se ao digitar `/` no Claude Code você **não** vê `/triagem` e os outros 4 comandos, instale-os primeiro: baixe o framework com `git clone` e rode o instalador (`instalar.ps1` no Windows, `instalar.sh` no Mac ou Linux). O passo a passo completo, com o que fazer se algo falhar, está no [INSTALAR.md](../INSTALAR.md).
+Se ao digitar `/` (no Codex, `$`) você **não** vê `/triagem` e os outros 4 comandos, instale-os primeiro: baixe o framework com `git clone` e rode o instalador (`instalar.ps1` no Windows, `instalar.sh` no Mac ou Linux). O passo a passo completo, com o que fazer se algo falhar, está no [INSTALAR.md](../INSTALAR.md).
 
-Na primeira vez, o Claude Code pode pedir permissão (numa janela em inglês) para **ler** a pasta do framework. É só leitura: pode aceitar.
+Na primeira vez, a ferramenta pode pedir permissão (numa janela em inglês) para **ler** a pasta do framework. É só leitura: pode aceitar.
 
 ## Qual é o seu caso?
 
@@ -75,7 +75,7 @@ Projeto existente ... /triagem  ->  /conformidade  ->  /adotar  ->  /escopo (a c
 
 | O que aconteceu | O que fazer |
 |---|---|
-| O comando não aparece ou diz que não existe | Os comandos ainda não foram instalados neste computador, ou o Claude Code precisa ser reaberto. Veja o [INSTALAR.md](../INSTALAR.md). |
+| O comando não aparece ou diz que não existe | Os comandos ainda não foram instalados neste computador, ou a ferramenta precisa ser reaberta. Veja o [INSTALAR.md](../INSTALAR.md). |
 | O comando parou e pediu outra coisa antes | Faça o que ele pediu (por exemplo, rodar `/triagem` antes de `/conformidade`). Ele não pula etapas. |
 | Apareceu uma janela de confirmação em inglês | Leia o texto em português que o Claude escreveu logo antes. Se não entender ou não concordar, recuse: ele só mostra o resultado na tela, sem gravar. |
 | Você recusou uma gravação e ficou na dúvida | Tudo bem. Nada foi gravado. Peça para ele mostrar o resultado de novo ou rode o comando outra vez. |
@@ -91,4 +91,4 @@ Projeto existente ... /triagem  ->  /conformidade  ->  /adotar  ->  /escopo (a c
 
 ---
 
-*Conferido em 30/11/2026 com o pacote de comandos 0.4.0, tabela de perfis 0.9.0 e checklist de conformidade 0.7.0. Se os comandos mudarem, este guia fica desatualizado até ser revisado.*
+*Conferido em 30/11/2026 com o pacote de comandos 0.5.0, tabela de perfis 0.9.0 e checklist de conformidade 0.7.0. Se os comandos mudarem, este guia fica desatualizado até ser revisado.*

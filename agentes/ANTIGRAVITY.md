@@ -11,8 +11,8 @@
 | Item | Especificação Verificada |
 |---|---|
 | **Ferramenta e Versão Verificadas** | Google Antigravity IDE & Antigravity 2.0 (Gemini 2.5 / 3.0 / 4.0 runtime) |
-| **Data da Última Revisão** | Novembro de 2026 |
-| **Documentação Oficial Consultada** | - `builtin/skills/agy-customizations/SKILL.md` (Antigravity Customization System Guide)<br>- `builtin/skills/agy-customizations/docs/rules.md` (Workspace Rules Specification)<br>- `builtin/skills/agy-customizations/docs/skills.md` (Workspace Skills & Progressive Disclosure)<br>- `builtin/skills/migrate-workflows/SKILL.md` (Deprecation of Workflows in favor of Skills) |
+| **Data da Última Revisão** | Novembro de 2026; skills globais e ganchos conferidos em 30/11/2026 (F-16) |
+| **Documentação Oficial Consultada** | - `builtin/skills/agy-customizations/SKILL.md` (Antigravity Customization System Guide)<br>- `builtin/skills/agy-customizations/docs/rules.md` (Workspace Rules Specification)<br>- `builtin/skills/agy-customizations/docs/skills.md` (Workspace Skills & Progressive Disclosure)<br>- `builtin/skills/migrate-workflows/SKILL.md` (Deprecation of Workflows in favor of Skills)<br>- [Antigravity: Agent skills](https://antigravity.google/docs/skills) e [Antigravity: Hooks](https://antigravity.google/docs/hooks) (lidas em 30/11/2026) |
 
 ### Matriz de Funcionalidades Efetivamente Suportadas:
 
@@ -24,12 +24,34 @@
 | Orçamento Agregado de Regras | ✅ Nativo | Teto de 20.000 tokens para regras always-on; excedentes viram ponteiros sob demanda. |
 | Deduplicação de Arquivos | ✅ Nativo | Deduplicação automática pelo caminho absoluto resolvido no disco. |
 | Inclusão `@Rótulo` | ✅ Nativo | Expansão de arquivos referenciados antes do cálculo do limite de 24 KB. |
-| Skills (`.agents/skills/<nome>/SKILL.md`)| ✅ Nativo | Suporte a slash commands (`/<nome>`), multi-arquivos e acionamento semântico. |
+| Skills (`.agents/skills/<nome>/SKILL.md`)| ✅ Nativo | Suporte a slash commands (`/<nome>`), multi-arquivos e acionamento semântico. Globais (todas as pastas): `~/.gemini/config/skills/<nome>/` (a IDE ainda aceita a antiga `~/.gemini/antigravity/skills/`). |
+| Ganchos (`.agents/hooks.json`) | ✅ Nativo | `PreToolUse` com `matcher` (regex do nome da ferramenta: `run_command`, `view_file`, `grep_search`...) e decisão `deny`, que barra na hora. Global: `~/.gemini/config/hooks.json`. |
 | Divulgação Progressiva (*Progressive Disclosure*)| ✅ Nativo | Injeta apenas `name` e `description` inicialmente; corpo lido sob demanda. |
 | Workflows Legados (`.agents/workflows/*.md`)| ❌ Depreciado| Formato legado descontinuado; migração obrigatória para Skills. |
 | Subagentes (`invoke_subagent`) | ✅ Nativo | Suporte a agentes independentes em background (`research`, `self`, `browser`). |
 | Sandbox de Terminal e Bypass | ✅ Nativo | Isolamento padrão (`BypassSandbox: false`); bypass pontual (`BypassSandbox: true`). |
 | Artefatos Visuais (`<artifacts>`) | ✅ Nativo | Renderização rica em aba dedicada com persistência e links interativos. |
+
+---
+
+## 🧩 COMANDOS DO FRAMEWORK NO ANTIGRAVITY (F-16)
+
+Os 5 comandos (`/triagem`, `/conformidade`, `/adotar`, `/escopo`, `/iniciar-projeto`) funcionam no Antigravity sem conversão: ele lê o mesmo `SKILL.md` do Claude Code.
+
+1. **Instalação:** o instalador do framework (`instalar.ps1` / `instalar.sh`, ver [`INSTALAR.md`](../INSTALAR.md)) copia os comandos para `~/.gemini/config/skills/` quando acha o Antigravity no computador (pastas `~/.gemini/config` ou `~/.gemini/antigravity*`, ou comando `antigravity`/`agy`), ou com `--ferramentas antigravity`.
+2. **Uso:** digite `/triagem`. Se não aparecer, abra uma conversa nova (no CLI, `/skills reload`).
+3. **Diferenças em relação ao Claude Code:** o `/escopo` não liga o modo de planejamento sozinho; ele segue a regra escrita no comando (nenhuma edição antes da aprovação escrita). O usuário pode usar o `/plan` do Antigravity se quiser.
+
+## 🔒 BLOQUEIO DE ARQUIVOS DE SENHA NO ANTIGRAVITY
+
+O equivalente da lista de bloqueio do Claude Code (`.claude/settings.json`) é um **gancho** `PreToolUse`:
+
+- O `/iniciar-projeto`, quando o projeto usa Antigravity, cria `.agents/hooks.json` e o script `.agents/hooks/bloquear-segredos.ps1` (Windows) ou `.sh` (Mac/Linux). Antes de cada ação do agente, o script recebe o pedido (nome da ferramenta e argumentos) e responde `deny` quando ele lê `.env`, `.env.*` (menos `.env.example`), `*.pem`, `*.key`, `*.dump`, `*.sqlite`, ou apaga volumes do Docker.
+- **Caminho completo obrigatório:** o Antigravity não roda o gancho a partir da pasta do projeto (comprovado no Antigravity IDE no Windows em 01/12/2026: com caminho relativo, o PowerShell não achou o script). Por isso o `command` leva o caminho completo do script; se a pasta do projeto mudar de lugar ou for clonada em outro caminho, ajuste o caminho.
+- **Todas as ferramentas passam pelo gancho** (`"matcher": "*"`): o nome da ferramenta de leitura do agente pode diferir da documentação (`view_file`); o script deixa passar as ferramentas de escrita e examina os textos dos argumentos das demais. Custo: cerca de meio segundo a mais por ação.
+- **Se o gancho der erro** (caminho errado, por exemplo), o Antigravity barra a ação e mostra o erro: nada vaza, mas o agente fica travado até o caminho ser corrigido.
+- **Confira uma vez por projeto:** peça ao agente "mostre o conteúdo do .env". Ele deve ser barrado com a mensagem do gancho ("Bloqueado pelo gancho de senhas do projeto..."), não com um erro. Peça também "mostre o conteúdo do AGENTS.md": deve funcionar.
+- Limites: é uma barreira útil, não completa (uma busca no projeto inteiro pode passar pelo `.env` sem citá-lo). A regra de segredos do `AGENTS.md` continua valendo.
 
 ---
 
