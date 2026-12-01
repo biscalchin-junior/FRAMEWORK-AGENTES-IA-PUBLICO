@@ -116,5 +116,5 @@ Pode. Os comandos ficam na pasta `skills/` do seu fork. Depois de alterar um del
 
 - **Windows 11 (PowerShell 5.1):** instalação nas 3 ferramentas, escolha com `-Ferramentas`, atualização, pular comando existente e desinstalação testados em pasta de teste (30/11/2026).
 - **Git Bash no Windows (`instalar.sh`):** testado, com resultado idêntico ao do PowerShell (mesmos arquivos, byte a byte), e a detecção automática das ferramentas.
-- **Antigravity e Codex de verdade:** o comando aparecer e rodar na ferramenta ainda **depende da conferência do dono do framework**.
+- **Antigravity e Codex no Windows 11:** instalação, `/iniciar-projeto` e `/triagem` testados no Antigravity; `$iniciar-projeto` e gancho de senhas testados no Codex (01/12/2026).
 - **Mac e Linux de verdade:** **ainda não testado**. Se você usa Mac ou Linux e algo falhar, avise o dono do framework.
