@@ -35,7 +35,8 @@ Na primeira vez, a ferramenta pode pedir permissão (numa janela em inglês) par
 |---|---|---|
 | 1 | Digite `/iniciar-projeto` | Monta a base de orientações e a fila de trabalho. Faz algumas perguntas e cria vários arquivos. |
 | 2 | Digite `/triagem` (conversa nova) | Recomenda o perfil que serve ao projeto (como ele ainda não tem código, a `/triagem` faz as perguntas a você). Você decide. |
-| 3 | Siga o perfil decidido | Para cada ideia ou funcionalidade, use `/escopo` **antes** de começar. |
+| 3 | Digite `/escopo` (conversa nova) | **Aqui você conta as telas, fluxos e funcionalidades** que quer criar. O assistente fecha a primeira versão com você e quebra os itens na fila (`docs/fila.md`). |
+| 4 | Para cada item da fila | Use `/escopo` antes de implementar (bug óbvio, texto ou estilo dispensam escopo). |
 
 ### Caso B: projeto que já existe e já tem os arquivos `CLAUDE.md` e `AGENTS.md`
 
@@ -51,16 +52,86 @@ Na primeira vez, a ferramenta pode pedir permissão (numa janela em inglês) par
 
 Digite `/escopo` e descreva a ideia. Não comece por código. Se for um erro óbvio, ajuste de texto ou de aparência, não precisa: faça direto.
 
-## Mapa de uma olhada
+## Mapa completo do processo (da esquerda para a direita)
 
-```
-Projeto novo ........ /iniciar-projeto  ->  /triagem  ->  /escopo (a cada ideia)
+> No OpenAI Codex, troque `/` por `$` (ex.: `$iniciar-projeto`, `$triagem`, `$escopo`). A qualquer momento fora da fila, você também pode chamar `/escopo` direto para uma ideia nova.
 
-Projeto existente ... /triagem  ->  /conformidade  ->  /adotar  ->  /escopo (a cada tarefa)
-                                         ^                                |
-                                         |________ nova /conformidade ____|
-                                                   (confirma que fechou)
+### 1. Do início até a fila pronta (`docs/fila.md`)
+
+```mermaid
+flowchart LR
+    START(["Início na pasta do projeto"]):::user --> BASE{"Tem AGENTS.md ou CLAUDE.md?"}:::user
+
+    %% Caminho A: Projeto novo
+    BASE -- "Não (projeto novo)" --> IP["/iniciar-projeto — Escolhe ferramentas, cria AGENTS.md, fila e trava de senhas"]:::cmd
+    IP --> CLR1(["Abre conversa nova (/clear)"]):::user
+    CLR1 --> TR1["/triagem — Pergunta os 8 fatos sem código"]:::cmd
+    TR1 --> DEC1(["Você decide o perfil (Enxuto, Padrão ou Completo)"]):::user
+    DEC1 -. "Recusou gravar" .-> CHAT1["Só mostra resultado no chat"]:::check
+    DEC1 -- "Aceitou gravar" --> ESC_V1["/escopo — Você conta telas, fluxos e funções da v1"]:::cmd
+    ESC_V1 --> APR_V1(["Você aprova por escrito ('aprovo')"]):::user
+    APR_V1 --> FILA(["Fila pronta (docs/fila.md)"]):::check
+
+    %% Caminho B: Projeto existente
+    BASE -- "Sim (já existe)" --> TR2["/triagem — Varre código só em leitura e mostra provas"]:::cmd
+    TR2 --> DEC2(["Você decide o perfil"]):::user
+    DEC2 --> CLR2(["Abre conversa nova (/clear)"]):::user
+    CLR2 --> CONF1["/conformidade — Mede processo + amostra de código"]:::cmd
+    CONF1 -. "Bloqueio imediato (ex.: senha no git)" .-> ALERTA["Avisa na hora sem esperar o fim"]:::warn
+    ALERTA --> LAC
+    CONF1 --> LAC{"Faltam itens ou há 'pendente de objeto'?"}:::user
+    LAC -- "Não (tudo conforme)" --> FILA
+    LAC -- "Sim" --> CLR3(["Abre conversa nova (/clear)"]):::user
+    CLR3 --> ADOTAR["/adotar — Agrupa em até ~6 itens + item 'reavaliar'"]:::cmd
+    ADOTAR -. "Recusou gravar" .-> CHAT2["Só mostra lista no chat"]:::check
+    ADOTAR -- "Aceitou gravar" --> FILA
+
+    classDef user fill:#FEF3C7,stroke:#D97706,color:#111827
+    classDef cmd fill:#FFFFFF,stroke:#374151,color:#111827
+    classDef check fill:#D1FAE5,stroke:#059669,color:#111827
+    classDef warn fill:#FEE2E2,stroke:#DC2626,color:#111827
 ```
+
+### 2. Da fila até a entrega e publicação (dia a dia)
+
+```mermaid
+flowchart LR
+    FILA(["Fila (docs/fila.md)"]):::check --> PEGAR(["Você escolhe próximo item aberto ou pausado"]):::user
+
+    PEGAR -. "Atalho: bug óbvio, texto ou estilo" .-> DISP["Marca escopado (dispensa)"]:::check
+    DISP --> IMPL
+
+    PEGAR -- "Funcionalidade, schema, login ou dinheiro" --> ESC["/escopo — Perguntas de decisão e provocações"]:::cmd
+    ESC --> APR{"Você aprovou por escrito ('aprovo')?"}:::user
+    APR -- "Não (pediu ajuste)" --> ESC
+    APR -. "Descartou ideia" .-> DESC["Não grava / descarta"]:::check
+    APR -- "Sim ('aprovo')" --> GRAVA_ESC["Grava escopo aprovado e marca escopado"]:::check
+    GRAVA_ESC --> IMPL
+
+    IMPL["Agente implementa (1 item andando por vez)"]:::cmd
+    IMPL -. "Ideia nova não urgente" .-> FIM_FILA["Anota no fim da fila (aberto) e segue no atual"]:::check
+    IMPL -. "Emergência (dado, dinheiro, vazamento, fora do ar)" .-> FURO["Fura a fila com sua autorização"]:::warn
+    IMPL -. "Pausou sessão" .-> PAUSA["Marca pausado com onde parou e /clear"]:::check
+    IMPL -- "Terminou e verificou" --> FEITO["Marca feito na fila"]:::check
+
+    FEITO -- "Veio de lacuna da /adotar" --> CONF2["/conformidade — Confirma que fechou"]:::cmd
+    CONF2 -- "Ainda falta (não fecha por autodeclaração)" --> VOLTA["Volta para fila / /adotar"]:::warn
+    CONF2 -- "Tudo conforme" --> PUB
+
+    FEITO -- "Item comum" --> PUB{"Mexeu em arquivo fora de docs/?"}:::user
+    PUB -- "Sim" --> AV_PUB["Avisa 'pronto para publicar' (só publica com sua ordem)"]:::user
+    PUB -- "Não" --> MAIS{"Tem mais itens na fila?"}:::user
+    AV_PUB --> MAIS
+    MAIS -- "Sim (/clear para nova sessão)" --> PEGAR
+    MAIS -- "Não" --> FIM(["Ciclo encerrado"]):::check
+
+    classDef user fill:#FEF3C7,stroke:#D97706,color:#111827
+    classDef cmd fill:#FFFFFF,stroke:#374151,color:#111827
+    classDef check fill:#D1FAE5,stroke:#059669,color:#111827
+    classDef warn fill:#FEE2E2,stroke:#DC2626,color:#111827
+```
+
+**Legenda das cores:** **Amarelo** = decisão ou ação sua · **Branco** = comando ou execução do agente · **Verde** = registro gravado ou etapa concluída · **Vermelho** = alerta, bloqueio imediato, emergência ou pendência que impede fechar · **Seta tracejada** = atalho ou desvio no meio do caminho.
 
 ## O que esperar de cada resposta
 
@@ -91,4 +162,4 @@ Projeto existente ... /triagem  ->  /conformidade  ->  /adotar  ->  /escopo (a c
 
 ---
 
-*Conferido em 30/11/2026 com o pacote de comandos 0.5.0, tabela de perfis 0.9.0 e checklist de conformidade 0.7.0. Se os comandos mudarem, este guia fica desatualizado até ser revisado.*
+*Conferido em 02/12/2026 com o pacote de comandos 0.6.0, tabela de perfis 0.9.0 e checklist de conformidade 0.7.0. Se os comandos mudarem, este guia fica desatualizado até ser revisado.*

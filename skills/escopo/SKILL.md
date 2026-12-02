@@ -5,7 +5,7 @@ description: Fecha o escopo de uma ideia nova ou mudança relevante ANTES de qua
 
 # Escopo antes de codar
 
-> **Versão desta skill:** pacote de comandos 0.5.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.6.0 (v0, não calibrada).
 > **Conforme a ferramenta (F-16):** este comando roda no Claude Code, no Google Antigravity e no OpenAI Codex. Para chamar: `/escopo` no Claude Code e no Antigravity; `$escopo` (ou pela lista `/skills`) no Codex. Onde o texto citar um recurso que a sua ferramenta não tem (modo de planejamento, janela de múltipla escolha, ferramenta com nome próprio), use o equivalente dela; se não houver, cumpra a regra com o que tiver (perguntas no chat, nenhuma edição antes da aprovação). O aviso de autorização em português vale em qualquer ferramenta: as janelas de confirmação de todas elas podem vir em inglês.
 
 Objetivo: o usuário sair daqui com um escopo fechado e problemas antecipados, sem uma linha de código escrita.
@@ -83,4 +83,7 @@ Data: <dd/mm/aaaa> · Status: aprovado / rascunho
 - Escopo aprovado não é eterno: se a implementação descobrir algo que o invalida, pare e volte ao usuário.
 - Ideia nova puxada no meio de outro trabalho vai para o fim da fila (regra do projeto); só se escopa agora se o usuário pedir.
 - Não escope bug óbvio, ajuste de texto ou estilo: avise que dispensa e siga.
-- Termine propondo o próximo passo: gravar o escopo, incluir na fila ou descartar a ideia.
+- Antes da aprovação, termine propondo o próximo passo (aprovar por escrito, ajustar algum ponto ou descartar). **Depois de gravar o escopo aprovado**, termine com o bloco **"O que você pode fazer agora"** (adaptando `/` ou `$` conforme a ferramenta usada):
+  - **Implementar o item agora** (se for pequeno/único e o usuário pedir) ou **abrir conversa nova (`/clear`) para implementar** com contexto limpo.
+  - **Escopar o próximo item da fila** (se você estiver fechando vários itens antes de codar).
+  - **Se este foi o escopo inicial das telas e funcionalidades:** revisar os itens criados na fila (`docs/fila.md`) e começar pelo primeiro com `/escopo` (se precisar detalhar) ou direto pela implementação.

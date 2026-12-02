@@ -7,7 +7,7 @@ description: Adoção guiada do perfil do framework de agentes de IA (enxuto, pa
 
 > **Pasta do framework (preenchida na instalação):** `{{PASTA_DO_FRAMEWORK}}`
 > Se a linha acima ainda mostrar chaves duplas em vez de um caminho, a instalação não foi feita: **pare** e peça ao usuário para rodar o instalador do framework (`instalar.ps1` no Windows ou `instalar.sh` no Mac/Linux, ver `INSTALAR.md`). Todos os arquivos do framework citados abaixo ficam dentro dessa pasta.
-> **Versão desta skill:** pacote de comandos 0.5.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.6.0 (v0, não calibrada).
 > **Conforme a ferramenta (F-16):** este comando roda no Claude Code, no Google Antigravity e no OpenAI Codex. Para chamar: `/adotar` no Claude Code e no Antigravity; `$adotar` (ou pela lista `/skills`) no Codex. Onde o texto citar um recurso que a sua ferramenta não tem (modo de planejamento, janela de múltipla escolha, ferramenta com nome próprio), use o equivalente dela; se não houver, cumpra a regra com o que tiver (perguntas no chat, nenhuma edição antes da aprovação). O aviso de autorização em português vale em qualquer ferramenta: as janelas de confirmação de todas elas podem vir em inglês.
 
 Objetivo: transformar **as lacunas que a `/conformidade` mediu** em **itens de fila do projeto**, para o perfil que a `/triagem` decidiu.
@@ -60,6 +60,10 @@ O usuário decide pelo que entende. Código solto (A-26, B-15, fato 7, R3) não 
 
 - Informe quantos itens foram propostos, gravados (ou impressos) e pulados, e **quais são violações**.
 - Lembre: cada item passa pelo **`/escopo`** no próprio projeto antes de ser implementado, e **só fecha com nova `/conformidade`** que tire os IDs dele de lacuna (autodeclaração não fecha).
+- **Termine com o bloco "O que você pode fazer agora"** (adaptando `/` ou `$` conforme a ferramenta usada):
+  - **Abrir conversa nova (`/clear`) e rodar `/escopo`** no primeiro item da fila para fechar o que será feito antes de codar.
+  - **Se houver violação crítica na lista:** decidir se ela fura a fila ou segue na ordem normal.
+  - **Depois de concluir os itens:** rodar uma nova `/conformidade` para comprovar que as lacunas fecharam.
 - Lembre que o consumo da rodada pode ser visto com `/cost`.
 - Modelo recomendado: **Sonnet**.
 
@@ -72,3 +76,4 @@ O usuário decide pelo que entende. Código solto (A-26, B-15, fato 7, R3) não 
 | 0.3.0 | 2026-11-30 | Pacote unificado com os comandos do mantenedor: `/triagem` e `/conformidade` gravam também a cópia de calibragem na pasta do framework, só se ela tiver `docs/triagens/` ou `docs/conformidade/`. Sem mudança neste comando. |
 | 0.4.0 | 2026-11-30 | F-10, F-11 e F-12 (escopo `docs/escopo-ajustes-uso-real.md`): status "pendente de objeto" vira um item "reavaliar" nesta skill; `/conformidade` registra o status; `/escopo` só aceita aprovação escrita no chat e respeita travas; `/triagem` exige a prova do fato decisivo e registra evidência contrária. |
 | 0.5.0 | 2026-11-30 | F-16 (escopo `docs/escopo-multiferramenta.md`): os 5 comandos rodam também no Google Antigravity e no OpenAI Codex (parágrafo "Conforme a ferramenta"; `/escopo` sem depender do modo de planejamento do Claude); o instalador instala nas três ferramentas; o `/iniciar-projeto` pergunta as ferramentas do projeto e cria o bloqueio de senhas de cada uma. |
+| 0.6.0 | 2026-12-02 | F-22 (escopo `docs/escopo-f22-proximos-passos-comandos.md`): bloco padronizado "O que você pode fazer agora" no fechamento dos 5 comandos; explicita que telas e funcionalidades são contadas no `/escopo` após `/iniciar-projeto` e `/triagem`; fluxogramas `flowchart LR` nos manuais. |

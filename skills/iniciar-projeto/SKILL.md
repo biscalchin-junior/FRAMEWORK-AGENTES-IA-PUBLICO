@@ -7,7 +7,7 @@ description: Aplica ao projeto atual o padrão de orientações do framework, pa
 
 > **Pasta do framework (preenchida na instalação):** `{{PASTA_DO_FRAMEWORK}}`
 > Se a linha acima ainda mostrar chaves duplas em vez de um caminho, a instalação não foi feita: **pare** e peça ao usuário para rodar o instalador do framework (`instalar.ps1` no Windows ou `instalar.sh` no Mac/Linux, ver `INSTALAR.md`). Todos os arquivos do framework citados abaixo ficam dentro dessa pasta.
-> **Versão desta skill:** pacote de comandos 0.5.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.6.0 (v0, não calibrada).
 > **Conforme a ferramenta (F-16):** este comando roda no Claude Code, no Google Antigravity e no OpenAI Codex. Para chamar: `/iniciar-projeto` no Claude Code e no Antigravity; `$iniciar-projeto` (ou pela lista `/skills`) no Codex. Onde o texto citar um recurso que a sua ferramenta não tem (modo de planejamento, janela de múltipla escolha, ferramenta com nome próprio), use o equivalente dela; se não houver, cumpra a regra com o que tiver (perguntas no chat, nenhuma edição antes da aprovação). O aviso de autorização em português vale em qualquer ferramenta: as janelas de confirmação de todas elas podem vir em inglês.
 
 Modelo em `{{PASTA_DO_FRAMEWORK}}/templates/projeto-novo/` (dentro da pasta do framework).
@@ -92,6 +92,10 @@ O usuário decide pelo que entende. Código solto (A-26, B-15, fato 7, R3) não 
      `Test-Path .env.teste` no terminal: deve vir a mensagem do gancho; `Test-Path AGENTS.md` deve responder True.
    - Em todas: é uma barreira útil, não completa (uma busca no projeto inteiro pode passar pelo `.env` sem
      citá-lo). A regra do `AGENTS.md` continua valendo.
+10. **Termine com o bloco "O que você pode fazer agora"** (adaptando `/` ou `$` conforme a ferramenta usada, ex.: `$triagem` no Codex):
+   - **Abrir conversa nova (`/clear`) e rodar `/triagem`** *(recomendado)* — para decidir o nível de regras do projeto (Enxuto, Padrão ou Completo). Depois da triagem, você vai para `/escopo` contar as telas e funcionalidades.
+   - **Se já tiver código pronto na pasta:** depois da `/triagem`, rode `/conformidade` para medir o que falta no perfil escolhido.
+   - **Se quiser só ajustar algum `{{...}}` pendente antes:** me diga aqui mesmo o que falta preencher nos arquivos criados.
 
 ## Depois, conforme o projeto crescer
 

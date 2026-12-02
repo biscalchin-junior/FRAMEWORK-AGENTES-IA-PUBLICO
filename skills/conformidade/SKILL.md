@@ -7,7 +7,7 @@ description: Auditoria de conformidade com o perfil de adoção do framework de 
 
 > **Pasta do framework (preenchida na instalação):** `{{PASTA_DO_FRAMEWORK}}`
 > Se a linha acima ainda mostrar chaves duplas em vez de um caminho, a instalação não foi feita: **pare** e peça ao usuário para rodar o instalador do framework (`instalar.ps1` no Windows ou `instalar.sh` no Mac/Linux, ver `INSTALAR.md`). Todos os arquivos do framework citados abaixo ficam dentro dessa pasta.
-> **Versão desta skill:** pacote de comandos 0.5.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.6.0 (v0, não calibrada).
 > **Conforme a ferramenta (F-16):** este comando roda no Claude Code, no Google Antigravity e no OpenAI Codex. Para chamar: `/conformidade` no Claude Code e no Antigravity; `$conformidade` (ou pela lista `/skills`) no Codex. Onde o texto citar um recurso que a sua ferramenta não tem (modo de planejamento, janela de múltipla escolha, ferramenta com nome próprio), use o equivalente dela; se não houver, cumpra a regra com o que tiver (perguntas no chat, nenhuma edição antes da aprovação). O aviso de autorização em português vale em qualquer ferramenta: as janelas de confirmação de todas elas podem vir em inglês.
 
 Objetivo: dizer **se o projeto cumpre o que o perfil escolhido exige**, item a item, com evidência.
@@ -91,4 +91,8 @@ Antes de gravar, escreva, em português simples, o aviso de autorização com ci
 
 - Lembre que o consumo da rodada pode ser visto com `/cost` .
 - **Não corrija nada e não aplique o perfil.** A lista de lacunas é o insumo da skill `/adotar`, que a transforma em itens de fila do projeto, em **outra sessão** (esta skill nunca grava na fila).
+- **Termine com o bloco "O que você pode fazer agora"** (adaptando `/` ou `$` conforme a ferramenta usada):
+  - **Se houver lacunas ou itens `pendente de objeto`:** abrir conversa nova (`/clear`) e rodar `/adotar` para transformar as lacunas em tarefas na fila do projeto.
+  - **Se não houver lacunas (tudo conforme):** abrir `/escopo` no próximo item da fila (ou contar uma nova ideia/funcionalidade).
+  - **Se houve bloqueio imediato** (ex.: credencial no Git): corrigir o bloqueio antes de continuar qualquer outra tarefa.
 - Modelo recomendado: **Sonnet**; **Haiku** no Enxuto.

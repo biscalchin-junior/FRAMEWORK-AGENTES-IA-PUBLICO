@@ -7,7 +7,7 @@ description: Triagem de adoção do framework de agentes de IA. Recomenda, com e
 
 > **Pasta do framework (preenchida na instalação):** `{{PASTA_DO_FRAMEWORK}}`
 > Se a linha acima ainda mostrar chaves duplas em vez de um caminho, a instalação não foi feita: **pare** e peça ao usuário para rodar o instalador do framework (`instalar.ps1` no Windows ou `instalar.sh` no Mac/Linux, ver `INSTALAR.md`). Todos os arquivos do framework citados abaixo ficam dentro dessa pasta.
-> **Versão desta skill:** pacote de comandos 0.5.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.6.0 (v0, não calibrada).
 > **Conforme a ferramenta (F-16):** este comando roda no Claude Code, no Google Antigravity e no OpenAI Codex. Para chamar: `/triagem` no Claude Code e no Antigravity; `$triagem` (ou pela lista `/skills`) no Codex. Onde o texto citar um recurso que a sua ferramenta não tem (modo de planejamento, janela de múltipla escolha, ferramenta com nome próprio), use o equivalente dela; se não houver, cumpra a regra com o que tiver (perguntas no chat, nenhuma edição antes da aprovação). O aviso de autorização em português vale em qualquer ferramenta: as janelas de confirmação de todas elas podem vir em inglês.
 
 Objetivo: dizer **se vale adotar** o framework neste projeto e **em qual perfil**, com evidência por fato.
@@ -87,8 +87,10 @@ Antes de gravar, escreva, em português simples, o aviso de autorização com ci
 ## Fechamento
 
 - Informe que o consumo desta triagem pode ser visto com `/cost`.
-- Não aplique o perfil automaticamente, e não proponha o `/iniciar-projeto` como se ele aplicasse o perfil: ele aplica o **padrão de orientações do framework** (`CLAUDE.md`, `AGENTS.md`, `docs/`, skills de retomar e fechar sessão), não o perfil do framework. Indique o próximo passo conforme o caso:
-  - **Projeto sem `CLAUDE.md` e sem `AGENTS.md`** (ou pasta nova): `/iniciar-projeto` cria a base; só depois se pensa no perfil.
-  - **Projeto que já tem esses arquivos:** o caminho é: (1) `/conformidade`, que mede o que falta para o perfil decidido (em outra sessão); (2) `/adotar`, que transforma as lacunas em itens `aberto` na fila do projeto, com aceite. Nenhum dos dois edita o projeto; cada item passa pelo `/escopo`. Registre isso em "Ressalvas", numa linha.
-  - Se o perfil for **Completo**, lembre que parte dele está em `PROPOSTA` (já coberto pela ressalva obrigatória).
+- Não aplique o perfil automaticamente, e não proponha o `/iniciar-projeto` como se ele aplicasse o perfil: ele aplica o **padrão de orientações do framework** (`CLAUDE.md`, `AGENTS.md`, `docs/`, skills de retomar e fechar sessão), não o perfil do framework.
+- Se o perfil for **Completo**, lembre que parte dele está em `PROPOSTA` (já coberto pela ressalva obrigatória).
+- **Termine com o bloco "O que você pode fazer agora"** (adaptando `/` ou `$` conforme a ferramenta usada), mostrando as alternativas para o caso do projeto:
+  - **Projeto sem `CLAUDE.md` e sem `AGENTS.md` (ou pasta nova):** abrir conversa nova (`/clear`) e rodar `/iniciar-projeto` para criar a base de orientações e a fila.
+  - **Projeto novo que já tem `AGENTS.md` (ainda sem código):** abrir conversa nova (`/clear`) e rodar **`/escopo`** — **é nele que você conta as telas, fluxos e funcionalidades** para fechar a primeira versão e montar a fila (`docs/fila.md`).
+  - **Projeto existente (já tem código e `CLAUDE.md`/`AGENTS.md`):** abrir conversa nova (`/clear`) e rodar `/conformidade` para medir o que falta para o perfil decidido (e depois `/adotar` para jogar as lacunas na fila). Registre isso em "Ressalvas", numa linha.
 - Modelo recomendado para rodar: **Haiku ou Sonnet** (leitura e checagem de fatos).

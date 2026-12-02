@@ -57,9 +57,9 @@ Os comandos usam códigos curtos para achar cada item nos documentos. **Na conve
 
 **O que você precisa responder:** o nome do projeto (se não for o nome da pasta) e, em pasta vazia, o objetivo e a tecnologia pretendida. Se ele perguntar sobre o `git init`, diga sim ou não.
 
-**Atenção:** este comando cria a **base de orientações** do projeto (o modelo do framework). Ele **não** escolhe nem aplica um perfil. Para isso, use depois `/triagem`, `/conformidade` e `/adotar`.
+**Atenção:** este comando cria a **base de orientações** do projeto (o modelo do framework). Ele **não** escolhe nem aplica um perfil, e ainda não detalha as telas.
 
-**Resultado esperado:** um resumo curto dizendo o que foi criado e o que ficou em aberto.
+**Resultado esperado:** um resumo curto dizendo o que foi criado, o que ficou em aberto e **o que fazer agora** (em geral, abrir uma conversa nova com `/clear` e rodar `/triagem` para escolher o perfil; depois você vai para `/escopo` contar as telas e funcionalidades).
 
 ---
 
@@ -87,7 +87,10 @@ Os comandos usam códigos curtos para achar cada item nos documentos. **Na conve
 
 **O que você precisa responder:** as perguntas que ele não conseguir confirmar sozinho e, no fim, a sua decisão sobre o perfil.
 
-**Resultado esperado:** uma tabela de respostas com provas, o perfil recomendado e a pergunta "qual é a sua decisão?". No fim ele diz qual é o próximo passo: se o projeto não tem os arquivos `CLAUDE.md` e `AGENTS.md`, use `/iniciar-projeto`; se já tem, o caminho é `/conformidade` e depois `/adotar`.
+**Resultado esperado:** uma tabela de respostas com provas, o perfil recomendado e a pergunta "qual é a sua decisão?". No fim ele mostra **o que você pode fazer agora**:
+- se o projeto ainda não tem `CLAUDE.md` nem `AGENTS.md`: rodar `/iniciar-projeto` em conversa nova;
+- se é **projeto novo** que já rodou `/iniciar-projeto` (ainda sem código): abrir conversa nova e rodar `/escopo` para **contar as telas, fluxos e funcionalidades** e montar a fila;
+- se é **projeto existente** (já tem código e `AGENTS.md`/`CLAUDE.md`): rodar `/conformidade` e depois `/adotar`.
 
 **Dica:** se o resultado for **Completo**, ele avisa que algumas peças desse perfil ainda são só rascunho. Isso é esperado. Se quiser ver o custo da conversa, digite `/cost`.
 
@@ -155,7 +158,9 @@ Os comandos usam códigos curtos para achar cada item nos documentos. **Na conve
 
 **Para que serve:** fechar, **antes de escrever qualquer coisa**, o que será feito numa ideia nova ou numa mudança importante. Evita trabalhar no que não precisava ou trabalhar do jeito errado.
 
-**Quando usar:** ideia nova, funcionalidade nova, mudança que mexe com dinheiro, dados de pessoas, login ou banco de dados, ou quando uma tarefa da fila vai começar. **Não precisa** para erro óbvio, ajuste de texto ou de aparência.
+**Quando usar:**
+- **Em projeto novo (logo após `/iniciar-projeto` e `/triagem`):** **é aqui que você conta as telas, fluxos e funcionalidades** que quer criar, para fechar a primeira versão e fatiar os itens na fila (`docs/fila.md`).
+- **No dia a dia:** ideia nova, funcionalidade nova, mudança que mexe com dinheiro, dados de pessoas, login ou banco de dados, ou quando uma tarefa da fila vai começar. **Não precisa** para erro óbvio, ajuste de texto ou de aparência.
 
 **Como chamar:** `/escopo` e, se quiser, descreva a ideia na mesma linha.
 
@@ -188,6 +193,8 @@ Os comandos usam códigos curtos para achar cada item nos documentos. **Na conve
 | `/adotar` | Transforma as lacunas em tarefas na fila. | Só a fila, com aceite |
 | `/escopo` | Fecha o que será feito antes de começar. | Só o escopo, depois da sua aprovação |
 
+Para ver os **fluxogramas completos** ligando esses 5 comandos do início ao fim (incluindo atalhos e desvios), abra o [COMO-USAR.md](./COMO-USAR.md#mapa-completo-do-processo-da-esquerda-para-a-direita).
+
 ---
 
-*Conferido em 30/11/2026 com o pacote de comandos 0.5.0 (os 5 comandos, v0, não calibrada), tabela de perfis 0.9.0 e checklist de conformidade 0.7.0. Se algum desses comandos mudar, esta página fica desatualizada até ser revisada.*
+*Conferido em 02/12/2026 com o pacote de comandos 0.6.0 (os 5 comandos, v0, não calibrada), tabela de perfis 0.9.0 e checklist de conformidade 0.7.0. Se algum desses comandos mudar, esta página fica desatualizada até ser revisada.*
