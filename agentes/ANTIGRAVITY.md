@@ -36,7 +36,7 @@
 
 ## 🧩 COMANDOS DO FRAMEWORK NO ANTIGRAVITY (F-16)
 
-Os 5 comandos (`/triagem`, `/conformidade`, `/adotar`, `/escopo`, `/iniciar-projeto`) funcionam no Antigravity sem conversão: ele lê o mesmo `SKILL.md` do Claude Code.
+Os 6 comandos (`/triagem`, `/conformidade`, `/adotar`, `/escopo`, `/iniciar-projeto`, `/conectores`) funcionam no Antigravity sem conversão: ele lê o mesmo `SKILL.md` do Claude Code. Exceção: o `/conectores` só altera configuração no Claude Code; no Antigravity ele apenas lista e sugere.
 
 1. **Instalação:** o instalador do framework (`instalar.ps1` / `instalar.sh`, ver [`INSTALAR.md`](../INSTALAR.md)) copia os comandos para `~/.gemini/config/skills/` quando acha o Antigravity no computador (pastas `~/.gemini/config` ou `~/.gemini/antigravity*`, ou comando `antigravity`/`agy`), ou com `--ferramentas antigravity`.
 2. **Uso:** digite `/triagem`. Se não aparecer, abra uma conversa nova (no CLI, `/skills reload`).

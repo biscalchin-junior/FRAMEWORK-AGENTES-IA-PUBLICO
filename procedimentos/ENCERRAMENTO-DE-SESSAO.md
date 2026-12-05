@@ -33,7 +33,8 @@ Emite a **Nota Curta**:
 ```markdown
 **Resumo da Entrega:** [1 a 2 frases objetivas sobre o que foi executado]  
 **Verificação Realizada:** [Comando de teste executado ou evidência encontrada]  
-**Estado do Git:** [Branch ativa e confirmação de árvore de trabalho limpa]
+**Estado do Git:** [Branch ativa e confirmação de árvore de trabalho limpa]  
+**Próxima tarefa:** [descrição curta] — **Modelo recomendado:** [leve | intermediário | mais capaz] ([motivo curto])
 ```
 
 ### Se envolveu código, etapa de roteiro ou passagem de bastão:
@@ -50,9 +51,9 @@ Emite o **Protocolo Completo de 9 Tópicos**:
 7. **Riscos e decisões pendentes:** [Efeitos colaterais potenciais e dúvidas em aberto]
 8. **Estado do Git e Proteção da Main:** [Branch atual, hash do commit local e confirmação de que produção não foi tocada]
 9. **Transferência e Próxima Ação:** 
-   - *Nota de Andamento:* (Onde parou / O que falta / Não mexer / Como verificar)
-   - *Modelo Recomendado para a Próxima Etapa:* [Opus / Sonnet / Haiku ou Pro / Flash]
+   - *Nota de Andamento:* (Onde parou / O que falta / Não mexer / Como verificar / Modelo recomendado)
    - *Frase-Padrão para Retomada:* [Frase exata pronta para o usuário colar na próxima sessão]
+   - *Linha final:* Próxima tarefa: [descrição curta] — Modelo recomendado: [leve | intermediário | mais capaz] ([motivo curto])
 ```
 
 ---

@@ -20,7 +20,7 @@
 #
 # O que ele faz: copia cada comando da pasta "skills" do framework para a pasta de comandos de cada ferramenta
 # e troca o marcador {{PASTA_DO_FRAMEWORK}} pelo caminho real desta pasta. Para atualizar depois de um
-# "git pull", rode de novo. Ele nunca apaga nada além das pastas dos 5 comandos que ele mesmo criou.
+# "git pull", rode de novo. Ele nunca apaga nada além das pastas dos comandos que ele mesmo criou.
 
 set -u
 

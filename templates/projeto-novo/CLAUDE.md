@@ -3,7 +3,8 @@
 # Fluxo combinado com o usuário (Claude Code)
 
 Trabalhe de forma objetiva: sem narrar cada passo. Ao concluir, responda com um resumo curto: ATIVIDADE / STATUS /
-ARQUIVOS ALTERADOS / TESTES / PRÓXIMO PASSO. Antes de uma ação que peça autorização (push, deploy, instalação,
+ARQUIVOS ALTERADOS / TESTES / PRÓXIMO PASSO, e feche com a linha "Próxima tarefa / Modelo recomendado" descrita em
+`AGENTS.md` ("Encerramento de tarefas"). Antes de uma ação que peça autorização (push, deploy, instalação,
 apagar algo), escreva em português simples: AÇÃO, MOTIVO, RISCO, CONSEQUÊNCIA e RECOMENDAÇÃO. O que está abaixo é
 específico do {{NOME_DO_PROJETO}}.
 
@@ -29,7 +30,8 @@ verificação visual automatizada (skill `run`) se ele pedir ou não puder checa
 ## Sessão e contexto
 
 - `/clear` quando um bloco de trabalho **fecha**; `/compact` numa pausa **no meio** da mesma tarefa.
-- Antes de fechar um bloco inacabado, use a skill `fechar-sessao` (deixa a nota de andamento e apaga a reserva).
+- Ao fechar qualquer bloco, use a skill `fechar-sessao` (nota de andamento sempre: no commit se o item terminou,
+  também em `docs/PENDENCIAS.md` se ficou pela metade; e apaga a reserva).
 - Ao abrir uma sessão para continuar algo, use a skill `retomar-sessao`.
 - Antes de um trabalho grande, diga qual nível de modelo faz sentido (ver `AGENTS.md`) e troque com `/model`
   se for diferente do ativo.
@@ -44,7 +46,7 @@ Refatoração, módulo novo ou migração que não cabe numa sessão:
    escrita e, na resposta, o aviso: *próxima etapa, modelo recomendado e o que colar*.
 3. Entre etapas, o usuário faz `/clear`, `/model ...` e cola: *"Continue o roteiro docs/roteiro-<assunto>.md:
    faça a Etapa N."*
-4. Defeito achado no caminho não é consertado dentro da etapa: vai para `docs/PENDENCIAS.md`.
+4. Defeito achado no caminho não é consertado dentro da etapa: vai para o fim de `docs/fila.md` como `aberto`.
 
 ## Modo do dia a dia
 
@@ -64,4 +66,5 @@ Refatoração, módulo novo ou migração que não cabe numa sessão:
   dinheiro/dado, vazamento entre pessoas, produção fora do ar, prazo de terceiro.
 - Item `aberto` começa por `/escopo` (regra "escopo antes de codar") e vira `escopado`. **Só implemento
   item `escopado`.** Bug óbvio, texto e estilo dispensam escopo (anote "dispensa" na Observação).
-- Uma sessão por item, `/clear` entre elas. Ao fechar: `feito` e o ID no commit.
+- Uma sessão por item, `/clear` entre elas. Ao fechar: `feito`, um commit só desse item com o ID no título e a
+  nota de andamento no corpo (mensagem pronta para o usuário autorizar).

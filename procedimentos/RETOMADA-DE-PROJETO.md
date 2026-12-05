@@ -32,6 +32,7 @@ Ao receber uma frase de retomada (ex: *"Continue o roteiro docs/roteiro-auth.md 
    - **O que falta:** Os passos concretos já desenhados.
    - **Não mexer:** Áreas frágeis que você não deve refatorar.
    - **Como verificar:** O teste que comprova que o estado anterior estava verde.
+   - **Modelo recomendado:** O nível sugerido para o que falta; se o modelo ativo for outro, avise o usuário antes de começar.
 
 ### Passo 3: Leitura Exclusiva da Etapa Alvo
 1. Ler exclusivamente a descrição da etapa designada (ex: `Etapa 2: Regras de Domínio`).

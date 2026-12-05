@@ -8,6 +8,31 @@ O formato baseia-se em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0
 
 ## [Não lançado]
 
+### ✨ Adicionado (F-25: comando `/conectores`)
+- Comando novo `/conectores`: lista o que está ligado no projeto (conectores, pacotes, habilidades da conta claude.ai, publicação de páginas, Chrome), conta o uso nos registros locais (só nomes, sem texto de conversa), sugere o que desligar e, só com aprovação escrita, desliga na configuração local do projeto; rodado de novo, religa. No Antigravity e no Codex só lista e sugere.
+- `/triagem`, `/iniciar-projeto` e `/conformidade` o sugerem no fechamento. Pacote de comandos 0.9.0. **Quem já instalou os comandos precisa rodar o instalador de novo.**
+- `manual/COMANDOS.md`, `manual/COMO-USAR.md`, `manual/COMO-FUNCIONA.md`, `README.md`, `INSTALAR.md` e `agentes/` passam a citar 6 comandos.
+- Primeiro teste em outro projeto real: sugeriu sem alterar nada e, depois da aprovação, desligou 4 conectores e 2 pacotes, que não carregaram em conversa nova. Dele saíram três ajustes na contagem: habilidades da conta claude.ai gravadas com o prefixo `anthropic-skills:` (o padrão não as achava), o mesmo uso repetido em dois arquivos conta uma vez, e outras pastas de trabalho do projeto entram na soma. No religar, uma trava barrou a conferência do arquivo pelo terminal (e o assistente parou, como devia): o comando agora confere só pela leitura e pela conversa nova. Religar também testado: o que foi religado voltou e o resto seguiu desligado (critério de pronto de `docs/escopo-conectores.md` cumprido). No Antigravity e no Codex o comando **não foi testado**.
+- Acrescentado depois do teste, a pedido: o comando avisa quais habilidades da conta claude.ai ficam sem uso quando o conector delas é desligado. Testado no Claude Code com um conector já desligado. Origem: uso real neste repositório (`docs/medicao-consumo.md`, Seção 6).
+
+### 📊 Medição (peso do ambiente antes e depois de desligar o que não é usado)
+- `docs/medicao-consumo.md`, Seção 6: neste repositório, desligar por configuração os conectores, pacotes, habilidades e publicação de páginas sem uso baixou a entrada da 1ª resposta de 55–60 mil para 34 mil tokens (1 sessão "depois"; limites declarados no documento).
+
+### ✨ Alterado (F-24: modelo recomendado no fim de cada tarefa)
+- Toda resposta de encerramento termina com `Próxima tarefa: … — Modelo recomendado: leve | intermediário | mais capaz (motivo)`, e a Nota de Andamento passa a ter 5 campos (o novo é o modelo recomendado): `core/CONTINUIDADE.md`, `procedimentos/` (encerramento e retomada), `templates/projeto-novo/`, `modelos/`, `ECONOMIA-DE-TOKENS.md` e o manual.
+- Um só conjunto de nomes para os níveis de modelo: **mais capaz**, **intermediário** e **leve** (também em `procedimentos/PLANEJAMENTO-DE-IMPLEMENTACAO.md` e `agentes/CODEX.md`).
+- `profiles/CONFORMIDADE.md` v0.7.2: A-12 pede o 5º campo em registros a partir de 04/12/2026.
+- Os 5 comandos (pacote 0.8.0) terminam com a mesma linha, e o "modelo para rodar" de cada um usa os mesmos três nomes; `manual/COMANDOS.md` e `manual/COMO-USAR.md` explicam a linha. **Quem já instalou os comandos precisa rodar o instalador de novo.**
+- Projetos já criados não mudam sozinhos: a linha vale nos novos e nos que atualizarem o próprio `AGENTS.md`.
+- Origem: uso real (a resposta não dizia qual modelo usar na tarefa seguinte).
+
+### 🔧 Corrigido (F-23: modelo de projeto novo, conformidade e trava de edição)
+- Modelo `templates/projeto-novo/`: o `AGENTS.md` já nasce com precedência, as regras R01–R12, a classificação de risco R0–R4 e a justificativa de dependências (R09); nota de andamento em **todo** encerramento (no commit se o item terminou, também em `docs/PENDENCIAS.md` se ficou pela metade); **um item por commit** com o ID no título; coluna `Risco` na fila; `docs/PENDENCIAS.md` sem "Agora/Próximas" (o que será feito fica só na fila). `CLAUDE.md`, `fechar-sessao` e `retomar-sessao` alinhados.
+- `/iniciar-projeto`: o que faltou definir vira item `aberto` em `docs/fila.md`, sem duplicar em `docs/PENDENCIAS.md`.
+- Todos os agentes (Claude Code, Antigravity, Codex): editar arquivos só pela ferramenta de edição, nunca por script no terminal, e nunca contornar trava ou confirmação (`AGENTS.md` da raiz, modelo, `/escopo`, `/iniciar-projeto`).
+- `profiles/CONFORMIDADE.md` v0.7.1: A-12 aceita a nota no topo de `docs/PENDENCIAS.md`; A-13 não conta o commit inicial do projeto. Pacote de comandos 0.7.0.
+- Origem: teste real no Projeto a (03/12/2026).
+
 ### ✨ Adicionado (F-16: comandos do framework no Antigravity e no Codex)
 - Os 5 comandos rodam também no **Google Antigravity** e no **OpenAI Codex**, com o mesmo `SKILL.md` (parágrafo "Conforme a ferramenta"; no Codex o comando se chama com `$`, ex.: `$triagem`). O `/escopo` deixa de depender do modo de planejamento do Claude: sem ele, nenhuma edição antes da aprovação escrita. Pacote de comandos 0.5.0.
 - Instalador (`instalar.ps1` / `instalar.sh`) instala nas 3 ferramentas (`.claude/skills`, `.gemini/config/skills`, `.agents/skills`, conferidos na documentação oficial em 30/11/2026), detecta quais existem no computador e aceita `-Ferramentas` / `--ferramentas`. `-Destino` passa a ser a pasta que faz o papel da pasta do usuário.

@@ -1,30 +1,28 @@
 # Pendências: {{NOME_DO_PROJETO}}
 
-Fonte única do que falta. Item fechado sai daqui e ganha uma linha em "Feitas recentemente", em **todos** os
-lugares onde aparecia. Datas: a mais próxima de hoje primeiro.
+Nota de pausa, bloqueios, ideias ainda vagas e o que foi feito recentemente. **O que será feito, e em que ordem,
+fica em `docs/fila.md`**, nunca aqui. Item fechado ganha uma linha em "Feitas recentemente" e é fechado em
+**todos** os lugares onde aparecia. Datas: a mais próxima de hoje primeiro.
 
 ## Em andamento / próximo passo
 
-_(Nota de andamento do último bloco que não terminou. Formato fixo:)_
+_(Nota de andamento do último bloco que não terminou; item concluído leva a nota no commit. Formato fixo:)_
 
 - **Onde parou:**
 - **O que falta:**
 - **Não mexer:**
 - **Como verificar:**
+- **Modelo recomendado:**
 
-## Agora
+## Bloqueios e dúvidas
 
-| # | Item | Por quê | Origem (data) |
-|---|---|---|---|
-
-## Próximas
-
-| # | Item | Por quê | Origem (data) |
-|---|---|---|---|
+| # | O que trava | Item da fila | Quem destrava | Origem (data) |
+|---|---|---|---|---|
 
 ## Ideias guardadas
 
-Nada aqui é implantado sem o usuário pedir. Anote a data e a frase dele.
+Ideia ainda vaga, sem decisão de fazer. Nada aqui é implantado sem o usuário pedir; quando ele decidir, vira
+linha no fim de `docs/fila.md`. Anote a data e a frase dele.
 
 ## Feitas recentemente
 

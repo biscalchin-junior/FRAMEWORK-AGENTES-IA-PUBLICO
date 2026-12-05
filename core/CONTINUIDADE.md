@@ -29,7 +29,7 @@ Para tarefas maiores que um ajuste simples (refatoração de módulo, funcionali
 
 ## 2. A Estrutura Canônica da Nota de Andamento
 
-Ao finalizar um bloco funcional ou interromper uma tarefa antes da conclusão, o agente deve obrigatoriamente registrar a Nota de Andamento exatamente nestes 4 campos:
+Ao finalizar um bloco funcional ou interromper uma tarefa antes da conclusão, o agente deve obrigatoriamente registrar a Nota de Andamento exatamente nestes 5 campos:
 
 ```markdown
 ### NOTA DE ANDAMENTO
@@ -37,7 +37,10 @@ Ao finalizar um bloco funcional ou interromper uma tarefa antes da conclusão, o
 - **O que falta:** [Lista ordenada dos próximos passos concretos para a próxima sessão]
 - **Não mexer:** [Pontos frágeis, arquivos que estão aguardando deliberação ou áreas reservadas]
 - **Como verificar:** [Comando exato de teste ou instrução de tela que prova o sucesso do que foi feito]
+- **Modelo recomendado:** [leve | intermediário | mais capaz, para a próxima tarefa, com o motivo curto]
 ```
+
+Os três níveis estão em [`ECONOMIA-DE-TOKENS.md`](../ECONOMIA-DE-TOKENS.md) (escalonamento de modelos). Além da nota, toda resposta de encerramento termina com a linha `Próxima tarefa: <descrição curta> — Modelo recomendado: <leve | intermediário | mais capaz> (<motivo curto>)`.
 
 O encerramento é proporcional: **Nota Curta** (resumo, verificação e estado do Git) para consultas e ajustes pequenos; **Protocolo de Encerramento e Transferência** completo para entregas de código, etapas de roteiro ou troca de agente. Os dois formatos estão em [`procedimentos/ENCERRAMENTO-DE-SESSAO.md`](../procedimentos/ENCERRAMENTO-DE-SESSAO.md).
 

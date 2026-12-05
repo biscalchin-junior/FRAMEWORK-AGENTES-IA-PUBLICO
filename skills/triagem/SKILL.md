@@ -7,7 +7,7 @@ description: Triagem de adoção do framework de agentes de IA. Recomenda, com e
 
 > **Pasta do framework (preenchida na instalação):** `{{PASTA_DO_FRAMEWORK}}`
 > Se a linha acima ainda mostrar chaves duplas em vez de um caminho, a instalação não foi feita: **pare** e peça ao usuário para rodar o instalador do framework (`instalar.ps1` no Windows ou `instalar.sh` no Mac/Linux, ver `INSTALAR.md`). Todos os arquivos do framework citados abaixo ficam dentro dessa pasta.
-> **Versão desta skill:** pacote de comandos 0.6.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.9.0 (v0, não calibrada).
 > **Conforme a ferramenta (F-16):** este comando roda no Claude Code, no Google Antigravity e no OpenAI Codex. Para chamar: `/triagem` no Claude Code e no Antigravity; `$triagem` (ou pela lista `/skills`) no Codex. Onde o texto citar um recurso que a sua ferramenta não tem (modo de planejamento, janela de múltipla escolha, ferramenta com nome próprio), use o equivalente dela; se não houver, cumpra a regra com o que tiver (perguntas no chat, nenhuma edição antes da aprovação). O aviso de autorização em português vale em qualquer ferramenta: as janelas de confirmação de todas elas podem vir em inglês.
 
 Objetivo: dizer **se vale adotar** o framework neste projeto e **em qual perfil**, com evidência por fato.
@@ -93,4 +93,6 @@ Antes de gravar, escreva, em português simples, o aviso de autorização com ci
   - **Projeto sem `CLAUDE.md` e sem `AGENTS.md` (ou pasta nova):** abrir conversa nova (`/clear`) e rodar `/iniciar-projeto` para criar a base de orientações e a fila.
   - **Projeto novo que já tem `AGENTS.md` (ainda sem código):** abrir conversa nova (`/clear`) e rodar **`/escopo`** — **é nele que você conta as telas, fluxos e funcionalidades** para fechar a primeira versão e montar a fila (`docs/fila.md`).
   - **Projeto existente (já tem código e `CLAUDE.md`/`AGENTS.md`):** abrir conversa nova (`/clear`) e rodar `/conformidade` para medir o que falta para o perfil decidido (e depois `/adotar` para jogar as lacunas na fila). Registre isso em "Ressalvas", numa linha.
-- Modelo recomendado para rodar: **Haiku ou Sonnet** (leitura e checagem de fatos).
+  - **Em qualquer caso (opcional):** `/conectores`, para ver o que está ligado (conectores, pacotes, habilidades) e o projeto não usa, e desligar com a sua aprovação.
+- **Última linha (F-24):** toda resposta que encerra este comando, inclusive quando ele para antes do fim, termina, depois de tudo (até do bloco acima), com `Próxima tarefa: <descrição curta> — Modelo recomendado: <leve | intermediário | mais capaz> (<motivo curto>)`. **Mais capaz:** arquitetura, segurança, login, dinheiro, dado pessoal, banco de dados, produção ou erro que já resistiu a uma tentativa. **Intermediário:** o trabalho comum, inclusive `/iniciar-projeto`, `/adotar`, `/escopo`, `/conectores` e `/conformidade` nos perfis Padrão e Completo. **Leve:** leitura e checagem mecânica, como `/triagem` e `/conformidade` no perfil Enxuto.
+- Modelo para rodar este comando: **leve ou intermediário** (Haiku ou Sonnet no Claude Code), por ser leitura e checagem de fatos.

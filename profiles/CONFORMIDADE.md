@@ -1,6 +1,6 @@
 # Checklist de Conformidade por Perfil de Adoção
 
-**Versão:** 0.7.0 (v0, não calibrada)\
+**Versão:** 0.7.2 (v0, não calibrada)\
 **Área:** Perfis (`profiles/`)\
 **Status:** `APROVADO` — a **lista de itens (Seções 4 a 6) foi aprovada pelo Proprietário em 14/11/2026**, os **ajustes do piloto (v0.3.0) em 19/11/2026** e o **agrupamento para o F-06 (Seção 7.1, v0.4.0, com o ajuste da regra 4 na v0.5.0) em 23/11/2026** e o **status "pendente de objeto" (v0.7.0) em 30/11/2026** ([`core/GESTAO-DE-DECISOES.md`](../core/GESTAO-DE-DECISOES.md)). Marca **v0, não calibrada** até 3 usos reais (Seção 9).\
 **Classificação de Risco:** R1 (documental; orienta uma auditoria somente leitura, não executa nada)\
@@ -74,8 +74,8 @@ Só leitura de documentos e `git log` limitado aos 10 últimos commits. **Não c
 |---|---|---|---|---|
 | A-10 | **`security/` e `engineering/` referenciados** no arquivo de orientação, com leitura por tema (não o conjunto inteiro). **Equivalente** se o projeto declara skills ou guias próprios **por tema** (segurança, banco, testes etc.) e manda carregá-los conforme a tarefa. | Roteamento ou links no arquivo de orientação. | `R12`; [`AGENTS.md`](../AGENTS.md) §5 | MÉDIO |
 | A-11 | **Checklists como portão:** o projeto declara que os dois checklists valem por nível de risco antes de PR ou deploy. | Trecho no arquivo de orientação ou nos docs. | [`CHECKLIST-SEGURANCA`](../security/CHECKLIST-SEGURANCA.md), [`CHECKLIST-ENGENHARIA`](../engineering/CHECKLIST-ENGENHARIA.md) | MÉDIO |
-| A-12 | **Nota de Andamento em uso:** o último encerramento de sessão ou etapa traz os 4 campos (onde parou, o que falta, não mexer, como verificar). | Último registro no roteiro, na fila ou na mensagem de commit. | [`core/CONTINUIDADE.md`](../core/CONTINUIDADE.md) §2 | MÉDIO |
-| A-13 | **Uma etapa por sessão:** os 10 últimos commits citam o ID do item e cada um fecha uma etapa, não várias. | `git log -10`. | [`core/CONTINUIDADE.md`](../core/CONTINUIDADE.md) §1 | BAIXO |
+| A-12 | **Nota de Andamento em uso:** o último encerramento de sessão ou etapa traz os 5 campos (onde parou, o que falta, não mexer, como verificar, modelo recomendado); registro anterior a 04/12/2026 vale com os 4 primeiros. Vale onde o projeto a guarda: mensagem do último commit de item concluído, bloco "Em andamento" do topo de `docs/PENDENCIAS.md` (bloco em pausa), roteiro ou fila. | Último registro no roteiro, na fila, no topo de `docs/PENDENCIAS.md` ou na mensagem de commit. | [`core/CONTINUIDADE.md`](../core/CONTINUIDADE.md) §2 | MÉDIO |
+| A-13 | **Uma etapa por sessão:** os 10 últimos commits citam o ID do item e cada um fecha uma etapa, não várias. O **commit inicial do projeto** (estrutura criada pelo `/iniciar-projeto` ou equivalente, antes de existir item na fila) não conta contra o item, desde que os commits seguintes cumpram a regra; se ele for o único commit, o item sai "não comprovado". | `git log -10`. | [`core/CONTINUIDADE.md`](../core/CONTINUIDADE.md) §1 | BAIXO |
 | A-14 | **Risco aplicado:** os itens recentes de fila, roteiro ou escopo trazem a classificação R0–R4, e o que é `R3`/`R4` tem controle correspondente. | Escopos ou fila (3 mais recentes). | `R02`, [`core/CLASSIFICACAO-DE-RISCO.md`](../core/CLASSIFICACAO-DE-RISCO.md) | MÉDIO |
 | A-15 | **Autorização não se estende:** o arquivo de orientação proíbe, sem pedido expresso, **publicar na branch principal** (push ou merge nela), deploy e operações destrutivas. Em projeto onde push na principal já é o deploy, a proibição de push cobre as duas coisas. | Trecho de orientação. | Cláusula Pétrea 2 e 4; [`core/AUTONOMIA-E-AUTORIZACOES.md`](../core/AUTONOMIA-E-AUTORIZACOES.md) | ALTO |
 | A-16 | **Dependências com justificativa:** regra `R09` declarada; as 2 dependências mais recentes (se houver) têm justificativa registrada. | Orientação + `git log` do manifesto (`-3`). | `R09`, [`engineering/GESTAO-DEPENDENCIAS.md`](../engineering/GESTAO-DEPENDENCIAS.md) | BAIXO |
@@ -214,7 +214,7 @@ Nome repetido recebe sufixo `-2`, `-3`. O número da revisão é a quantidade de
 
 ```markdown
 # Conformidade com o perfil — revisão N
-Versões: CONFORMIDADE v0.7.0 (não calibrada) · PERFIS v0.9.0 · CHECKLIST-SEGURANCA v2.0.0 · CHECKLIST-ENGENHARIA v2.0.0
+Versões: CONFORMIDADE v0.7.2 (não calibrada) · PERFIS v0.9.0 · CHECKLIST-SEGURANCA v2.0.0 · CHECKLIST-ENGENHARIA v2.0.0
 Data: AAAA-MM-DD HH:MM · Projeto: <nome> · Perfil auditado: enxuto | padrão | completo (da triagem de AAAA-MM-DD, revisão N)
 Modo: linha de base | conformidade · Auditor: <modelo>, sessão independente da implementação
 Mudou desde a revisão anterior: (itens que mudaram de status; "primeira revisão" se não houver)
@@ -277,6 +277,10 @@ A lista das Seções 4 a 6 foi aprovada, com a decisão 2 resolvida pela alterna
 
 13. **Status "pendente de objeto"** (Seções 2, 5.1 e 7.1; F-10, escopo `docs/escopo-ajustes-uso-real.md`): gatilho presente pela triagem e código ainda inexistente deixam de sair "não se aplica" (B-09, B-12, B-16 no Projeto Eta) ou "conforme" (B-05, A-16); a `/adotar` gera um único item "reavaliar". **Aprovada.**
 
+## 10.3. Decisão do Proprietário sobre o teste do projeto novo (aprovada em 03/12/2026)
+
+14. **A-12 e A-13 no projeto novo** (Seção 4.2; F-23, escopo `docs/escopo-f23-alinhar-modelo-e-trava-edicao.md`): A-12 aceita a nota no topo de `docs/PENDENCIAS.md` (bloco em pausa) além do commit, roteiro ou fila; A-13 não conta o commit inicial do projeto contra o item quando os seguintes cumprem a regra. Origem: teste real no Projeto a. **Aprovada.**
+
 ---
 
 ## 11. Histórico
@@ -289,4 +293,6 @@ A lista das Seções 4 a 6 foi aprovada, com a decisão 2 resolvida pela alterna
 | 0.4.0 | 2026-11-23 | F-06, etapa 1: nova Seção 7.1 (agrupamento das lacunas em itens de adoção para a `/adotar`: mapa ID→tema T1 a T9 e 8 regras), aprovada pelo Proprietário em 23/11/2026 (`APROVADO`; as 3 decisões: violações até 3 itens próprios, papéis e delegação juntos em T9, relatório da v0.3.0 válido). Itens, status e orçamentos inalterados; relatório da v0.3.0 continua válido para a `/adotar`. |
 | 0.5.0 | 2026-11-23 | F-06, piloto (decisão do Proprietário): regra 4 da Seção 7.1 ajustada. Só temas MÉDIO e BAIXO se fundem em "demais temas"; ALTO e CRÍTICO nunca; passando do teto mesmo assim, a skill avisa e o usuário escolhe; ID com a mesma causa de uma violação é absorvido por ela (ex.: A-08 e B-01). Itens, status e orçamentos inalterados. |
 | 0.7.0 | 2026-11-30 | F-10 (decisão 13, Seção 10.2): novo status "pendente de objeto" (Seção 2), regra da busca vazia com gatilho presente (Seção 5.1) e item "reavaliar" na `/adotar` (Seção 7.1, regras 5, 6 e 8). Itens e orçamentos inalterados; relatórios da v0.3.0 em diante continuam válidos para a `/adotar`. |
+| 0.7.1 | 2026-12-03 | F-23 (decisão 14, Seção 10.3): A-12 aceita a nota no topo de `docs/PENDENCIAS.md`; A-13 não conta o commit inicial do projeto. Esclarecimento de evidência; itens, status, orçamentos e agrupamento inalterados; relatórios anteriores continuam válidos para a `/adotar`. |
+| 0.7.2 | 2026-12-04 | F-24 (pedido do Proprietário): A-12 passa a pedir o 5º campo da Nota de Andamento (modelo recomendado); registro anterior a 04/12/2026 vale com os 4 primeiros. Itens, status, orçamentos e agrupamento inalterados; relatórios anteriores continuam válidos para a `/adotar`. |
 | 0.6.0 | 2026-11-28 | F-13 (escopo `docs/escopo-codigos-explicados.md`, aprovado pelo Proprietário): o relatório abre com "Legenda dos códigos" (Seção 8). Itens, status, orçamentos e agrupamento inalterados; relatórios da v0.3.0 em diante continuam válidos para a `/adotar`. |

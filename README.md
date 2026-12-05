@@ -10,13 +10,13 @@
 
 Você não precisa ler este repositório inteiro para usar o framework. Os **comandos** guiam o caminho, e o manual explica cada um em linguagem simples:
 
-- **[`INSTALAR.md`](./INSTALAR.md):** como instalar os 5 comandos no seu computador (Windows, Mac ou Linux), em uns 5 minutos. **Comece por aqui.**
+- **[`INSTALAR.md`](./INSTALAR.md):** como instalar os 6 comandos no seu computador (Windows, Mac ou Linux), em uns 5 minutos. **Comece por aqui.**
 - **[`manual/COMO-USAR.md`](./manual/COMO-USAR.md)**: o que o framework é, em que ordem rodar os comandos e o que fazer quando algo dá errado. Leva uns 10 minutos.
 - **[`manual/COMANDOS.md`](./manual/COMANDOS.md)**: uma ficha por comando (para que serve, quando usar, o que faz, o que nunca faz, se escreve arquivos).
 - **[`manual/COMO-FUNCIONA.md`](./manual/COMO-FUNCIONA.md)**: a ideia por trás do framework e os processos (perfis, fila, escopo, risco, conformidade, quem decide o quê).
 - **[`CONTRIBUTING.md`](./CONTRIBUTING.md):** quer adaptar ou propor uma melhoria? Faça um fork e envie um Pull Request.
 
-**Os 5 comandos, na ordem em que costumam ser usados:**
+**Os 6 comandos, na ordem em que costumam ser usados** (o último vale a qualquer momento):
 
 | Comando | Em uma frase | Escreve arquivos? |
 |---|---|---|
@@ -25,6 +25,7 @@ Você não precisa ler este repositório inteiro para usar o framework. Os **com
 | `/conformidade` | Mede quanto o projeto já cumpre do perfil escolhido. Só olha e relata. | Só o relatório, com aceite |
 | `/adotar` | Transforma as lacunas em tarefas na fila do projeto. | Só a fila, com aceite |
 | `/escopo` | Fecha o que será feito antes de começar qualquer trabalho. | Só o escopo, depois da sua aprovação |
+| `/conectores` | Desliga o que o projeto liga e não usa (conectores, pacotes, habilidades) e religa se precisar. | Só a configuração local, depois da sua aprovação |
 
 **Caminho mais curto:**
 
@@ -105,7 +106,7 @@ A arquitetura da versão 2.0 do framework organiza-se em oito módulos especiali
 | [`engineering/`](./engineering/) | Arquitetura, padrões de código, APIs, bancos de dados, testes e qualidade. | **Implementado (v2.0 — Fase 3):** 14 documentos normativos ativos. |
 | `workflows/` | Processos operacionais e fluxos de execução. | **Planejado na arquitetura v2.0** *(procedimentos v1.0 ativos em [`procedimentos/`](./procedimentos/))*. |
 | `adapters/` | Adaptação às ferramentas, plataformas e agentes de IA. | **Planejado na arquitetura v2.0** *(adaptadores v1.0 ativos em [`agentes/`](./agentes/))*. |
-| [`profiles/`](./profiles/) | Perfis de adoção do framework e medição de conformidade. | **Em construção (v0, não calibrada):** [`profiles/PERFIS.md`](./profiles/PERFIS.md) v0.9.0 define os 3 perfis (Enxuto, Padrão, Completo) e a tabela de fatos da triagem (skill `/triagem`); [`profiles/CONFORMIDADE.md`](./profiles/CONFORMIDADE.md) v0.7.0 traz o checklist de conformidade por perfil (skill `/conformidade`, só leitura) e, na Seção 7.1, o agrupamento das lacunas em itens de fila (skill `/adotar`, que só escreve a fila do projeto, com aceite). Como usar: [`manual/`](./manual/). |
+| [`profiles/`](./profiles/) | Perfis de adoção do framework e medição de conformidade. | **Em construção (v0, não calibrada):** [`profiles/PERFIS.md`](./profiles/PERFIS.md) v0.9.0 define os 3 perfis (Enxuto, Padrão, Completo) e a tabela de fatos da triagem (skill `/triagem`); [`profiles/CONFORMIDADE.md`](./profiles/CONFORMIDADE.md) v0.7.2 traz o checklist de conformidade por perfil (skill `/conformidade`, só leitura) e, na Seção 7.1, o agrupamento das lacunas em itens de fila (skill `/adotar`, que só escreve a fila do projeto, com aceite). Como usar: [`manual/`](./manual/). |
 | `validation/` | Schemas e mecanismos de validação e conformidade. | **Planejado na arquitetura v2.0.** |
 | [`organization/`](./organization/) | Papéis, delegação, comunicação, handoffs, orçamento e maturidade operacional. | **Parcial:** [`PAPEIS.md`](./organization/PAPEIS.md) e [`DAA.md`](./organization/DAA.md) são vigentes (perfil Completo). [`MAQUINA-DE-ESTADOS.md`](./organization/MAQUINA-DE-ESTADOS.md) e [`HANDOFF.md`](./organization/HANDOFF.md) são minutas `PROPOSTA`, **estacionadas fora do perfil Completo** desde 23/11/2026. O restante segue planejado *(modelo organizacional UAEO)*. |
 
@@ -317,10 +318,10 @@ O objetivo final é permitir que o responsável humano defina objetivos estraté
 
 ### Manual do Usuário (em português simples)
 - [`manual/COMO-USAR.md`](./manual/COMO-USAR.md): em que ordem usar os comandos, para projeto novo e para projeto existente.
-- [`manual/COMANDOS.md`](./manual/COMANDOS.md): uma ficha por comando (`/iniciar-projeto`, `/triagem`, `/conformidade`, `/adotar`, `/escopo`).
+- [`manual/COMANDOS.md`](./manual/COMANDOS.md): uma ficha por comando (`/iniciar-projeto`, `/triagem`, `/conformidade`, `/adotar`, `/escopo`, `/conectores`).
 - [`manual/COMO-FUNCIONA.md`](./manual/COMO-FUNCIONA.md): a ideia e os processos do framework.
 - [`INSTALAR.md`](./INSTALAR.md): instalação dos comandos; scripts [`instalar.ps1`](./instalar.ps1) (Windows) e [`instalar.sh`](./instalar.sh) (Mac/Linux).
-- [`skills/`](./skills/): o código-fonte dos 5 comandos. [`templates/projeto-novo/`](./templates/projeto-novo/): o modelo usado pelo `/iniciar-projeto`.
+- [`skills/`](./skills/): o código-fonte dos 6 comandos. [`templates/projeto-novo/`](./templates/projeto-novo/): o modelo usado pelo `/iniciar-projeto`.
 
 ### Perfis de Adoção (`profiles/`)
 - [`profiles/PERFIS.md`](./profiles/PERFIS.md): os 3 perfis (Enxuto, Padrão, Completo) e a tabela de fatos da triagem.

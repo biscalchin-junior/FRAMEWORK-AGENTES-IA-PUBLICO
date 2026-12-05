@@ -7,7 +7,7 @@ description: Aplica ao projeto atual o padrão de orientações do framework, pa
 
 > **Pasta do framework (preenchida na instalação):** `{{PASTA_DO_FRAMEWORK}}`
 > Se a linha acima ainda mostrar chaves duplas em vez de um caminho, a instalação não foi feita: **pare** e peça ao usuário para rodar o instalador do framework (`instalar.ps1` no Windows ou `instalar.sh` no Mac/Linux, ver `INSTALAR.md`). Todos os arquivos do framework citados abaixo ficam dentro dessa pasta.
-> **Versão desta skill:** pacote de comandos 0.6.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.9.0 (v0, não calibrada).
 > **Conforme a ferramenta (F-16):** este comando roda no Claude Code, no Google Antigravity e no OpenAI Codex. Para chamar: `/iniciar-projeto` no Claude Code e no Antigravity; `$iniciar-projeto` (ou pela lista `/skills`) no Codex. Onde o texto citar um recurso que a sua ferramenta não tem (modo de planejamento, janela de múltipla escolha, ferramenta com nome próprio), use o equivalente dela; se não houver, cumpra a regra com o que tiver (perguntas no chat, nenhuma edição antes da aprovação). O aviso de autorização em português vale em qualquer ferramenta: as janelas de confirmação de todas elas podem vir em inglês.
 
 Modelo em `{{PASTA_DO_FRAMEWORK}}/templates/projeto-novo/` (dentro da pasta do framework).
@@ -71,9 +71,15 @@ O usuário decide pelo que entende. Código solto (A-26, B-15, fato 7, R3) não 
      ficam com "ainda não existe".
    - **Nunca invente**: seção sem informação confirmada continua marcada como pendente.
 7. **Primeiro registro:** escreva uma entrada no topo de `docs/historico-de-mudancas.md` ("Projeto iniciado
-   com o padrão de orientações", com as ferramentas escolhidas) e, se faltou definir algo, itens em
-   `docs/PENDENCIAS.md`.
+   com o padrão de orientações", com as ferramentas escolhidas). O que faltou definir e precisa ser feito
+   (ex.: escolher a tecnologia e onde roda, escopar a primeira versão, definir os comandos de teste e build) entra
+   como item `aberto` em `docs/fila.md`, com risco e modelo sugeridos, **e não em `docs/PENDENCIAS.md`** (que
+   guarda só nota de pausa, bloqueios e ideias ainda vagas). Não duplique o mesmo assunto nos dois arquivos.
+   Edite e crie arquivos sempre pela ferramenta de edição do agente, nunca por script no terminal (`python`,
+   `sed`, PowerShell, `cat >`); se uma trava ou confirmação barrar, pare e avise o usuário.
 8. **Git:** se a pasta não for repositório, **pergunte** antes de rodar `git init`. Não commite sem o usuário pedir.
+   Se ele pedir o primeiro commit, ele é o de início do projeto ("chore: projeto iniciado com o padrão de
+   orientações"); a partir daí, **um item da fila por commit**, com o ID no título.
 9. **Relatório final** curto, com os campos ATIVIDADE / STATUS / ARQUIVOS ALTERADOS / TESTES / PRÓXIMO PASSO,
    listando os `{{...}}` que ficaram em aberto **e o aviso do bloqueio de senhas de cada ferramenta escolhida**:
    - **Claude Code:** bloqueio pela lista de `.claude/settings.json`; vale na hora.
@@ -96,6 +102,8 @@ O usuário decide pelo que entende. Código solto (A-26, B-15, fato 7, R3) não 
    - **Abrir conversa nova (`/clear`) e rodar `/triagem`** *(recomendado)* — para decidir o nível de regras do projeto (Enxuto, Padrão ou Completo). Depois da triagem, você vai para `/escopo` contar as telas e funcionalidades.
    - **Se já tiver código pronto na pasta:** depois da `/triagem`, rode `/conformidade` para medir o que falta no perfil escolhido.
    - **Se quiser só ajustar algum `{{...}}` pendente antes:** me diga aqui mesmo o que falta preencher nos arquivos criados.
+   - **Opcional:** `/conectores`, para ver o que está ligado (conectores, pacotes, habilidades) e o projeto não usa, e desligar com a sua aprovação.
+11. **Última linha (F-24):** toda resposta que encerra este comando, inclusive quando ele para antes do fim, termina, depois de tudo (até do bloco acima), com `Próxima tarefa: <descrição curta> — Modelo recomendado: <leve | intermediário | mais capaz> (<motivo curto>)`. **Mais capaz:** arquitetura, segurança, login, dinheiro, dado pessoal, banco de dados, produção ou erro que já resistiu a uma tentativa. **Intermediário:** o trabalho comum, inclusive `/iniciar-projeto`, `/adotar`, `/escopo`, `/conectores` e `/conformidade` nos perfis Padrão e Completo. **Leve:** leitura e checagem mecânica, como `/triagem` e `/conformidade` no perfil Enxuto.
 
 ## Depois, conforme o projeto crescer
 

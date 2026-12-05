@@ -39,20 +39,22 @@ Não copie blocos gigantescos de regras ou código para dentro de outros documen
 
 ### 6. Escalonamento Proporcional de Modelos de IA
 Alinhe a capacidade do modelo à complexidade intrínseca da atividade:
-- **Modelo Avançado / Raciocínio Profundo (ex: Claude Opus, Gemini Pro):**
+- **Modelo mais capaz** (avançado, raciocínio profundo; ex: Claude Opus, Gemini Pro):
   - Definições de arquitetura de software e topologia de servidores.
   - Segurança, políticas de autorização, autenticação e auditorias integrais.
   - Modelagem relacional complexa, migrações críticas de banco e integridade transacional.
   - Resolução de bugs difíceis que já resistiram a tentativas anteriores.
-- **Modelo Padrão / Dia a Dia (ex: Claude Sonnet, Gemini Flash):**
+- **Modelo intermediário** (padrão do dia a dia; ex: Claude Sonnet, Gemini Flash):
   - Criação de telas e componentes visuais seguindo o padrão já existente.
   - Criação de endpoints, controllers e serviços dentro de módulos estabelecidos.
   - Criação de testes unitários e de integração.
   - Atualização regular de documentação técnica.
-- **Modelo Rápido / Baixo Custo (ex: Claude Haiku, Gemini Flash-Lite):**
+- **Modelo leve** (rápido, baixo custo; ex: Claude Haiku, Gemini Flash-Lite):
   - Formatação mecânica de código, linting e checagens de sintaxe.
   - Leitura rápida de arquivos de log ou buscas de caminhos de arquivos.
   - Subagentes auxiliares cuja função seja puramente coletar dados pontuais.
+
+Os nomes **mais capaz**, **intermediário** e **leve** são os usados na Nota de Andamento e na linha final de cada encerramento ([`core/CONTINUIDADE.md`](./core/CONTINUIDADE.md)).
 
 ### 7. Fatiamento de Tarefas Extensas em Etapas Independentes
 Trabalhos grandes não devem ser realizados em uma única sessão "maratona". Divida o trabalho em roteiros numerados com etapas atômicas. Execute **uma etapa por sessão**, encerre com commit e libere a memória do agente.
@@ -77,7 +79,7 @@ Se o agente já leu um arquivo de regras no início da sessão, ele não deve re
 Informações cruciais, decisões de arquitetura e pendências nunca devem residir apenas na "memória volátil do chat". Elas devem ser imediatamente salvas em arquivos físicos (`docs/decisoes-tecnicas.md`, roteiros ou `PENDENCIAS.md`). Assim, a próxima sessão pode ler o arquivo físico em 2 segundos sem precisar de histórico de conversa.
 
 ### 14. Encerramento com Dados Estruturados para Retomada
-Toda sessão deve terminar deixando uma **Nota de Andamento** concisa (Onde parou, O que falta, Não mexer, Como verificar) e uma **Frase-Padrão de Retomada**. Isso permite que o próximo agente comece a trabalhar em menos de 100 tokens de contexto inicial.
+Toda sessão deve terminar deixando uma **Nota de Andamento** concisa (Onde parou, O que falta, Não mexer, Como verificar, Modelo recomendado) e uma **Frase-Padrão de Retomada**. Isso permite que o próximo agente comece a trabalhar em menos de 100 tokens de contexto inicial.
 
 ---
 

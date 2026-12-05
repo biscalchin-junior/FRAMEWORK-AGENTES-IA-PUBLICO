@@ -30,7 +30,7 @@
 
 ## 🧩 COMANDOS DO FRAMEWORK NO CODEX (F-16)
 
-Os 5 comandos (`triagem`, `conformidade`, `adotar`, `escopo`, `iniciar-projeto`) funcionam no Codex sem conversão: o Codex lê o mesmo `SKILL.md` do Claude Code.
+Os 6 comandos (`triagem`, `conformidade`, `adotar`, `escopo`, `iniciar-projeto`, `conectores`) funcionam no Codex sem conversão: o Codex lê o mesmo `SKILL.md` do Claude Code. Exceção: o `conectores` só altera configuração no Claude Code; no Codex ele apenas lista e sugere.
 
 1. **Instalação:** o instalador do framework (`instalar.ps1` / `instalar.sh`, ver [`INSTALAR.md`](../INSTALAR.md)) copia os comandos para `~/.agents/skills/` quando acha o Codex no computador (pasta `~/.codex` ou comando `codex`), ou com `--ferramentas codex`.
 2. **Uso:** digite `$triagem` (ou abra a lista com `/skills`). Reinicie o Codex se o comando não aparecer.
@@ -88,7 +88,7 @@ Os nomes dos modelos mudam com frequência; escolha pelo nível, com `/model` no
   - Auditorias completas de segurança e isolamento multi-tenant.
   - Modelagem relacional e resolução de concorrência ou deadlocks.
   - Revisão adversarial de alterações em regras financeiras ou de pagamento.
-- **Modelo padrão:**
+- **Modelo intermediário:**
   - Implementação de funcionalidades diárias, endpoints, rotas e componentes de UI.
   - Escrita e execução de testes automatizados.
   - Atualização contínua de documentação técnica.

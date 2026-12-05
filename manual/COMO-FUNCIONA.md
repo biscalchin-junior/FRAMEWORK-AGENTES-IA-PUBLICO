@@ -24,8 +24,8 @@ O framework é um **conjunto de combinados por escrito**, em arquivos de texto d
 | **Fila** | A lista do que será feito, na ordem. Ideia nova entra no fim. | `docs/fila.md` do projeto |
 | **Escopo** | A decisão por escrito do que será feito e do que não será, antes de começar. | `docs/escopo-<assunto>.md` do projeto |
 | **Conformidade** | Uma inspeção que mede o quanto o projeto já cumpre do perfil escolhido. | [`profiles/CONFORMIDADE.md`](../profiles/CONFORMIDADE.md) |
-| **Nota de andamento** | Um bilhete de 4 linhas (onde parou, o que falta, o que não mexer, como verificar) para a próxima conversa continuar sem depender de memória. | [`core/CONTINUIDADE.md`](../core/CONTINUIDADE.md) |
-| **Comandos** | Os 5 atalhos (`/triagem`, `/conformidade`, `/adotar`, `/escopo`, `/iniciar-projeto`) que conduzem tudo isso. | pasta `skills/` |
+| **Nota de andamento** | Um bilhete de 5 linhas (onde parou, o que falta, o que não mexer, como verificar, qual modelo de IA usar) para a próxima conversa continuar sem depender de memória. | [`core/CONTINUIDADE.md`](../core/CONTINUIDADE.md) |
+| **Comandos** | Os 6 atalhos: `/triagem`, `/conformidade`, `/adotar`, `/escopo` e `/iniciar-projeto` conduzem tudo isso; `/conectores` desliga o que o projeto não usa. | pasta `skills/` |
 
 ## 3. Como uma ideia vira trabalho
 

@@ -31,12 +31,12 @@ Antes de iniciar a codificação, o agente deve gerar o arquivo de roteiro segui
 
 | Etapa | Descrição da Etapa | Camadas Afetadas | Modelo Sugerido | Status |
 |---|---|---|---|---|
-| **Etapa 1** | Schema de Banco de Dados e Migração Drizzle | Database / Schema | Avançado (Opus / Pro) | Pendente |
-| **Etapa 2** | Regras de Domínio e Contratos de Serviço | Domain / Services | Padrão (Sonnet / Flash) | Pendente |
-| **Etapa 3** | Rotas de API e Validação de Schemas Zod | API / Routes | Padrão (Sonnet / Flash) | Pendente |
-| **Etapa 4** | Componentes de Interface e Integração Frontend | Web / UI | Padrão (Sonnet / Flash) | Pendente |
-| **Etapa 5** | Testes de Integração e Cenários de Borda | Tests | Avançado (Opus / Pro) | Pendente |
-| **Etapa 6** | Documentação Final e Homologação Visual | Docs / Manual | Rápido (Haiku / Flash-Lite)| Pendente |
+| **Etapa 1** | Schema de Banco de Dados e Migração Drizzle | Database / Schema | Mais capaz (Opus / Pro) | Pendente |
+| **Etapa 2** | Regras de Domínio e Contratos de Serviço | Domain / Services | Intermediário (Sonnet / Flash) | Pendente |
+| **Etapa 3** | Rotas de API e Validação de Schemas Zod | API / Routes | Intermediário (Sonnet / Flash) | Pendente |
+| **Etapa 4** | Componentes de Interface e Integração Frontend | Web / UI | Intermediário (Sonnet / Flash) | Pendente |
+| **Etapa 5** | Testes de Integração e Cenários de Borda | Tests | Mais capaz (Opus / Pro) | Pendente |
+| **Etapa 6** | Documentação Final e Homologação Visual | Docs / Manual | Leve (Haiku / Flash-Lite) | Pendente |
 
 ---
 

@@ -9,8 +9,9 @@ Objetivo: continuar **sem pisar** no trabalho de outra sessão e **sem confiar c
 
 ## Passos
 
-1. **Leia só o necessário** de `docs/PENDENCIAS.md`: o bloco "Em andamento / próximo passo" e a seção do
-   assunto. Leia também, do assunto da sessão, a seção de `docs/ja-implementado.md`, as últimas entradas de
+1. **Leia só o necessário:** o bloco "Em andamento / próximo passo" de `docs/PENDENCIAS.md` (bloco pela metade)
+   e a nota do último commit (`git log -1`, item concluído); depois, em `docs/fila.md`, o próximo item na ordem.
+   Leia também, do assunto da sessão, a seção de `docs/ja-implementado.md`, as últimas entradas de
    `docs/historico-de-mudancas.md` e, se for área sensível, `docs/licoes-aprendidas.md`.
 2. **Leia as reservas** em `.local/sessoes-ativas.md` (se o arquivo não existir, crie-o com o modelo abaixo).
    - A área que você vai tocar está reservada por outra sessão? **Pare** e avise o usuário.

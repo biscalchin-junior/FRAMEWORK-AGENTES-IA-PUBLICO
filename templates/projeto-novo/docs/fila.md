@@ -1,7 +1,8 @@
 # Fila de trabalho — {{NOME_DO_PROJETO}}
 
-> Esta é **a fila** do projeto: a ordem do que será feito. `docs/PENDENCIAS.md` continua guardando o detalhe e o
-> histórico; um assunto entra aqui quando for para ser feito. Para retomar numa sessão nova:
+> Esta é **a fila** do projeto: a ordem do que será feito. Todo trabalho decidido mora aqui (inclusive escolher a
+> tecnologia ou escopar a primeira versão); `docs/PENDENCIAS.md` guarda só a nota de pausa, bloqueios, ideias ainda
+> vagas e o que foi feito recentemente. Para retomar numa sessão nova:
 > *"Continue o docs/fila.md: faça o item F-xx (do que se trata, em poucas palavras)."*
 
 ## Regras da fila (valem para o usuário e para o agente)
@@ -18,14 +19,17 @@
    `/escopo`. **Só se implementa item `escopado`.** Bug óbvio, ajuste de texto e de estilo dispensam o escopo: marque
    `escopado` e escreva "dispensa" na Observação.
 5. **Uma sessão por item.** Terminou, `/clear` (ou conversa nova, conforme a ferramenta). Ao abrir, ler só o item e o doc dele.
-6. **Fechou um item:** situação `feito`, data na Observação, e o ID no commit (`F-04`).
+6. **Fechou um item:** situação `feito`, data na Observação, e **um commit só dele**, com o ID no título (`F-04`) e
+   a nota de andamento no corpo.
 7. **Ideia vaga** (sem dono nem prazo) não entra na fila: fica em `docs/PENDENCIAS.md`. Vira linha aqui quando o
    usuário decidir fazer.
+8. **Risco:** todo item traz a classificação de risco R0 a R4 (ver `AGENTS.md`, "Regras do framework e risco").
+   Na dúvida, o agente propõe e o usuário confirma no `/escopo`.
 
 ## A fila
 
-| ID | Item | Detalhe (escopo/tema) | Modelo | Situação | Criado | Observação |
-|---|---|---|---|---|---|---|
+| ID | Item | Detalhe (escopo/tema) | Risco | Modelo | Situação | Criado | Observação |
+|---|---|---|---|---|---|---|---|
 
 ## Furos de fila
 

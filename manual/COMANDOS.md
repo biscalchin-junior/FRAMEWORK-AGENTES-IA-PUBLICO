@@ -23,6 +23,8 @@ Algumas palavras que aparecem aqui:
 
 Quando o comando for gravar algo, a ferramenta também pode abrir uma janela de confirmação em **inglês**. Antes dela, o assistente escreve em português o que vai fazer, o motivo, o risco e a recomendação. Leia esse texto antes de aceitar.
 
+No fim de cada comando, a **última linha** diz a próxima tarefa e qual modelo de IA usar nela: **leve** (no Claude Code, o Haiku), **intermediário** (Sonnet) ou **mais capaz** (Opus). Se for diferente do que está em uso, troque antes de começar a tarefa.
+
 ### Os códigos (A-08, B-12, fato 7, R3...)
 
 Os comandos usam códigos curtos para achar cada item nos documentos. **Na conversa, nenhum código aparece sozinho:** ele vem sempre com o nome entre parênteses, por exemplo "A-08 (arquivos de senha e chave fora do git)" ou "fato 7 (dado pessoal sensível)".
@@ -183,6 +185,38 @@ Os comandos usam códigos curtos para achar cada item nos documentos. **Na conve
 
 ---
 
+## 6. `/conectores`
+
+**Para que serve:** ligar só o que o projeto usa. Conectores (ligações com serviços como Figma ou Drive), pacotes, habilidades e a publicação de páginas ocupam espaço no começo de cada conversa, mesmo sem uso.
+
+**Quando usar:** a qualquer momento. Os comandos `/triagem`, `/iniciar-projeto` e `/conformidade` o sugerem no final. Rode de novo quando quiser **religar** algo.
+
+**Como chamar:** `/conectores`
+
+**O que ele faz:**
+- Mostra o que já está desligado neste projeto e oferece religar.
+- Lista o que está ligado.
+- Conta quantas vezes cada item foi usado nos registros de conversa que a ferramenta guarda neste computador, e diz de que período são. Nos registros ele procura **só nomes** de ferramentas e comandos: não mostra nem copia texto de conversa.
+- Sugere desligar o que não teve uso e manter o que teve. Se não houver registros (projeto novo), pergunta a você.
+- Avisa quando uma habilidade da sua conta claude.ai depende de um conector desligado: ela continua na lista, mas fica sem uso.
+- Com a sua aprovação **escrita** ("aprovo", item a item se quiser), desliga **só neste projeto**, anota o que desligou e pede uma conversa nova para conferir.
+
+**O que ele nunca faz:**
+- Não desliga nada sem você aprovar.
+- Não mexe na configuração geral do seu computador, na sua conta claude.ai nem nas travas e permissões.
+- Não sugere desligar os comandos do framework, peças da própria ferramenta nem a ligação com o editor.
+- Não apaga nada: desligar aqui se desfaz religando.
+
+**Ele escreve arquivos?** **Só depois da sua aprovação:** a configuração local do projeto (`.claude/settings.local.json`, que fica fora do git) e uma anotação do que foi desligado. Se essa configuração ainda não estiver fora do git, ele avisa e propõe acrescentar a linha no `.gitignore`.
+
+**O que você precisa responder:** o que desligar ou religar e, sem registros, o que pretende usar.
+
+**Resultado esperado:** uma tabela com cada item, o uso e a sugestão; depois da aprovação, o que foi desligado e como conferir.
+
+**Atenção:** "não usei" não quer dizer "não vou usar". No **Antigravity** e no **Codex** ele só lista e sugere: não altera configuração.
+
+---
+
 ## Resumo em uma tabela
 
 | Comando | Em uma frase | Escreve arquivos? |
@@ -192,9 +226,10 @@ Os comandos usam códigos curtos para achar cada item nos documentos. **Na conve
 | `/conformidade` | Mede quanto o projeto já cumpre do perfil. | Só o relatório, com aceite |
 | `/adotar` | Transforma as lacunas em tarefas na fila. | Só a fila, com aceite |
 | `/escopo` | Fecha o que será feito antes de começar. | Só o escopo, depois da sua aprovação |
+| `/conectores` | Desliga o que o projeto liga e não usa (e religa). | Só a configuração local, depois da sua aprovação |
 
-Para ver os **fluxogramas completos** ligando esses 5 comandos do início ao fim (incluindo atalhos e desvios), abra o [COMO-USAR.md](./COMO-USAR.md#mapa-completo-do-processo-da-esquerda-para-a-direita).
+Para ver os **fluxogramas completos** ligando os comandos do caminho principal do início ao fim (incluindo atalhos e desvios), abra o [COMO-USAR.md](./COMO-USAR.md#mapa-completo-do-processo-da-esquerda-para-a-direita). O `/conectores` fica fora do fluxo: vale a qualquer momento.
 
 ---
 
-*Conferido em 02/12/2026 com o pacote de comandos 0.6.0 (os 5 comandos, v0, não calibrada), tabela de perfis 0.9.0 e checklist de conformidade 0.7.0. Se algum desses comandos mudar, esta página fica desatualizada até ser revisada.*
+*Conferido em 02/12/2026 com o pacote de comandos 0.6.0 (os 5 comandos, v0, não calibrada), tabela de perfis 0.9.0 e checklist de conformidade 0.7.0; em 04/12/2026 recebeu só a explicação da última linha (pacote 0.8.0) e em 05/12/2026 a ficha do `/conectores` (pacote 0.9.0; testado em um outro projeto, no Claude Code, desligando e religando; não testado no Antigravity nem no Codex). Se algum comando mudar, esta página fica desatualizada até ser revisada.*

@@ -23,7 +23,7 @@ Este guia leva uns 10 minutos de leitura. Ele diz **o que o framework é**, **qu
 
 ## Passo 0: instalar os comandos (uma vez só)
 
-Se ao digitar `/` (no Codex, `$`) você **não** vê `/triagem` e os outros 4 comandos, instale-os primeiro: baixe o framework com `git clone` e rode o instalador (`instalar.ps1` no Windows, `instalar.sh` no Mac ou Linux). O passo a passo completo, com o que fazer se algo falhar, está no [INSTALAR.md](../INSTALAR.md).
+Se ao digitar `/` (no Codex, `$`) você **não** vê `/triagem` e os outros 5 comandos, instale-os primeiro: baixe o framework com `git clone` e rode o instalador (`instalar.ps1` no Windows, `instalar.sh` no Mac ou Linux). O passo a passo completo, com o que fazer se algo falhar, está no [INSTALAR.md](../INSTALAR.md).
 
 Na primeira vez, a ferramenta pode pedir permissão (numa janela em inglês) para **ler** a pasta do framework. É só leitura: pode aceitar.
 
@@ -51,6 +51,10 @@ Na primeira vez, a ferramenta pode pedir permissão (numa janela em inglês) par
 ### Caso C: você só tem uma ideia nova num projeto que já usa o framework
 
 Digite `/escopo` e descreva a ideia. Não comece por código. Se for um erro óbvio, ajuste de texto ou de aparência, não precisa: faça direto.
+
+### Caso D: o projeto carrega conectores e pacotes que você não usa
+
+Digite `/conectores`, a qualquer momento. Ele mostra o que está ligado, quanto cada item foi usado e o que dá para desligar. Nada muda sem você escrever que aprova, e dá para religar depois. No Antigravity e no Codex ele só lista e sugere.
 
 ## Mapa completo do processo (da esquerda para a direita)
 
@@ -159,7 +163,8 @@ flowchart LR
 - **Sem escopo aprovado, nada é implementado.**
 - **Nenhum comando faz commit ou publica nada por você.**
 - **Cada tarefa tem a sua conversa.** Terminou uma tarefa, abra outra conversa (`/clear`).
+- **Olhe a última linha.** Cada comando termina dizendo a próxima tarefa e o modelo de IA indicado (**leve**, **intermediário** ou **mais capaz**). Se for diferente do que está em uso, troque antes de começar (no Claude Code, `/model`; nas outras ferramentas, o seletor de modelo).
 
 ---
 
-*Conferido em 02/12/2026 com o pacote de comandos 0.6.0, tabela de perfis 0.9.0 e checklist de conformidade 0.7.0. Se os comandos mudarem, este guia fica desatualizado até ser revisado.*
+*Conferido em 02/12/2026 com o pacote de comandos 0.6.0, tabela de perfis 0.9.0 e checklist de conformidade 0.7.0; em 04/12/2026 recebeu só a regra da última linha (pacote 0.8.0) e em 05/12/2026 o Caso D, do `/conectores` (pacote 0.9.0). Se os comandos mudarem, este guia fica desatualizado até ser revisado.*

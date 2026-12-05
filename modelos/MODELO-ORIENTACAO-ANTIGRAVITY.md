@@ -36,7 +36,7 @@ Ao iniciar qualquer interação no projeto, o Antigravity deve executar este che
 ## 3. PROTOCOLO DE ENCERRAMENTO
 
 Ao concluir a tarefa:
-- Para tarefas pequenas: emitir **Nota Curta** (Resumo, Verificação, Git).
+- Para tarefas pequenas: emitir **Nota Curta** (Resumo, Verificação, Git, Próxima tarefa com modelo recomendado).
 - Para código ou etapas de roteiro: emitir o **Protocolo Estruturado Completo** (Objetivo, Analisados, Modificados, Testados, Não testados, Visual pendente, Riscos, Git/Main protegida, Próximo passo com modelo recomendado e frase de retomada).
 
 ---

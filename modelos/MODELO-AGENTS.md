@@ -90,9 +90,9 @@ O agente deve operar como **Engenheiro de Software Sênior, Arquiteto e Auditor 
 > Consulte `docs/INDICE-DOCUMENTACAO-E-ROTEAMENTO.md` (no projeto consumidor) e abra **apenas** o arquivo do módulo da tarefa.
 
 - **Escalonamento Proporcional de Modelos:**
-  - *Avançado (Opus / Pro):* Arquitetura, segurança, auditorias, regras de negócio complexas e schemas.
-  - *Padrão (Sonnet / Flash):* Telas, endpoints comuns, componentes e testes diários.
-  - *Rápido (Haiku / Flash-Lite):* Linting, formatação mecânica e buscas rápidas de arquivos.
+  - *Mais capaz (Opus / Pro):* Arquitetura, segurança, auditorias, regras de negócio complexas e schemas.
+  - *Intermediário (Sonnet / Flash):* Telas, endpoints comuns, componentes e testes diários.
+  - *Leve (Haiku / Flash-Lite):* Linting, formatação mecânica e buscas rápidas de arquivos.
 
 ---
 
@@ -101,3 +101,4 @@ O agente deve operar como **Engenheiro de Software Sênior, Arquiteto e Auditor 
 Trabalhos com mais de uma etapa seguem **"Uma Etapa por Sessão"** via roteiros em `docs/roteiros/`. Ao concluir:
 - Se tarefa pontual: emitir **Nota Curta**.
 - Se tarefa de código ou troca de agente: emitir o **Protocolo Completo de 9 Tópicos** com a Nota de Andamento e a Frase-Padrão de Retomada.
+- Nos dois casos, terminar com a linha: `Próxima tarefa: <descrição curta> — Modelo recomendado: <leve | intermediário | mais capaz> (<motivo curto>)`.

@@ -5,7 +5,7 @@ description: Fecha o escopo de uma ideia nova ou mudança relevante ANTES de qua
 
 # Escopo antes de codar
 
-> **Versão desta skill:** pacote de comandos 0.6.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.9.0 (v0, não calibrada).
 > **Conforme a ferramenta (F-16):** este comando roda no Claude Code, no Google Antigravity e no OpenAI Codex. Para chamar: `/escopo` no Claude Code e no Antigravity; `$escopo` (ou pela lista `/skills`) no Codex. Onde o texto citar um recurso que a sua ferramenta não tem (modo de planejamento, janela de múltipla escolha, ferramenta com nome próprio), use o equivalente dela; se não houver, cumpra a regra com o que tiver (perguntas no chat, nenhuma edição antes da aprovação). O aviso de autorização em português vale em qualquer ferramenta: as janelas de confirmação de todas elas podem vir em inglês.
 
 Objetivo: o usuário sair daqui com um escopo fechado e problemas antecipados, sem uma linha de código escrita.
@@ -69,7 +69,7 @@ Data: <dd/mm/aaaa> · Status: aprovado / rascunho
 - Dados/privacidade: <o que nasce, quem vê>
 - Riscos e plano B: <3 principais>
 - Critério de pronto: <verificável>
-- Etapas e modelo de IA recomendado: <Opus/Sonnet/Haiku por etapa, se for grande>
+- Etapas e modelo de IA recomendado: <leve | intermediário | mais capaz por etapa, se for grande (Haiku, Sonnet e Opus no Claude Code)>
 - Perguntas ainda abertas: <ou "nenhuma">
 ```
 
@@ -78,7 +78,7 @@ Data: <dd/mm/aaaa> · Status: aprovado / rascunho
 - **Sem aprovação explícita do usuário no escopo, não implemente.**
 - **Aprovação do escopo (F-11).** Só vale aprovação **escrita pelo usuário no chat**, depois do resumo de uma página em português: "aprovo" ou outra frase inequívoca sobre o escopo inteiro ("aceito", "concordo com o escopo"). **Não aprovam:** o clique na janela do modo de planejamento ou em qualquer janela em inglês; "ok" dado a uma pergunta isolada; silêncio; resposta "Other" ou pedido de orientação. Aprovação parcial ("aprovo, menos X") aprova o resto, e X volta como pergunta.
 - **`Status: aprovado` só com essa aprovação.** Nunca grave `Status: aprovado` nem marque `escopado` por conta própria; sem a aprovação escrita, o doc fica `Status: rascunho`.
-- **Trava automática se respeita.** Se uma trava (permissão negada, gancho, classificador de segurança) barrar a gravação do escopo ou do status, **pare e avise o usuário em português**. Não grave o mesmo conteúdo por outro caminho (outra ferramenta ou outro comando).
+- **Trava automática se respeita.** Se uma trava (permissão negada, gancho, classificador de segurança, janela de confirmação) barrar a gravação do escopo ou do status, **pare e avise o usuário em português**. Não grave o mesmo conteúdo por outro caminho (outra ferramenta ou outro comando). Vale em qualquer agente (Claude Code, Antigravity, Codex): **edite e crie arquivos só pela ferramenta de edição do agente**, nunca por script no terminal (`python`, `sed`, PowerShell, `cat >`), principalmente em `.claude/`, `.agents/` e `.codex/`. Build, testes e geradores do próprio projeto não entram nessa proibição.
 - **Todo projeto tem fila** (padrão: `docs/fila.md`, ou a equivalente que o CLAUDE.md/AGENTS.md do projeto declarar). Ao gravar o escopo, marque o item `escopado` e rode o script da fila, se houver. Se a fila não tiver coluna de situação (painel, §0 de PENDENCIAS), o doc do escopo carrega `Status: aprovado` no cabeçalho, e a linha da fila cita o doc: **só implemento o que tem escopo `aprovado`**. Projeto sem fila: ofereça criá-la a partir do modelo antes de seguir.
 - Escopo aprovado não é eterno: se a implementação descobrir algo que o invalida, pare e volte ao usuário.
 - Ideia nova puxada no meio de outro trabalho vai para o fim da fila (regra do projeto); só se escopa agora se o usuário pedir.
@@ -87,3 +87,4 @@ Data: <dd/mm/aaaa> · Status: aprovado / rascunho
   - **Implementar o item agora** (se for pequeno/único e o usuário pedir) ou **abrir conversa nova (`/clear`) para implementar** com contexto limpo.
   - **Escopar o próximo item da fila** (se você estiver fechando vários itens antes de codar).
   - **Se este foi o escopo inicial das telas e funcionalidades:** revisar os itens criados na fila (`docs/fila.md`) e começar pelo primeiro com `/escopo` (se precisar detalhar) ou direto pela implementação.
+- **Última linha (F-24):** toda resposta que encerra este comando, inclusive quando ele para antes do fim, termina, depois de tudo (até do bloco acima), com `Próxima tarefa: <descrição curta> — Modelo recomendado: <leve | intermediário | mais capaz> (<motivo curto>)`. **Mais capaz:** arquitetura, segurança, login, dinheiro, dado pessoal, banco de dados, produção ou erro que já resistiu a uma tentativa. **Intermediário:** o trabalho comum, inclusive `/iniciar-projeto`, `/adotar`, `/escopo`, `/conectores` e `/conformidade` nos perfis Padrão e Completo. **Leve:** leitura e checagem mecânica, como `/triagem` e `/conformidade` no perfil Enxuto. Neste comando a linha vale também na resposta que pede a aprovação (a próxima tarefa é a que vem depois do "aprovo"), não nos blocos de perguntas; use o modelo escrito em "Etapas e modelo de IA recomendado" do escopo.
