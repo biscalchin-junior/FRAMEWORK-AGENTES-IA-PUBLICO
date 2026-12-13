@@ -1,13 +1,13 @@
 ---
 name: conformidade
-description: Auditoria de conformidade com o perfil de adoção do framework de agentes de IA (enxuto, padrão ou completo). Só leitura. Mede se um projeto cumpre o que o perfil da última triagem exige (processo e documentação mais amostra de código com orçamento fixo), usando profiles/CONFORMIDADE.md do framework, e gera relatório com status por item, sem nota. Usar quando o usuário pedir /conformidade, perguntar se um projeto cumpre o perfil escolhido, ou quiser a linha de base de lacunas antes de adotar o framework.
+description: Mede, só lendo, se um projeto cumpre o perfil do framework escolhido na triagem e gera relatório por item. Usar quando o usuário pedir /conformidade ou perguntar se o projeto cumpre o perfil.
 ---
 
 # Auditoria de conformidade com o perfil
 
 > **Pasta do framework (preenchida na instalação):** `{{PASTA_DO_FRAMEWORK}}`
 > Se a linha acima ainda mostrar chaves duplas em vez de um caminho, a instalação não foi feita: **pare** e peça ao usuário para rodar o instalador do framework (`instalar.ps1` no Windows ou `instalar.sh` no Mac/Linux, ver `INSTALAR.md`). Todos os arquivos do framework citados abaixo ficam dentro dessa pasta.
-> **Versão desta skill:** pacote de comandos 0.9.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.12.0 (v0, não calibrada).
 > **Conforme a ferramenta (F-16):** este comando roda no Claude Code, no Google Antigravity e no OpenAI Codex. Para chamar: `/conformidade` no Claude Code e no Antigravity; `$conformidade` (ou pela lista `/skills`) no Codex. Onde o texto citar um recurso que a sua ferramenta não tem (modo de planejamento, janela de múltipla escolha, ferramenta com nome próprio), use o equivalente dela; se não houver, cumpra a regra com o que tiver (perguntas no chat, nenhuma edição antes da aprovação). O aviso de autorização em português vale em qualquer ferramenta: as janelas de confirmação de todas elas podem vir em inglês.
 
 Objetivo: dizer **se o projeto cumpre o que o perfil escolhido exige**, item a item, com evidência.
@@ -26,11 +26,11 @@ Leia, antes de tudo:
 
 O usuário decide pelo que entende. Código solto (A-26, B-15, fato 7, R3) não ajuda ninguém a decidir.
 
-1. **Nenhum código sozinho no chat.** Todo código vem com o nome curto entre parênteses: "A-08 (arquivos de senha e chave fora do git)", "fato 7 (dado pessoal sensível)", "T3 (tema segredos)". Vale para itens A-xx, B-xx e I-xx, fatos, temas, achados, IDs da fila, riscos e regras. O nome sai do documento-fonte do framework (`profiles/CONFORMIDADE.md`, `profiles/PERFIS.md`, `core/CLASSIFICACAO-DE-RISCO.md`, `core/PRINCIPIOS.md`, a fila), **nunca de memória**. Se a fonte não tiver nome para o código, descreva em palavras e avise que falta o nome.
-2. **Risco e regra não se confundem:** escreva sempre a palavra antes, "risco R3 (mexe em login, dado sensível ou dinheiro)" e "regra R03 (evidência obrigatória)".
-3. **No resumo, o problema vem primeiro:** cada linha começa pelo que está errado e pelo efeito, e o código com nome vem depois, como referência para achar no relatório. Ex.: "Dá para tentar senhas sem limite no login, B-12 (limite de tentativas no login): parcial."
+1. **Nenhum código sozinho no chat.** Todo código vem com o nome curto entre parênteses: "A-08 (Segredos fora do repositório)", "fato 7 (Dado pessoal sensível)", "T4 (tema segredos)". Vale para itens A-xx, B-xx e I-xx, fatos, temas, achados, IDs da fila, riscos e regras. O nome sai do documento-fonte do framework (`profiles/CONFORMIDADE.md`, `profiles/PERFIS.md`, `core/CLASSIFICACAO-DE-RISCO.md`, `core/PRINCIPIOS.md`, a fila), **nunca de memória**, e é o **título** do código na fonte (ex.: o trecho em negrito da linha da tabela), **nunca um recorte da descrição** nem texto terminado em "…". Se a fonte não tiver título, resuma em até 8 palavras ou avise que falta o nome.
+2. **Risco e regra não se confundem:** escreva sempre a palavra antes, "risco R3 (Auth, Dados Sensíveis, Pagamentos e Regras Críticas)" e "regra R03 (Evidência Obrigatória)".
+3. **No resumo, o problema vem primeiro:** cada linha começa pelo que está errado e pelo efeito, e o código com nome vem depois, como referência para achar no relatório. Ex.: "Dá para tentar senhas sem limite no login, B-12 (Rate limiting em endpoints sensíveis): parcial."
 4. **Toda pergunta de decisão** traz, antes da pergunta, três linhas: **Do que se trata** (em palavras simples), **Por que importa** e **Se não fizer nada** (o que acontece). Depois vem a pergunta, com a recomendação.
-5. **Arquivo gravado** (relatório, registro, linha de fila) mantém os códigos e abre com **"Legenda dos códigos"**: só os códigos usados nele, mas **todos**: inclusive os citados dentro da evidência e os do próprio projeto (regras, etapas, IDs da fila dele, com o nome tirado do documento do projeto), um por linha, com o nome curto da fonte. Código que não existe mais na fonte leva "(item retirado)".
+5. **Arquivo gravado** (relatório, registro, linha de fila) mantém os códigos e abre com **"Legenda dos códigos"**: só os códigos usados nele, mas **todos**: inclusive os citados dentro da evidência ou na nota da própria legenda e os do próprio projeto (regras, etapas, IDs da fila dele, com o nome tirado do documento do projeto), um por linha, com o nome curto da fonte. Uma faixa pode ir numa linha só (`regras R01–R12` — as 12 regras de conduta do framework; `ACH-01 a ACH-09` — achados deste relatório, título no quadro de achados). A nota de fontes diz que elas são **do FRAMEWORK-AGENTES-IA e não estão no projeto**, com a versão de cada documento (`core/` usa a do arquivo `VERSION` do framework). Código que não existe mais na fonte leva "(item retirado)".
 
 ## Pré-condições (pare e peça antes de começar)
 
@@ -43,7 +43,7 @@ O usuário decide pelo que entende. Código solto (A-26, B-15, fato 7, R3) não 
 
 ## Permitido e proibido
 
-Permitido: `Glob`, `Grep`, `Read` (documentos, manifestos, trechos de código), `git log` (limitado), `git ls-files`, `git diff --stat`, `git log --stat`.
+Permitido: `Glob`, `Grep`, `Read` (documentos, manifestos, trechos de código), `git log` (limitado), `git ls-files`, `git diff --stat`, `git log --stat`, `git worktree list` e a checagem da legenda do framework (`scripts/checar_legenda.py`, não roda o projeto).
 Proibido: executar, instalar ou compilar o projeto; qualquer `git` que altere estado; qualquer escrita, exceto o relatório final com aceite.
 
 ## Parte A: processo e documentação
@@ -83,7 +83,10 @@ Formato da Seção 8 de `CONFORMIDADE.md` (abre com a "Legenda dos códigos"; es
 1. **Projeto avaliado:** `docs/conformidade/AAAA-MM-DD_HHMM.md`.
 2. **Cópia de calibragem no framework (só se a pasta do framework tiver `{{PASTA_DO_FRAMEWORK}}/docs/triagens/` ou `{{PASTA_DO_FRAMEWORK}}/docs/conformidade/`):** `{{PASTA_DO_FRAMEWORK}}/docs/conformidade/<nome-da-pasta-do-projeto>/AAAA-MM-DD_HHMM.md`, mesmo conteúdo do item 1. Serve para calibrar o checklist com projetos reais; essa pasta é ignorada pelo Git (só local). Se nenhuma das duas pastas existir (caso de quem instalou a versão pública), **não grave e não crie** nada no framework; não mencione a cópia.
 
-Regras: nome repetido recebe sufixo `-2`, `-3`; número da revisão = arquivos existentes + 1; havendo anterior, diga o que mudou. O relatório guarda caminhos e trechos mínimos, **nunca segredo**. São os **únicos arquivos** que a skill escreve (a subpasta do projeto dentro de `docs/conformidade/` do framework pode ser criada sem aviso extra). Se o projeto não tiver `docs/`, avise antes de criar.
+Regras: nome repetido recebe sufixo `-2`, `-3`; número da revisão = arquivos existentes + 1; havendo anterior, diga o que mudou. O relatório guarda caminhos e trechos mínimos, **nunca segredo**. São os **únicos arquivos** que a skill escreve (a subpasta do projeto dentro de `docs/conformidade/` do framework pode ser criada sem aviso extra). Se o projeto não tiver `docs/`, avise antes de criar. **Nada é sobrescrito**, com uma única exceção (Seção 8 de `CONFORMIDADE.md`): acréscimo posterior num relatório antigo, só como bloco no topo, com data e motivo, e só com autorização do usuário; o corpo nunca muda.
+
+- **Uma pasta só (F-34).** Antes de gravar, rode `git worktree list` no projeto. Se houver mais de uma pasta de trabalho, pergunte em qual gravar (padrão: a pasta em que a conversa abriu), **nunca grave na pasta do ramo `main`** e não repita a gravação nas outras; siga o fluxo de ramos do `AGENTS.md`/`CLAUDE.md` do projeto.
+- **Checagem da legenda (trava, F-34).** Antes de gravar, passe o texto do relatório pela entrada padrão de `{{PASTA_DO_FRAMEWORK}}/scripts/checar_legenda.py` (`py -I <script> -` no Windows; `python3 -I <script> -` no Mac/Linux). Só grave com "OK"; se reprovar, corrija a legenda e rode de novo. Sem Python, confira código por código e escreva na nota da legenda: "Checagem automática da legenda: não rodou (sem Python)".
 
 Antes de gravar, escreva, em português simples, o aviso de autorização com cinco linhas: **AÇÃO** (o que pretende fazer), **MOTIVO** (por que), **RISCO** (o que pode dar errado), **CONSEQUÊNCIA** (o que muda se aceitar e se dá para desfazer) e **RECOMENDAÇÃO** (se é seguro aceitar), **um único aviso** para os arquivos (1 ou 2). Se recusar, só mostre o relatório no chat.
 

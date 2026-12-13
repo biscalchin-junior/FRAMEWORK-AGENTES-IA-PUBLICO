@@ -1,11 +1,11 @@
 ---
 name: conectores
-description: Revisa o que está ligado no projeto (conectores, pacotes/plugins, habilidades do claude.ai, publicação de páginas e navegador Chrome), conta o uso nos registros locais, sugere o que desligar e, só com aprovação escrita, desliga na configuração local do projeto; rodado de novo, oferece religar. Usar quando o usuário pedir /conectores, quiser reduzir o peso do contexto, desligar o que não usa, religar algo que desligou, ou perguntar quais conectores, plugins ou habilidades estão ligados.
+description: Revisa conectores, plugins e habilidades ligados no projeto, sugere o que desligar, só desliga com aprovação e também religa. Usar quando o usuário pedir /conectores ou quiser desligar o que não usa.
 ---
 
 # Conectores: ligado só o que o projeto usa
 
-> **Versão desta skill:** pacote de comandos 0.9.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.12.0 (v0, não calibrada).
 > **Conforme a ferramenta (F-16):** este comando roda no Claude Code, no Google Antigravity e no OpenAI Codex. Para chamar: `/conectores` no Claude Code e no Antigravity; `$conectores` (ou pela lista `/skills`) no Codex. **Só no Claude Code ele altera a configuração**; no Antigravity e no Codex ele apenas lista e sugere (ver "Antigravity e Codex"). O aviso de autorização em português vale em qualquer ferramenta: as janelas de confirmação de todas elas podem vir em inglês.
 
 Objetivo: tudo o que está ligado ocupa espaço no começo de cada conversa. Mostrar o que o projeto liga e não usa, sugerir o que desligar e aplicar **só o que o usuário aprovar**.
@@ -14,18 +14,18 @@ Objetivo: tudo o que está ligado ocupa espaço no começo de cada conversa. Mos
 
 O usuário decide pelo que entende. Código solto (A-26, B-15, fato 7, R3) não ajuda ninguém a decidir.
 
-1. **Nenhum código sozinho no chat.** Todo código vem com o nome curto entre parênteses: "A-08 (arquivos de senha e chave fora do git)", "fato 7 (dado pessoal sensível)", "T3 (tema segredos)". Vale para itens A-xx, B-xx e I-xx, fatos, temas, achados, IDs da fila, riscos e regras. O nome sai do documento-fonte do framework (`profiles/CONFORMIDADE.md`, `profiles/PERFIS.md`, `core/CLASSIFICACAO-DE-RISCO.md`, `core/PRINCIPIOS.md`, a fila), **nunca de memória**. Se a fonte não tiver nome para o código, descreva em palavras e avise que falta o nome.
-2. **Risco e regra não se confundem:** escreva sempre a palavra antes, "risco R3 (mexe em login, dado sensível ou dinheiro)" e "regra R03 (evidência obrigatória)".
-3. **No resumo, o problema vem primeiro:** cada linha começa pelo que está errado e pelo efeito, e o código com nome vem depois, como referência para achar no relatório. Ex.: "Dá para tentar senhas sem limite no login, B-12 (limite de tentativas no login): parcial."
+1. **Nenhum código sozinho no chat.** Todo código vem com o nome curto entre parênteses: "A-08 (Segredos fora do repositório)", "fato 7 (Dado pessoal sensível)", "T4 (tema segredos)". Vale para itens A-xx, B-xx e I-xx, fatos, temas, achados, IDs da fila, riscos e regras. O nome sai do documento-fonte do framework (`profiles/CONFORMIDADE.md`, `profiles/PERFIS.md`, `core/CLASSIFICACAO-DE-RISCO.md`, `core/PRINCIPIOS.md`, a fila), **nunca de memória**, e é o **título** do código na fonte (ex.: o trecho em negrito da linha da tabela), **nunca um recorte da descrição** nem texto terminado em "…". Se a fonte não tiver título, resuma em até 8 palavras ou avise que falta o nome.
+2. **Risco e regra não se confundem:** escreva sempre a palavra antes, "risco R3 (Auth, Dados Sensíveis, Pagamentos e Regras Críticas)" e "regra R03 (Evidência Obrigatória)".
+3. **No resumo, o problema vem primeiro:** cada linha começa pelo que está errado e pelo efeito, e o código com nome vem depois, como referência para achar no relatório. Ex.: "Dá para tentar senhas sem limite no login, B-12 (Rate limiting em endpoints sensíveis): parcial."
 4. **Toda pergunta de decisão** traz, antes da pergunta, três linhas: **Do que se trata** (em palavras simples), **Por que importa** e **Se não fizer nada** (o que acontece). Depois vem a pergunta, com a recomendação.
-5. **Arquivo gravado** (relatório, registro, linha de fila) mantém os códigos e abre com **"Legenda dos códigos"**: só os códigos usados nele, mas **todos**: inclusive os citados dentro da evidência e os do próprio projeto (regras, etapas, IDs da fila dele, com o nome tirado do documento do projeto), um por linha, com o nome curto da fonte. Código que não existe mais na fonte leva "(item retirado)".
+5. **Arquivo gravado** (relatório, registro, linha de fila) mantém os códigos e abre com **"Legenda dos códigos"**: só os códigos usados nele, mas **todos**: inclusive os citados dentro da evidência ou na nota da própria legenda e os do próprio projeto (regras, etapas, IDs da fila dele, com o nome tirado do documento do projeto), um por linha, com o nome curto da fonte. Uma faixa pode ir numa linha só (`regras R01–R12` — as 12 regras de conduta do framework; `ACH-01 a ACH-09` — achados deste relatório, título no quadro de achados). A nota de fontes diz que elas são **do FRAMEWORK-AGENTES-IA e não estão no projeto**, com a versão de cada documento (`core/` usa a do arquivo `VERSION` do framework). Código que não existe mais na fonte leva "(item retirado)".
 
 ## Limites (valem em todos os passos)
 
 - **Nada muda sem aprovação escrita no chat** ("aprovo", "aprovo 1 e 3"). Clique em janela em inglês, silêncio ou "não sei" não aprovam. Dá para aprovar item a item.
 - **Só a configuração local do projeto aberto** (`.claude/settings.local.json`) e a anotação do passo 6. Nunca a configuração geral do usuário, a conta claude.ai nem outros projetos.
 - **Nunca toque em permissões, ganchos ou travas** (`permissions`, `hooks`), nem em chaves que não sejam as quatro do passo 5.
-- **Nunca sugira desligar:** os comandos do framework (`/iniciar-projeto`, `/triagem`, `/conformidade`, `/adotar`, `/escopo`, `/conectores`), o que é parte da própria ferramenta (pacotes terminados em `@builtin`, habilidades que vêm com ela) e a ligação com o editor (ex.: `ide`, `claude-vscode`).
+- **Nunca sugira desligar:** os comandos do framework (`/iniciar-projeto`, `/triagem`, `/conformidade`, `/adotar`, `/escopo`, `/conectores`, `/tokens`), o que é parte da própria ferramenta (pacotes terminados em `@builtin`, habilidades que vêm com ela) e a ligação com o editor (ex.: `ide`, `claude-vscode`).
 - **Habilidades do próprio usuário ou do projeto** (pastas `skills`) ficam de fora desta revisão: não sugira apagar nem mover.
 - **Segredos:** nunca leia nem imprima `.env`, chaves ou tokens. Não abra `.mcp.json`, `~/.claude.json` nem a configuração geral do usuário: podem guardar chave.
 - **Registros de conversa:** neles, busque **só nomes** de ferramentas e comandos, e conte. Nunca abra um arquivo de registro, nunca mostre nem copie texto de conversa.

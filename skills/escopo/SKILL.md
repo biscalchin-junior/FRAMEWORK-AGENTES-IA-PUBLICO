@@ -1,11 +1,11 @@
 ---
 name: escopo
-description: Fecha o escopo de uma ideia nova ou mudança relevante ANTES de qualquer implementação, por meio de perguntas-chave e provocações disruptivas. Usar quando o usuário trouxer uma ideia, funcionalidade ou mudança de comportamento/schema/dinheiro/privacidade/autenticação, quando um item da fila for começar, ou quando pedir /escopo. Vale para qualquer projeto.
+description: Fecha o escopo com perguntas ANTES de implementar. Usar em ideia nova, mudança de comportamento, schema, dinheiro, privacidade ou autenticação, ao começar item da fila ou quando pedirem /escopo.
 ---
 
 # Escopo antes de codar
 
-> **Versão desta skill:** pacote de comandos 0.9.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.12.0 (v0, não calibrada).
 > **Conforme a ferramenta (F-16):** este comando roda no Claude Code, no Google Antigravity e no OpenAI Codex. Para chamar: `/escopo` no Claude Code e no Antigravity; `$escopo` (ou pela lista `/skills`) no Codex. Onde o texto citar um recurso que a sua ferramenta não tem (modo de planejamento, janela de múltipla escolha, ferramenta com nome próprio), use o equivalente dela; se não houver, cumpra a regra com o que tiver (perguntas no chat, nenhuma edição antes da aprovação). O aviso de autorização em português vale em qualquer ferramenta: as janelas de confirmação de todas elas podem vir em inglês.
 
 Objetivo: o usuário sair daqui com um escopo fechado e problemas antecipados, sem uma linha de código escrita.
@@ -23,11 +23,11 @@ Não implemente nada, não edite código. Só leia o que for preciso para fazer 
 
 O usuário decide pelo que entende. Código solto (A-26, B-15, fato 7, R3) não ajuda ninguém a decidir.
 
-1. **Nenhum código sozinho no chat.** Todo código vem com o nome curto entre parênteses: "A-08 (arquivos de senha e chave fora do git)", "fato 7 (dado pessoal sensível)", "T3 (tema segredos)". Vale para itens A-xx, B-xx e I-xx, fatos, temas, achados, IDs da fila, riscos e regras. O nome sai do documento-fonte do framework (`profiles/CONFORMIDADE.md`, `profiles/PERFIS.md`, `core/CLASSIFICACAO-DE-RISCO.md`, `core/PRINCIPIOS.md`, a fila), **nunca de memória**. Se a fonte não tiver nome para o código, descreva em palavras e avise que falta o nome.
-2. **Risco e regra não se confundem:** escreva sempre a palavra antes, "risco R3 (mexe em login, dado sensível ou dinheiro)" e "regra R03 (evidência obrigatória)".
-3. **No resumo, o problema vem primeiro:** cada linha começa pelo que está errado e pelo efeito, e o código com nome vem depois, como referência para achar no relatório. Ex.: "Dá para tentar senhas sem limite no login, B-12 (limite de tentativas no login): parcial."
+1. **Nenhum código sozinho no chat.** Todo código vem com o nome curto entre parênteses: "A-08 (Segredos fora do repositório)", "fato 7 (Dado pessoal sensível)", "T4 (tema segredos)". Vale para itens A-xx, B-xx e I-xx, fatos, temas, achados, IDs da fila, riscos e regras. O nome sai do documento-fonte do framework (`profiles/CONFORMIDADE.md`, `profiles/PERFIS.md`, `core/CLASSIFICACAO-DE-RISCO.md`, `core/PRINCIPIOS.md`, a fila), **nunca de memória**, e é o **título** do código na fonte (ex.: o trecho em negrito da linha da tabela), **nunca um recorte da descrição** nem texto terminado em "…". Se a fonte não tiver título, resuma em até 8 palavras ou avise que falta o nome.
+2. **Risco e regra não se confundem:** escreva sempre a palavra antes, "risco R3 (Auth, Dados Sensíveis, Pagamentos e Regras Críticas)" e "regra R03 (Evidência Obrigatória)".
+3. **No resumo, o problema vem primeiro:** cada linha começa pelo que está errado e pelo efeito, e o código com nome vem depois, como referência para achar no relatório. Ex.: "Dá para tentar senhas sem limite no login, B-12 (Rate limiting em endpoints sensíveis): parcial."
 4. **Toda pergunta de decisão** traz, antes da pergunta, três linhas: **Do que se trata** (em palavras simples), **Por que importa** e **Se não fizer nada** (o que acontece). Depois vem a pergunta, com a recomendação.
-5. **Arquivo gravado** (relatório, registro, linha de fila) mantém os códigos e abre com **"Legenda dos códigos"**: só os códigos usados nele, mas **todos**: inclusive os citados dentro da evidência e os do próprio projeto (regras, etapas, IDs da fila dele, com o nome tirado do documento do projeto), um por linha, com o nome curto da fonte. Código que não existe mais na fonte leva "(item retirado)".
+5. **Arquivo gravado** (relatório, registro, linha de fila) mantém os códigos e abre com **"Legenda dos códigos"**: só os códigos usados nele, mas **todos**: inclusive os citados dentro da evidência ou na nota da própria legenda e os do próprio projeto (regras, etapas, IDs da fila dele, com o nome tirado do documento do projeto), um por linha, com o nome curto da fonte. Uma faixa pode ir numa linha só (`regras R01–R12` — as 12 regras de conduta do framework; `ACH-01 a ACH-09` — achados deste relatório, título no quadro de achados). A nota de fontes diz que elas são **do FRAMEWORK-AGENTES-IA e não estão no projeto**, com a versão de cada documento (`core/` usa a do arquivo `VERSION` do framework). Código que não existe mais na fonte leva "(item retirado)".
 
 ## Eixos de pergunta (escolha os que mudam a decisão)
 
@@ -80,6 +80,7 @@ Data: <dd/mm/aaaa> · Status: aprovado / rascunho
 - **`Status: aprovado` só com essa aprovação.** Nunca grave `Status: aprovado` nem marque `escopado` por conta própria; sem a aprovação escrita, o doc fica `Status: rascunho`.
 - **Trava automática se respeita.** Se uma trava (permissão negada, gancho, classificador de segurança, janela de confirmação) barrar a gravação do escopo ou do status, **pare e avise o usuário em português**. Não grave o mesmo conteúdo por outro caminho (outra ferramenta ou outro comando). Vale em qualquer agente (Claude Code, Antigravity, Codex): **edite e crie arquivos só pela ferramenta de edição do agente**, nunca por script no terminal (`python`, `sed`, PowerShell, `cat >`), principalmente em `.claude/`, `.agents/` e `.codex/`. Build, testes e geradores do próprio projeto não entram nessa proibição.
 - **Todo projeto tem fila** (padrão: `docs/fila.md`, ou a equivalente que o CLAUDE.md/AGENTS.md do projeto declarar). Ao gravar o escopo, marque o item `escopado` e rode o script da fila, se houver. Se a fila não tiver coluna de situação (painel, §0 de PENDENCIAS), o doc do escopo carrega `Status: aprovado` no cabeçalho, e a linha da fila cita o doc: **só implemento o que tem escopo `aprovado`**. Projeto sem fila: ofereça criá-la a partir do modelo antes de seguir.
+- **Uma pasta só (F-34):** antes de gravar o doc e a fila, rode `git worktree list`; havendo mais de uma pasta de trabalho, pergunte em qual gravar (padrão: a pasta em que a conversa abriu), nunca grave na pasta do ramo `main` e não repita nas outras; siga o fluxo de ramos do projeto.
 - Escopo aprovado não é eterno: se a implementação descobrir algo que o invalida, pare e volte ao usuário.
 - Ideia nova puxada no meio de outro trabalho vai para o fim da fila (regra do projeto); só se escopa agora se o usuário pedir.
 - Não escope bug óbvio, ajuste de texto ou estilo: avise que dispensa e siga.

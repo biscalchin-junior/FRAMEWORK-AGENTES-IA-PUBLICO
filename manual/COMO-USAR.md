@@ -56,6 +56,10 @@ Digite `/escopo` e descreva a ideia. Não comece por código. Se for um erro ób
 
 Digite `/conectores`, a qualquer momento. Ele mostra o que está ligado, quanto cada item foi usado e o que dá para desligar. Nada muda sem você escrever que aprova, e dá para religar depois. No Antigravity e no Codex ele só lista e sugere.
 
+### Caso E: o projeto gasta token demais e você não sabe por quê
+
+Digite `/tokens` (no Codex, `$tokens`), a qualquer momento. Ele aponta o que carrega no começo, o que as instruções mandam ler e o que entra sozinho no meio da conversa, com o que fazer e o que se perde. Não altera nada. Testado só no Claude Code: no Codex e no Antigravity ainda não.
+
 ## Mapa completo do processo (da esquerda para a direita)
 
 > No OpenAI Codex, troque `/` por `$` (ex.: `$iniciar-projeto`, `$triagem`, `$escopo`). A qualquer momento fora da fila, você também pode chamar `/escopo` direto para uma ideia nova.
@@ -167,4 +171,4 @@ flowchart LR
 
 ---
 
-*Conferido em 02/12/2026 com o pacote de comandos 0.6.0, tabela de perfis 0.9.0 e checklist de conformidade 0.7.0; em 04/12/2026 recebeu só a regra da última linha (pacote 0.8.0) e em 05/12/2026 o Caso D, do `/conectores` (pacote 0.9.0). Se os comandos mudarem, este guia fica desatualizado até ser revisado.*
+*Conferido em 02/12/2026 com o pacote de comandos 0.6.0, tabela de perfis 0.9.0 e checklist de conformidade 0.7.0; em 04/12/2026 recebeu só a regra da última linha (pacote 0.8.0) e em 05/12/2026 o Caso D, do `/conectores` (pacote 0.9.0), e o Caso E, do `/tokens` (pacote 0.10.0, testado em dois projetos no Claude Code); no mesmo dia o Caso E passou a citar o Codex e o Antigravity (pacote 0.11.0, não testado nas duas). Se os comandos mudarem, este guia fica desatualizado até ser revisado.*

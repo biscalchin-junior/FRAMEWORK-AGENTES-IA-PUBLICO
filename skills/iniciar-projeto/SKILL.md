@@ -1,13 +1,13 @@
 ---
 name: iniciar-projeto
-description: Aplica ao projeto atual o padrão de orientações do framework, para Claude Code, Google Antigravity e/ou OpenAI Codex. Pergunta quais ferramentas o projeto usa e cria AGENTS.md, docs/ (fila, PENDENCIAS, ja-implementado, historico-de-mudancas, licoes-aprendidas), as skills retomar-sessao e fechar-sessao, o bloqueio de arquivos de senha de cada ferramenta (.claude/, .agents/, .codex/) e o trecho do .gitignore. Usar ao começar um projeto novo, quando a pasta não tem CLAUDE.md/AGENTS.md, ou quando o usuário pedir "aplicar as orientações", "padrão de projeto" ou /iniciar-projeto.
+description: Cria no projeto as orientações padrão do framework (AGENTS.md, fila, docs e bloqueio de arquivos de senha). Usar em projeto sem CLAUDE.md nem AGENTS.md, ou quando pedirem /iniciar-projeto ou o padrão de projeto.
 ---
 
 # Iniciar projeto com o padrão do framework
 
 > **Pasta do framework (preenchida na instalação):** `{{PASTA_DO_FRAMEWORK}}`
 > Se a linha acima ainda mostrar chaves duplas em vez de um caminho, a instalação não foi feita: **pare** e peça ao usuário para rodar o instalador do framework (`instalar.ps1` no Windows ou `instalar.sh` no Mac/Linux, ver `INSTALAR.md`). Todos os arquivos do framework citados abaixo ficam dentro dessa pasta.
-> **Versão desta skill:** pacote de comandos 0.9.0 (v0, não calibrada).
+> **Versão desta skill:** pacote de comandos 0.12.0 (v0, não calibrada).
 > **Conforme a ferramenta (F-16):** este comando roda no Claude Code, no Google Antigravity e no OpenAI Codex. Para chamar: `/iniciar-projeto` no Claude Code e no Antigravity; `$iniciar-projeto` (ou pela lista `/skills`) no Codex. Onde o texto citar um recurso que a sua ferramenta não tem (modo de planejamento, janela de múltipla escolha, ferramenta com nome próprio), use o equivalente dela; se não houver, cumpra a regra com o que tiver (perguntas no chat, nenhuma edição antes da aprovação). O aviso de autorização em português vale em qualquer ferramenta: as janelas de confirmação de todas elas podem vir em inglês.
 
 Modelo em `{{PASTA_DO_FRAMEWORK}}/templates/projeto-novo/` (dentro da pasta do framework).
@@ -16,11 +16,11 @@ Modelo em `{{PASTA_DO_FRAMEWORK}}/templates/projeto-novo/` (dentro da pasta do f
 
 O usuário decide pelo que entende. Código solto (A-26, B-15, fato 7, R3) não ajuda ninguém a decidir.
 
-1. **Nenhum código sozinho no chat.** Todo código vem com o nome curto entre parênteses: "A-08 (arquivos de senha e chave fora do git)", "fato 7 (dado pessoal sensível)", "T3 (tema segredos)". Vale para itens A-xx, B-xx e I-xx, fatos, temas, achados, IDs da fila, riscos e regras. O nome sai do documento-fonte do framework (`profiles/CONFORMIDADE.md`, `profiles/PERFIS.md`, `core/CLASSIFICACAO-DE-RISCO.md`, `core/PRINCIPIOS.md`, a fila), **nunca de memória**. Se a fonte não tiver nome para o código, descreva em palavras e avise que falta o nome.
-2. **Risco e regra não se confundem:** escreva sempre a palavra antes, "risco R3 (mexe em login, dado sensível ou dinheiro)" e "regra R03 (evidência obrigatória)".
-3. **No resumo, o problema vem primeiro:** cada linha começa pelo que está errado e pelo efeito, e o código com nome vem depois, como referência para achar no relatório. Ex.: "Dá para tentar senhas sem limite no login, B-12 (limite de tentativas no login): parcial."
+1. **Nenhum código sozinho no chat.** Todo código vem com o nome curto entre parênteses: "A-08 (Segredos fora do repositório)", "fato 7 (Dado pessoal sensível)", "T4 (tema segredos)". Vale para itens A-xx, B-xx e I-xx, fatos, temas, achados, IDs da fila, riscos e regras. O nome sai do documento-fonte do framework (`profiles/CONFORMIDADE.md`, `profiles/PERFIS.md`, `core/CLASSIFICACAO-DE-RISCO.md`, `core/PRINCIPIOS.md`, a fila), **nunca de memória**, e é o **título** do código na fonte (ex.: o trecho em negrito da linha da tabela), **nunca um recorte da descrição** nem texto terminado em "…". Se a fonte não tiver título, resuma em até 8 palavras ou avise que falta o nome.
+2. **Risco e regra não se confundem:** escreva sempre a palavra antes, "risco R3 (Auth, Dados Sensíveis, Pagamentos e Regras Críticas)" e "regra R03 (Evidência Obrigatória)".
+3. **No resumo, o problema vem primeiro:** cada linha começa pelo que está errado e pelo efeito, e o código com nome vem depois, como referência para achar no relatório. Ex.: "Dá para tentar senhas sem limite no login, B-12 (Rate limiting em endpoints sensíveis): parcial."
 4. **Toda pergunta de decisão** traz, antes da pergunta, três linhas: **Do que se trata** (em palavras simples), **Por que importa** e **Se não fizer nada** (o que acontece). Depois vem a pergunta, com a recomendação.
-5. **Arquivo gravado** (relatório, registro, linha de fila) mantém os códigos e abre com **"Legenda dos códigos"**: só os códigos usados nele, mas **todos**: inclusive os citados dentro da evidência e os do próprio projeto (regras, etapas, IDs da fila dele, com o nome tirado do documento do projeto), um por linha, com o nome curto da fonte. Código que não existe mais na fonte leva "(item retirado)".
+5. **Arquivo gravado** (relatório, registro, linha de fila) mantém os códigos e abre com **"Legenda dos códigos"**: só os códigos usados nele, mas **todos**: inclusive os citados dentro da evidência ou na nota da própria legenda e os do próprio projeto (regras, etapas, IDs da fila dele, com o nome tirado do documento do projeto), um por linha, com o nome curto da fonte. Uma faixa pode ir numa linha só (`regras R01–R12` — as 12 regras de conduta do framework; `ACH-01 a ACH-09` — achados deste relatório, título no quadro de achados). A nota de fontes diz que elas são **do FRAMEWORK-AGENTES-IA e não estão no projeto**, com a versão de cada documento (`core/` usa a do arquivo `VERSION` do framework). Código que não existe mais na fonte leva "(item retirado)".
 
 ## Passos
 
@@ -34,7 +34,9 @@ O usuário decide pelo que entende. Código solto (A-26, B-15, fato 7, R3) não 
 2. **Olhe a pasta antes.** Liste o que existe. **Nunca sobrescreva** arquivo existente: se já houver
    `CLAUDE.md`, `AGENTS.md`, `docs/...`, `.claude/settings.json`, `.agents/hooks.json` ou `.codex/hooks.json`,
    faça a fusão (acrescente as seções e as regras que faltam e preserve o conteúdo do projeto). Em caso de
-   conflito real, pergunte.
+   conflito real, pergunte. **Uma pasta só (F-34):** rode `git worktree list`; havendo mais de uma pasta de
+   trabalho, pergunte em qual gravar (padrão: a pasta em que a conversa abriu), nunca grave na pasta do ramo
+   `main` e não repita nas outras.
 3. **Copie do modelo o que é de todas as ferramentas**, mantendo a estrutura: `AGENTS.md` e `docs/*.md` (inclui
    `docs/fila.md`, a fila padrão de todo projeto). Crie `.local/sessoes-ativas.md` com o modelo da skill
    `retomar-sessao`.

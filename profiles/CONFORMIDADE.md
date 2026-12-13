@@ -1,11 +1,11 @@
 # Checklist de Conformidade por Perfil de Adoção
 
-**Versão:** 0.7.2 (v0, não calibrada)\
+**Versão:** 0.8.0 (v0, não calibrada)\
 **Área:** Perfis (`profiles/`)\
 **Status:** `APROVADO` — a **lista de itens (Seções 4 a 6) foi aprovada pelo Proprietário em 14/11/2026**, os **ajustes do piloto (v0.3.0) em 19/11/2026** e o **agrupamento para o F-06 (Seção 7.1, v0.4.0, com o ajuste da regra 4 na v0.5.0) em 23/11/2026** e o **status "pendente de objeto" (v0.7.0) em 30/11/2026** ([`core/GESTAO-DE-DECISOES.md`](../core/GESTAO-DE-DECISOES.md)). Marca **v0, não calibrada** até 3 usos reais (Seção 9).\
 **Classificação de Risco:** R1 (documental; orienta uma auditoria somente leitura, não executa nada)\
 **Origem:** item F-03 da fila, etapa 1\
-**Relaciona-se com:** [`PERFIS.md`](./PERFIS.md) v0.9.0 (o que cada perfil adota), [`MODELO-DE-AUDITORIA.md`](../MODELO-DE-AUDITORIA.md) (severidades e formato do relatório)
+**Relaciona-se com:** [`PERFIS.md`](./PERFIS.md) v0.10.0 (o que cada perfil adota), [`MODELO-DE-AUDITORIA.md`](../MODELO-DE-AUDITORIA.md) (severidades e formato do relatório)
 
 > [!IMPORTANT]
 > **A conformidade mede e relata; não corrige.** Quem executa este checklist é um auditor somente leitura (Cláusula Pétrea 3 de [`AGENTS.md`](../AGENTS.md)): não edita o projeto, só grava o próprio relatório, com aceite do usuário. Transformar as lacunas em itens da fila do projeto é o item F-06 (skill `/adotar`, Seção 7.1); corrigir fica com o projeto. **Não há nota nem score:** o resultado é o status de cada item, com evidência.
@@ -210,19 +210,29 @@ Segue o formato de [`MODELO-DE-AUDITORIA.md`](../MODELO-DE-AUDITORIA.md) §4 (es
 
 Nome repetido recebe sufixo `-2`, `-3`. O número da revisão é a quantidade de arquivos existentes + 1, e, havendo revisão anterior, o registro diz o que mudou.
 
-**Legenda dos códigos (F-13):** o relatório mantém os códigos (A-xx, B-xx, I-xx, temas T1 a T9, achados, riscos e regras), mas abre com a legenda só dos códigos que usa, com o nome curto tirado da fonte (Seções 4 a 7.1 deste documento, `core/CLASSIFICACAO-DE-RISCO.md`, `core/PRINCIPIOS.md`). Código que não existe mais na fonte leva "(item retirado)". No chat, a skill nunca cita código sem o nome.
+**Acréscimo declarado (F-34, única exceção ao "nada é sobrescrito"):** num relatório já gravado só se pode **acrescentar um bloco no topo**, com data e motivo escritos nele, e só com autorização do Proprietário para aquele lote de arquivos. O corpo (status, evidências, achados, decisão) nunca muda. Correção de conteúdo é sempre uma revisão nova.
+
+**Uma pasta só (F-34):** a skill grava numa única pasta do projeto avaliado. Se `git worktree list` mostrar mais de uma pasta de trabalho, ela pergunta em qual gravar (padrão: a pasta em que a conversa abriu), nunca grava na pasta do ramo `main` e não repete a gravação nas outras; o fluxo de ramos do projeto (o `AGENTS.md`/`CLAUDE.md` dele) prevalece.
+
+**Legenda dos códigos (F-13; regras do F-34):** o relatório mantém os códigos (A-xx, B-xx, I-xx, temas T1 a T9, achados, riscos e regras), mas abre com a legenda de **todos** os que usa, inclusive os citados na evidência, nos nomes de item (ex.: "R01–R12" no A-02) e na nota da própria legenda. Código que não existe mais na fonte leva "(item retirado)".
+- **Nome curto** é o título do código na fonte (Seções 4 a 7.1 deste documento, `core/CLASSIFICACAO-DE-RISCO.md`, `core/PRINCIPIOS.md`; no projeto, o documento dele), **nunca recorte da descrição** nem texto terminado em "…"; sem título na fonte, resumo de até 8 palavras ou o aviso de que falta o nome.
+- **Faixa** pode ir numa linha só: `regras R01–R12` — as 12 regras de conduta do framework; `ACH-01 a ACH-09` — achados deste relatório (título no quadro de achados).
+- **Nota de fontes:** diz que as fontes são do FRAMEWORK-AGENTES-IA e não estão no projeto avaliado, com a versão de cada uma (`core/` não tem versão própria: vale a do arquivo `VERSION` do framework).
+- **Checagem (trava):** antes de gravar, a skill passa o relatório por `scripts/checar_legenda.py` e só grava com "OK"; sem Python, confere à mão e escreve na nota que a checagem automática não rodou.
+- No chat, a skill nunca cita código sem o nome.
 
 ```markdown
 # Conformidade com o perfil — revisão N
-Versões: CONFORMIDADE v0.7.2 (não calibrada) · PERFIS v0.9.0 · CHECKLIST-SEGURANCA v2.0.0 · CHECKLIST-ENGENHARIA v2.0.0
+Versões: CONFORMIDADE v0.8.0 (não calibrada) · PERFIS v0.10.0 · CHECKLIST-SEGURANCA v2.0.0 · CHECKLIST-ENGENHARIA v2.0.0
 Data: AAAA-MM-DD HH:MM · Projeto: <nome> · Perfil auditado: enxuto | padrão | completo (da triagem de AAAA-MM-DD, revisão N)
 Modo: linha de base | conformidade · Auditor: <modelo>, sessão independente da implementação
 Mudou desde a revisão anterior: (itens que mudaram de status; "primeira revisão" se não houver)
 
 ## Legenda dos códigos
-(só os códigos que aparecem neste relatório, um por linha, com o nome curto tirado da fonte;
-ex.: `A-08` — arquivos de senha e chave fora do git; `B-12` — limite de tentativas no login; `T3` — tema segredos;
-`risco R3` — mexe em login, dado sensível ou dinheiro; `regra R03` — evidência obrigatória)
+Fontes do FRAMEWORK-AGENTES-IA (não estão neste projeto): CONFORMIDADE vX.Y.Z, PERFIS vX.Y.Z; `core/` na versão <VERSION> do framework.
+(depois, só os códigos que aparecem neste relatório, um por linha ou em faixa, com o nome curto tirado da fonte;
+ex.: `A-08` — Segredos fora do repositório; `B-12` — Rate limiting em endpoints sensíveis; `T3` — tema fila e continuidade;
+`risco R3` — Auth, Dados Sensíveis, Pagamentos e Regras Críticas; `regras R01–R12` — as 12 regras de conduta do framework)
 
 ## 1. Escopo e limitações
 Orçamento da Parte B: usado X de Y. Itens "não verificado por limite": (lista). Itens que dependem de ambiente remoto: (lista).
@@ -296,3 +306,4 @@ A lista das Seções 4 a 6 foi aprovada, com a decisão 2 resolvida pela alterna
 | 0.7.1 | 2026-12-03 | F-23 (decisão 14, Seção 10.3): A-12 aceita a nota no topo de `docs/PENDENCIAS.md`; A-13 não conta o commit inicial do projeto. Esclarecimento de evidência; itens, status, orçamentos e agrupamento inalterados; relatórios anteriores continuam válidos para a `/adotar`. |
 | 0.7.2 | 2026-12-04 | F-24 (pedido do Proprietário): A-12 passa a pedir o 5º campo da Nota de Andamento (modelo recomendado); registro anterior a 04/12/2026 vale com os 4 primeiros. Itens, status, orçamentos e agrupamento inalterados; relatórios anteriores continuam válidos para a `/adotar`. |
 | 0.6.0 | 2026-11-28 | F-13 (escopo `docs/escopo-codigos-explicados.md`, aprovado pelo Proprietário): o relatório abre com "Legenda dos códigos" (Seção 8). Itens, status, orçamentos e agrupamento inalterados; relatórios da v0.3.0 em diante continuam válidos para a `/adotar`. |
+| 0.8.0 | 2026-12-11 | F-34 (escopo `docs/escopo-f34-legendas-retroativas.md`, aprovado pelo Proprietário): Seção 8 ganha o acréscimo declarado (única exceção ao "nada é sobrescrito"), a gravação numa pasta só, o nome curto como título da fonte (nunca recorte com "…"), a linha de faixa, a nota de fontes do framework com versão e a checagem `scripts/checar_legenda.py` antes de gravar. Itens, status, orçamentos e agrupamento inalterados; relatórios anteriores continuam válidos para a `/adotar`. |

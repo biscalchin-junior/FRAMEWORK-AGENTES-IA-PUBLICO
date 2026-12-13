@@ -28,6 +28,9 @@ description: Encerrar uma sessão de trabalho deixando tudo pronto para outra se
    - **Modelo recomendado:** faixa sugerida para a próxima tarefa (`leve` / `intermediário` / `mais capaz`) e motivo curto.
 5. **Lições:** descobriu um erro (seu ou do código) que vale não repetir? Registre uma entrada em
    `docs/licoes-aprendidas.md` (o que aconteceu, causa, como evitar).
+   **Memória do agente** (se a ferramenta tiver): não grave nota de trabalho já encerrado nem repita o que já está
+   nas regras ou nos documentos; o que ainda valer vai para os documentos do projeto. Não apague nota por causa
+   desta regra.
 6. **Apague a sua linha** de `.local/sessoes-ativas.md`. Deixou algo reservado de propósito? Diga ao usuário.
 7. **Estado do git:** rode `git status --short` e diga o que ficou sem commit e de quem é. Apresente a mensagem
    pronta (**um item por commit**, ID da fila no título, os 5 campos da nota no corpo) e peça o commit. **Não

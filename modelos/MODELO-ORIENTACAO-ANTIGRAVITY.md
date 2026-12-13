@@ -1,8 +1,8 @@
 # INSTRUÇÕES OPERACIONAIS DO PROJETO — [NOME DO PROJETO] (ANTIGRAVITY)
 
 > **Status:** Norma Operacional Específica para Google Antigravity  
-> **Ambiente:** Antigravity IDE & Antigravity 2.0  
-> **Fonte Central de Regras:** Todas as regras inegociáveis de engenharia, governança, precedência normativa, R01 a R12, níveis de autonomia e padrões de Git estão centralizadas em `AGENTS.md` (na raiz do projeto consumidor), que também é lido automaticamente pelo Antigravity neste workspace. Este documento complementa com as capacidades exclusivas do Antigravity.
+> **Ambiente:** Antigravity (App, CLI e IDE)  
+> **Fonte Central de Regras:** Todas as regras inegociáveis de engenharia, governança, precedência normativa, R01 a R12, níveis de autonomia e padrões de Git estão centralizadas em `AGENTS.md` (na raiz do projeto consumidor), que também é lido automaticamente pelo Antigravity neste workspace. Este documento complementa com as capacidades exclusivas do Antigravity. Detalhes e fontes oficiais: `agentes/ANTIGRAVITY.md` do framework.
 
 ---
 
@@ -17,19 +17,19 @@ Ao iniciar qualquer interação no projeto, o Antigravity deve executar este che
 
 ## 2. CAPACIDADES NATIVAS DO ANTIGRAVITY
 
-### 2.1. Terminal Sandboxed vs. Bypass Pontual
-- Executar todas as verificações (`typecheck`, `lint`, `test`) em modo padrão sandboxed (`BypassSandbox: false`).
-- Utilizar `BypassSandbox: true` única e exclusivamente para operações que exigem explicitamente rede externa (como `git push origin desenvolvimento`) ou comandos de instalação no Windows.
+### 2.1. Terminal em Sandbox vs. Saída Pontual
+- Executar todas as verificações (`typecheck`, `lint`, `test`) dentro da sandbox (`BypassSandbox: false`).
+- Usar `BypassSandbox: true` única e exclusivamente para operações que exigem rede externa (como `git push`) ou instalação de pacotes, e só com aprovação do usuário.
+- Manter o preset de permissão em `Default`. `Auto` e `Turbo` só com autorização expressa do Proprietário.
 
-### 2.2. Subagentes (`invoke_subagent`)
-- **Subagente `research`:** Para varreduras exploratórias e buscas de referências sem poluir o contexto da sessão principal.
-- **Subagente `self`:** Para execução de baterias de testes ou validações isoladas.
-- **Modelos:** Alocar `Model: "pro"` para análises arquiteturais ou segurança, e `Model: "flash"` para buscas mecânicas.
+### 2.2. Modelo e Subagentes
+- **O modelo é escolhido pelo usuário.** O agente **não troca de modelo sozinho**: ao fim de cada etapa, recomenda o modelo e o nível de raciocínio da próxima (mais forte para `R3`/`R4`, intermediário no dia a dia, leve em tarefa mecânica) e espera o usuário trocar.
+- **Não usar subagentes (`invoke_subagent`) para economizar tokens.** Cada um abre conversa própria e gasta mais. Só usar se o usuário pedir de forma expressa, avisando que o gasto sobe.
 
 ### 2.3. Skills de Workspace e Progressive Disclosure
-- Automações residem em `.agents/skills/<nome>/SKILL.md`.
-- Apenas o `name` e a `description` do frontmatter YAML são carregados inicialmente. O corpo só é injetado quando a skill é ativada.
-- A skill `auditoria-integral` é estritamente somente leitura e nunca autoriza alterar arquivos ou realizar deploy.
+- Automações residem em `.agents/skills/<nome>/SKILL.md`, direto dentro de `skills/` (subpastas aninhadas são ignoradas).
+- Apenas o `name` e a `description` do frontmatter YAML são carregados inicialmente. O corpo só é lido quando a skill é ativada.
+- A skill `auditoria-integral` (quando instalada) é estritamente somente leitura e nunca autoriza alterar arquivos ou realizar deploy.
 
 ---
 
@@ -44,5 +44,5 @@ Ao concluir a tarefa:
 ## 4. PROCEDIMENTO DE VERIFICAÇÃO DE CARREGAMENTO
 
 Para verificar se o Antigravity descobriu e carregou as regras deste repositório:
-1. Verifique os logs de sessão ou o painel de Customizations da IDE para checar se `AGENTS.md` e as skills em `.agents/skills/` estão montadas.
-2. Pergunte ao agente: *"Quais regras inegociáveis e skills estão ativas neste workspace?"*. O agente deve listar as regras R01 a R12 e a skill de auditoria.
+1. No App/IDE, abra Customizations no painel do agente; na CLI, use `/hooks` e `/context`. Confira se `AGENTS.md` e as skills em `.agents/skills/` aparecem.
+2. Pergunte ao agente: *"Quais regras inegociáveis e skills estão ativas neste workspace?"*. O agente deve listar as regras R01 a R12 e as skills instaladas.

@@ -27,11 +27,14 @@ No fim de cada comando, a **última linha** diz a próxima tarefa e qual modelo 
 
 ### Os códigos (A-08, B-12, fato 7, R3...)
 
-Os comandos usam códigos curtos para achar cada item nos documentos. **Na conversa, nenhum código aparece sozinho:** ele vem sempre com o nome entre parênteses, por exemplo "A-08 (arquivos de senha e chave fora do git)" ou "fato 7 (dado pessoal sensível)".
+Os comandos usam códigos curtos para achar cada item nos documentos. **Na conversa, nenhum código aparece sozinho:** ele vem sempre com o nome entre parênteses, por exemplo "A-08 (Segredos fora do repositório)" ou "fato 7 (Dado pessoal sensível)".
 
 - **Risco e regra são coisas diferentes.** "Risco R3" é o tamanho do perigo de uma mudança (R0 é só ler, R4 é mexer em produção ou apagar dados). "Regra R03" é uma das 12 regras de trabalho (a R03 é "evidência obrigatória"). O comando sempre escreve a palavra "risco" ou "regra" antes.
 - **Quando pedir uma decisão sua**, o comando escreve antes três linhas: **do que se trata**, **por que importa** e **o que acontece se não fizer nada**. Se faltar alguma, peça.
-- **Nos relatórios gravados** os códigos continuam (servem para comparar uma rodada com a outra), mas o arquivo abre com uma **"Legenda dos códigos"**, só com os códigos usados nele.
+- **Nos relatórios gravados** os códigos continuam (servem para comparar uma rodada com a outra), mas o arquivo abre com uma **"Legenda dos códigos"** com **todos** os códigos usados nele, inclusive os que aparecem só na evidência. Uma faixa pode vir numa linha só ("regras R01–R12"). O nome é o título do código no documento de origem, nunca um pedaço de frase cortado com "…". A primeira linha da legenda diz que as fontes são do framework (não estão no seu projeto) e em que versão.
+- **Antes de gravar**, a `/triagem` e a `/conformidade` passam a legenda por uma checagem automática (`scripts/checar_legenda.py`, precisa de Python). Se faltar código ou houver nome cortado, o comando corrige antes de gravar. Sem Python, ele confere sozinho e avisa no relatório que a checagem não rodou. Você também pode rodar à mão: `py -I <pasta do framework>/scripts/checar_legenda.py docs/triagem-framework.md` (no Mac/Linux, `python3`).
+- **Projeto com várias pastas de trabalho** (uma por ramo, como `main` e `dev`): os comandos gravam numa pasta só, perguntam qual antes e nunca gravam na pasta do ramo `main`.
+- **Relatório antigo não muda.** Só se pode acrescentar um bloco no topo, com data e motivo, e só com a sua autorização; correção de conteúdo é uma rodada nova.
 - Se aparecer um código sem explicação, pergunte "o que é X?": é falha do comando, avise quem cuida do framework.
 
 ---
@@ -217,6 +220,51 @@ Os comandos usam códigos curtos para achar cada item nos documentos. **Na conve
 
 ---
 
+## 7. `/tokens`
+
+**Para que serve:** achar o que faz gastar token sem necessidade. Token é a unidade que a ferramenta usa para medir quanto texto entra na conversa; quanto mais entra, mais da sua cota é gasta.
+
+**Quando usar:** a qualquer momento, em especial quando um projeto parece gastar demais. Roda no Claude Code, no Codex e no Antigravity.
+
+**Como chamar:** `/tokens cortar` (para depois cortar instruções) ou `/tokens peso` (só ver quanto pesa). Com apenas `/tokens`, ele pergunta. No Codex, troque `/` por `$`.
+
+**O que ele faz:**
+- No Claude Code, mede o começo da conversa com o relatório da própria ferramenta, que não gasta IA. Se o projeto tiver automação de início, avisa antes, porque medir a executa.
+- No Codex e no Antigravity **não mede sozinho**: estima pelo tamanho dos arquivos (e escreve "estimativa") e pede que você cole ou fotografe o número da própria ferramenta, quando houver.
+- Avisa primeiro quando uma instrução **não chega ao agente**: porque passou do limite da ferramenta, ou porque o cabeçalho de uma habilidade está escrito errado. Ele aponta o conserto, mas não conserta.
+- Procura três tipos de gasto: o que carrega em toda conversa; o que as instruções mandam ler; o que entra sozinho no meio (por exemplo, instruções guardadas em subpastas).
+- Para cada achado, diz quando pesa, quanto (medido ou estimado), como reduzir e **o que se perde**. Sem prova, escreve "a conferir".
+- Depois, se valer a pena, oferece a leitura completa das notas de memória, dizendo antes quanto ela custa.
+- Em cada parada, diz a etapa seguinte, qual modelo usar e como trocar naquela ferramenta (é você quem troca), se é na mesma conversa ou em uma nova, e dá o **texto pronto** para você enviar. **Mais capaz** (no Claude Code, Opus) para decidir o que cortar das instruções; **intermediário** (no Claude Code, Sonnet) para só ver quanto pesa e para aplicar o que já foi decidido (mais capaz se mexer em login, dado pessoal, dinheiro, produção ou segurança).
+- Para economizar, só pede troca de modelo no começo ou em conversa nova.
+
+**O que ele nunca faz:**
+- Não altera, apaga nem desliga nada.
+- Não sugere cortar regras de segurança, pedidos de aprovação, travas nem os comandos do framework.
+- Não abre arquivos de senha nem mostra senhas.
+
+**Ele escreve arquivos?** **Só o relatório, e com o seu aceite** (`docs/consumo-de-tokens.md`), com números e nomes de arquivos, sem trechos do conteúdo.
+
+**O que você precisa responder:** se quer cortar instruções ou só ver quanto pesa (quando você não disser ao chamar), trocar o modelo quando ele pedir, se pode medir (quando houver automação de início), se quer gravar o relatório e se quer a leitura completa. No Codex e no Antigravity ele também pede o número de consumo da ferramenta (colado ou em foto).
+
+**Resultado esperado:** uma lista do que mais pesa, com o que fazer em cada caso. Quando você pede só para ver o peso, ele não entrega texto para cortar instruções: para isso, rode `/tokens cortar`. Para desligar conectores, use o `/conectores`.
+
+**Atenção:** é um comando novo. A própria análise gasta (no teste no Claude Code, cerca de 50 mil tokens), e no modelo mais capaz cada token custa mais. Rode em conversa nova, quando for agir sobre o resultado, e não a toda hora.
+
+**O que foi testado e o que não foi:** a versão atual, com os últimos ajustes, **ainda não foi testada**. A tabela fala das versões testadas antes deles.
+
+| Ferramenta | Situação |
+|---|---|
+| Claude Code | Testado em dois projetos e retestado em um deles depois que a parte do Claude Code foi separada em arquivo próprio. |
+| Codex no VS Code | Testado em dois projetos, com modelo leve. Roda e os tamanhos dos arquivos batem, mas **houve achado falso**: confira cada achado antes de aplicar. As últimas correções não foram retestadas. A troca de modelo fica abaixo da caixa de texto; conversa nova e consumo estão "a conferir". |
+| Codex no terminal e no programa | **Não testado.** Vem da documentação oficial. |
+| Antigravity no programa e dentro do VS Code | Testado uma vez em cada. Roda e os tamanhos batem com os das outras ferramentas; **confira cada sugestão antes de aplicar**. Dentro do VS Code, troca de modelo, conversa nova e consumo estão "a conferir". |
+| Antigravity no terminal | **Não testado.** Vem da documentação oficial. |
+
+No Codex e no Antigravity, quando uma tela mostrar algo diferente do que o comando diz, vale a tela.
+
+---
+
 ## Resumo em uma tabela
 
 | Comando | Em uma frase | Escreve arquivos? |
@@ -227,9 +275,10 @@ Os comandos usam códigos curtos para achar cada item nos documentos. **Na conve
 | `/adotar` | Transforma as lacunas em tarefas na fila. | Só a fila, com aceite |
 | `/escopo` | Fecha o que será feito antes de começar. | Só o escopo, depois da sua aprovação |
 | `/conectores` | Desliga o que o projeto liga e não usa (e religa). | Só a configuração local, depois da sua aprovação |
+| `/tokens` | Aponta onde se gasta token sem necessidade. | Só o relatório, com aceite |
 
-Para ver os **fluxogramas completos** ligando os comandos do caminho principal do início ao fim (incluindo atalhos e desvios), abra o [COMO-USAR.md](./COMO-USAR.md#mapa-completo-do-processo-da-esquerda-para-a-direita). O `/conectores` fica fora do fluxo: vale a qualquer momento.
+Para ver os **fluxogramas completos** ligando os comandos do caminho principal do início ao fim (incluindo atalhos e desvios), abra o [COMO-USAR.md](./COMO-USAR.md#mapa-completo-do-processo-da-esquerda-para-a-direita). O `/conectores` e o `/tokens` ficam fora do fluxo: valem a qualquer momento.
 
 ---
 
-*Conferido em 02/12/2026 com o pacote de comandos 0.6.0 (os 5 comandos, v0, não calibrada), tabela de perfis 0.9.0 e checklist de conformidade 0.7.0; em 04/12/2026 recebeu só a explicação da última linha (pacote 0.8.0) e em 05/12/2026 a ficha do `/conectores` (pacote 0.9.0; testado em um outro projeto, no Claude Code, desligando e religando; não testado no Antigravity nem no Codex). Se algum comando mudar, esta página fica desatualizada até ser revisada.*
+*Conferido em 02/12/2026 com o pacote de comandos 0.6.0 (os 5 comandos, v0, não calibrada), tabela de perfis 0.9.0 e checklist de conformidade 0.7.0; em 04/12/2026 recebeu só a explicação da última linha (pacote 0.8.0) e em 05/12/2026 a ficha do `/conectores` (pacote 0.9.0; testado em um outro projeto, no Claude Code, desligando e religando; não testado no Antigravity nem no Codex) e a ficha do `/tokens` (pacote 0.10.0; testado em dois projetos no Claude Code, antes dos últimos ajustes; no pacote 0.11.0 passou a rodar no Codex e no Antigravity, sem teste). Em 11/12/2026 recebeu as regras da legenda, da checagem automática e da pasta única (pacote 0.12.0, tabela de perfis 0.10.0, checklist de conformidade 0.8.0; a checagem foi testada, os comandos com a trava ainda não). Se algum comando mudar, esta página fica desatualizada até ser revisada.*

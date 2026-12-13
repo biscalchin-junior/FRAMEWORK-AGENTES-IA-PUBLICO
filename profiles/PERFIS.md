@@ -1,6 +1,6 @@
 # Perfis de Adoção do Framework e Tabela de Fatos da Triagem
 
-**Versão:** 0.9.0 (v0, não calibrada)\
+**Versão:** 0.10.0 (v0, não calibrada)\
 **Área:** Perfis (`profiles/`)\
 **Status:** `APROVADO` pelo Proprietário em 2026-11-14 (lista de fatos e decisões da Seção 8), com a marca **v0, não calibrada** até 3 usos reais ([`core/GESTAO-DE-DECISOES.md`](../core/GESTAO-DE-DECISOES.md))\
 **Classificação de Risco:** R1 (documental; orienta decisão humana, não executa nada)\
@@ -96,16 +96,26 @@ Cada fato é **observável** (existe? há?), nunca opinião ("é crítico?", "é
 
 Nome repetido recebe sufixo `-2`, `-3`. O número da revisão é a quantidade de arquivos já existentes + 1, e, havendo revisão anterior, o registro diz o que mudou.
 
-**Legenda dos códigos (F-13):** o registro mantém os códigos (fatos, perfis, riscos), mas abre com a legenda só dos códigos que usa, com o nome curto tirado da fonte (Seção 3 deste documento, `core/CLASSIFICACAO-DE-RISCO.md`, `core/PRINCIPIOS.md`). No chat, a skill nunca cita código sem o nome.
+**Acréscimo declarado (F-34, única exceção ao "nada é sobrescrito"):** num registro já gravado só se pode **acrescentar um bloco no topo**, com data e motivo escritos nele, e só com autorização do Proprietário para aquele lote de arquivos. O corpo (fatos, evidências, perfil, decisão) nunca muda. Correção de conteúdo é sempre uma revisão nova.
+
+**Uma pasta só (F-34):** a skill grava numa única pasta do projeto avaliado. Se `git worktree list` mostrar mais de uma pasta de trabalho, ela pergunta em qual gravar (padrão: a pasta em que a conversa abriu), nunca grava na pasta do ramo `main` e não repete a gravação nas outras; o fluxo de ramos do projeto (o `AGENTS.md`/`CLAUDE.md` dele) prevalece.
+
+**Legenda dos códigos (F-13; regras do F-34):** o registro mantém os códigos (fatos, perfis, riscos), mas abre com a legenda de **todos** os códigos que usa, inclusive os da evidência, das linhas de conclusão ("Fatos que determinaram: 1 a 5…") e da nota da própria legenda.
+- **Nome curto** é o título do código na fonte (Seção 3 deste documento, `core/CLASSIFICACAO-DE-RISCO.md`, `core/PRINCIPIOS.md`; no projeto, o documento dele), **nunca recorte da descrição** nem texto terminado em "…"; sem título na fonte, resumo de até 8 palavras ou o aviso de que falta o nome.
+- **Faixa** pode ir numa linha só (ex.: `fatos 1 a 5` — …, `regras R01–R12` — as 12 regras de conduta do framework).
+- **Nota de fontes:** diz que as fontes são do FRAMEWORK-AGENTES-IA e não estão no projeto avaliado, com a versão de cada uma (`core/` não tem versão própria: vale a do arquivo `VERSION` do framework).
+- **Checagem (trava):** antes de gravar, a skill passa o registro por `scripts/checar_legenda.py` e só grava com "OK"; sem Python, confere à mão e escreve na nota que a checagem automática não rodou.
+- No chat, a skill nunca cita código sem o nome.
 
 ```markdown
 # Triagem de adoção do framework — revisão N
-Versão da tabela: PERFIS v0.9.0 (não calibrada) · Data: AAAA-MM-DD HH:MM · Modo: existente | novo (declarado)
+Versão da tabela: PERFIS v0.10.0 (não calibrada) · Data: AAAA-MM-DD HH:MM · Modo: existente | novo (declarado)
 Mudou desde a revisão anterior: (perfil e fatos que mudaram de resposta; "primeira revisão" se não houver)
 
 ## Legenda dos códigos
-(só os códigos que aparecem neste registro, um por linha, com o nome curto tirado da fonte;
-ex.: `fato 7` — dado pessoal sensível (saúde, menores, financeiro individual); `risco R3` — mexe em login, dado sensível ou dinheiro)
+Fontes do FRAMEWORK-AGENTES-IA (não estão neste projeto): PERFIS vX.Y.Z; `core/` na versão <VERSION> do framework.
+(depois, só os códigos que aparecem neste registro, um por linha ou em faixa, com o nome curto tirado da fonte;
+ex.: `fato 7` — Dado pessoal sensível; `risco R3` — Auth, Dados Sensíveis, Pagamentos e Regras Críticas)
 
 | # | Fato | Resposta (sim/não/não sei) | Evidência (arquivo, comando ou "declarada") |
 |---|---|---|---|
@@ -156,3 +166,4 @@ O Proprietário aprovou as quatro recomendações do executor:
 | 0.7.0 | 2026-11-23 | Decisão da condição 2 da v1 (por delegação do Proprietário): `MAQUINA-DE-ESTADOS` e `HANDOFF` estacionadas fora do perfil Completo (Seção 8, item 6). Tabela de fatos inalterada; nenhum perfil dos projetos triados muda de nível. |
 | 0.9.0 | 2026-11-30 | F-12 (Seção 8, item 7): regras 7 (fato decisivo com "qual dado e onde fica") e 8 (evidência contrária na coluna de evidência, com pergunta) da Seção 4; linha "Fato decisivo" no registro (Seção 6). Tabela de fatos e pisos inalterados; registros anteriores continuam válidos. |
 | 0.8.0 | 2026-11-28 | F-13 (escopo `docs/escopo-codigos-explicados.md`, aprovado pelo Proprietário): o registro abre com "Legenda dos códigos" (Seção 6). Tabela de fatos e regras inalteradas; registros anteriores continuam válidos. |
+| 0.10.0 | 2026-12-11 | F-34 (escopo `docs/escopo-f34-legendas-retroativas.md`, aprovado pelo Proprietário): Seção 6 ganha o acréscimo declarado (única exceção ao "nada é sobrescrito"), a gravação numa pasta só, o nome curto como título da fonte (nunca recorte com "…"), a linha de faixa, a nota de fontes do framework com versão e a checagem `scripts/checar_legenda.py` antes de gravar. Tabela de fatos e regras de decisão inalteradas. |

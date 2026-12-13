@@ -8,6 +8,34 @@ O formato baseia-se em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0
 
 ## [Não lançado]
 
+### 🔧 Corrigido (F-34: legendas de códigos)
+- Checagem automática da legenda: `scripts/checar_legenda.py` mostra o código usado no relatório e ausente da legenda (inclusive faixas como "fatos 1 a 5") e o nome vazio ou cortado com "…". Testes em `scripts/testes/`. A `/triagem` e a `/conformidade` só gravam o relatório depois que ela passa; sem Python, conferem sozinhas e avisam no relatório.
+- Legenda: o nome é o título do código na fonte, nunca recorte; entram também os códigos da nota da própria legenda; uma faixa pode ir numa linha só; a nota diz que as fontes são do framework (não estão no projeto) e em que versão.
+- Gravação em projetos: uma pasta só; havendo várias pastas de trabalho, o comando pergunta qual e nunca grava na pasta do ramo `main`.
+- Relatório antigo: única exceção ao "nada é sobrescrito" é o acréscimo de um bloco no topo, com data e motivo, autorizado pelo Proprietário (`profiles/PERFIS.md` v0.10.0, Seção 6; `profiles/CONFORMIDADE.md` v0.8.0, Seção 8).
+- Exemplos corrigidos nas skills e no manual: o tema segredos é o T4, não o T3; A-08, B-12, fato 7, risco R3 e regra R03 passam a trazer o título da fonte, e não um resumo.
+- Pacote de comandos 0.12.0. **Quem já instalou os comandos precisa rodar o instalador de novo.**
+
+### ✨ Adicionado (F-29: `/tokens` no Codex e no Antigravity)
+- O `/tokens` passa a rodar nas três ferramentas, só apontando. O que é de cada uma fica em arquivo próprio (`skills/tokens/claude-code.md`, `codex.md`, `antigravity.md`), lido da pasta do framework só na ferramenta em uso.
+- No Codex e no Antigravity não há medição automática: o comando estima e pede o número da própria ferramenta. Avisa quando uma instrução passa do limite e não chega ao agente. O que a documentação não confirma sai como "a conferir".
+- Primeiro teste no Codex (VS Code), em 05/12/2026: corrigidos busca que entrava em dependências, formato confundido com terminal, limite de instruções somado com habilidades, texto pronto ausente ou errado e partes fora do projeto puladas. **Correções não retestadas.** Antigravity não testado. No Claude Code, a parte própria foi separada em arquivo e retestada num projeto real.
+- O nome do modelo aparece junto do nível (ex.: `intermediário (Sonnet)`); no Codex e no Antigravity o comando consulta na hora quais modelos existem, decide o de cada nível e avisa quando não há modelo do nível; sem lista, pergunta. **Não testado nas ferramentas.**
+- Corrigido: o comando não para mais por causa de um modelo que a conta não tem, nem quando não sabe qual está em uso. Não retestado.
+- O `/tokens` avisa quando uma habilidade tem o cabeçalho quebrado (dois-pontos sem aspas em qualquer campo) e por isso não chega ao agente; aponta o conserto, sem fazer. Não testado nas ferramentas.
+- Quando o pedido é só ver o peso, o `/tokens` não oferece mais texto para cortar instrução ou memória, apenas o `/tokens cortar`.
+- (F-30) Descrições dos 7 comandos encurtadas: elas carregam em toda conversa, nas três ferramentas.
+- `agentes/ANTIGRAVITY.md` corrigido: instruções em subpastas abaixo da pasta aberta **não** são carregadas; regras em `.agents/rules` precisam de `trigger`.
+- Pacote de comandos 0.11.0. **Quem já instalou os comandos precisa rodar o instalador de novo.**
+
+### ✨ Adicionado (F-28: comando `/tokens`)
+- Comando novo `/tokens`: aponta onde o projeto gasta token sem necessidade (o que carrega no começo da conversa, o que as instruções mandam ler e o que entra sozinho no meio), com quanto pesa, como reduzir e o que se perde. **Não altera nada**; o único arquivo que pode gravar é o relatório, com aceite. Usa a medição da própria ferramenta (`/context`), que não gasta IA. Só no Claude Code nesta versão.
+- Testado em 05/12/2026 neste repositório e num projeto com memória grande: os maiores pesos bateram com a medição da ferramenta e nada foi alterado. Do teste saíram ajustes: procurar e ler sem usar o terminal (uma trava barrou), analisar instruções seção por seção, listar documento longo só se mandado ler ou lido inteiro, contar comando digitado e outras pastas de trabalho, menos buscas e custo dito como piso. **Os ajustes não foram retestados.**
+- Em cada parada, o `/tokens` diz a etapa seguinte, o modelo (o usuário troca na própria janela), se é na mesma conversa ou em nova, e o texto pronto para continuar; aceita `/tokens cortar` e `/tokens peso`. Mais capaz para decidir cortes em instruções; intermediário para só ver o peso e para aplicar o decidido. Sem subagente, para gastar menos. **Não testado.**
+- `templates/projeto-novo/`: o `fechar-sessao` passa a dizer para não criar nota de memória sobre trabalho encerrado nem repetir regra. Projetos já criados não mudam.
+- Pacote de comandos 0.10.0. **Quem já instalou os comandos precisa rodar o instalador de novo.**
+- `manual/`, `README.md`, `INSTALAR.md` e `agentes/` passam a citar 7 comandos.
+
 ### ✨ Adicionado (F-25: comando `/conectores`)
 - Comando novo `/conectores`: lista o que está ligado no projeto (conectores, pacotes, habilidades da conta claude.ai, publicação de páginas, Chrome), conta o uso nos registros locais (só nomes, sem texto de conversa), sugere o que desligar e, só com aprovação escrita, desliga na configuração local do projeto; rodado de novo, religa. No Antigravity e no Codex só lista e sugere.
 - `/triagem`, `/iniciar-projeto` e `/conformidade` o sugerem no fechamento. Pacote de comandos 0.9.0. **Quem já instalou os comandos precisa rodar o instalador de novo.**

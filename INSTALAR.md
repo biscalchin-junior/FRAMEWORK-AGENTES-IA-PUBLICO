@@ -1,6 +1,6 @@
 # Como instalar os comandos do framework no seu computador
 
-Este guia leva uns 5 minutos. No fim, os 6 comandos do framework (`/iniciar-projeto`, `/triagem`, `/conformidade`, `/adotar`, `/escopo` e `/conectores`) aparecem, em qualquer projeto, nas ferramentas de IA que você usa: **Claude Code**, **Google Antigravity** e **OpenAI Codex**.
+Este guia leva uns 5 minutos. No fim, os 7 comandos do framework (`/iniciar-projeto`, `/triagem`, `/conformidade`, `/adotar`, `/escopo`, `/conectores` e `/tokens`) aparecem, em qualquer projeto, nas ferramentas de IA que você usa: **Claude Code**, **Google Antigravity** e **OpenAI Codex**. O `/tokens` foi testado só no Claude Code: no Codex e no Antigravity ele já roda, mas ainda não foi testado.
 
 Para saber **como usar** os comandos depois de instalados, leia o [COMO-USAR](./manual/COMO-USAR.md).
 
@@ -40,7 +40,7 @@ cd FRAMEWORK-AGENTES-IA-PUBLICO
   bash instalar.sh
   ```
 
-O instalador procura no computador quais das 3 ferramentas existem e instala só nelas. Você deve ver, para cada ferramenta achada, uma linha como esta: `Instalados: adotar, conectores, conformidade, escopo, iniciar-projeto, triagem`.
+O instalador procura no computador quais das 3 ferramentas existem e instala só nelas. Você deve ver, para cada ferramenta achada, uma linha como esta: `Instalados: adotar, conectores, conformidade, escopo, iniciar-projeto, tokens, triagem`.
 
 Para escolher na mão, acrescente ao comando `-Ferramentas "claude,codex"` (Windows) ou `--ferramentas claude,codex` (Mac/Linux). Os nomes aceitos são `claude`, `antigravity`, `codex` e `todas`.
 
@@ -48,7 +48,7 @@ Para escolher na mão, acrescente ao comando `-Ferramentas "claude,codex"` (Wind
 
 | Ferramenta | Como ver os comandos |
 |---|---|
-| Claude Code | Digite uma barra (`/`). Os 6 comandos aparecem na lista. |
+| Claude Code | Digite uma barra (`/`). Os 7 comandos aparecem na lista. |
 | Antigravity | Digite uma barra (`/`). Se não aparecerem, abra uma conversa nova. |
 | Codex | Digite `$` ou `/skills`. No Codex, o comando se chama com `$` no lugar da barra: `$triagem`. |
 
@@ -58,7 +58,7 @@ Se não aparecerem, veja a tabela "Se algo der errado", logo abaixo.
 
 ## O que o instalador faz (e não faz)
 
-- Copia os 6 comandos para a pasta de comandos de cada ferramenta, dentro da sua pasta de usuário, e grava, dentro deles, o caminho da pasta onde você baixou o framework:
+- Copia os 7 comandos para a pasta de comandos de cada ferramenta, dentro da sua pasta de usuário, e grava, dentro deles, o caminho da pasta onde você baixou o framework:
 
   | Ferramenta | Pasta de comandos |
   |---|---|
@@ -69,12 +69,12 @@ Se não aparecerem, veja a tabela "Se algo der errado", logo abaixo.
   As pastas foram conferidas na documentação oficial de cada ferramenta em 30/11/2026. Se uma ferramenta mudar de pasta numa atualização e o comando sumir, avise o dono do framework.
 
 - **Por isso, não apague nem mude de lugar a pasta do framework.** Se mudar, rode o instalador de novo, de dentro da pasta nova.
-- Só mexe nas pastas dos 6 comandos. **Não** apaga nada seu.
+- Só mexe nas pastas dos 7 comandos. **Não** apaga nada seu.
 - Se você já tinha um comando com o mesmo nome, ele **não** substitui: avisa e pula. Para substituir de propósito, rode de novo com `-Forcar` (Windows) ou `--forcar` (Mac/Linux). Guarde uma cópia antes, se quiser.
 
 ## Permissões que a ferramenta pode pedir
 
-Os comandos precisam **ler** arquivos da pasta do framework (as tabelas de perfis e o checklist), que fica fora do seu projeto. Por isso a ferramenta (Claude Code, Antigravity ou Codex) pode abrir uma janela, **em inglês**, pedindo permissão de leitura dessa pasta. Antes dela, o comando escreve em português o que vai fazer. É leitura apenas: pode aceitar.
+Os comandos precisam **ler** arquivos da pasta do framework (as tabelas de perfis, o checklist e a parte do `/tokens` de cada ferramenta), que fica fora do seu projeto. Por isso a ferramenta (Claude Code, Antigravity ou Codex) pode abrir uma janela, **em inglês**, pedindo permissão de leitura dessa pasta. Antes dela, o comando escreve em português o que vai fazer. É leitura apenas: pode aceitar.
 
 ## Como atualizar
 
@@ -117,4 +117,5 @@ Pode. Os comandos ficam na pasta `skills/` do seu fork. Depois de alterar um del
 - **Windows 11 (PowerShell 5.1):** instalação nas 3 ferramentas, escolha com `-Ferramentas`, atualização, pular comando existente e desinstalação testados em pasta de teste (30/11/2026).
 - **Git Bash no Windows (`instalar.sh`):** testado, com resultado idêntico ao do PowerShell (mesmos arquivos, byte a byte), e a detecção automática das ferramentas.
 - **Antigravity e Codex no Windows 11:** instalação, `/iniciar-projeto` e `/triagem` testados no Antigravity; `$iniciar-projeto` e gancho de senhas testados no Codex (01/12/2026).
+- **`/tokens` no Codex e no Antigravity:** **ainda não testado** em nenhum formato (terminal, editor ou programa). O que ele diz sobre essas duas ferramentas vem da documentação oficial lida em 05/12/2026.
 - **Mac e Linux de verdade:** **ainda não testado**. Se você usa Mac ou Linux e algo falhar, avise o dono do framework.
